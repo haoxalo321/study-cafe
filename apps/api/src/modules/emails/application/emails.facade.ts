@@ -2,6 +2,8 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import {
   BUSINESS_TIME_ZONE,
   DEFAULT_LOCALE,
+  EmailKind,
+  EmailStatus,
   type Locale,
   LOCALE_FORMAT,
   LOCALES,
@@ -11,7 +13,7 @@ import { msg } from '../../../common/i18n/msg.js';
 import { CLOCK, type ClockPort } from '../../../common/ports/clock.port.js';
 import { EMAIL_SENDER, type EmailSenderPort } from '../../../common/ports/email-sender.port.js';
 import { TRANSLATOR, type TranslatorPort } from '../../../common/ports/translator.port.js';
-import { EmailKind, EmailStatus } from '../domain/email-log.js';
+import { EmailLogNotFoundError, EmailNotResendableError } from '../domain/email-log.errors.js';
 import { EmailTone, renderEmail } from './email-layout.js';
 import { EMAIL_LOG_REPOSITORY, type EmailLogRepositoryPort } from './ports/email-log.repository.port.js';
 import { WEB_ORIGIN } from './ports/web-origin.port.js';
@@ -88,6 +90,14 @@ export class EmailsFacade {
   async invitationsSent(userIds: readonly string[]): Promise<Set<string>> {
     const latest = await this.logs.latest(userIds, EmailKind.INVITATION);
     return new Set(userIds.filter((id) => latest.get(id) === EmailStatus.SENT));
+  }
+
+  /** Email cần gửi lại là loại nào, của ai. Chỉ nhận email mới nhất của mỗi loại (spec 05 BR-3). */
+  async resendTarget(logId: string): Promise<{ userId: string; kind: EmailKind }> {
+    const log = await this.logs.find(logId);
+    if (!log) throw new EmailLogNotFoundError();
+    if (!log.isLatest) throw new EmailNotResendableError();
+    return { userId: log.userId, kind: log.kind };
   }
 
   private linkContent({ token, expiresAt }: PasswordLink): EmailContent {

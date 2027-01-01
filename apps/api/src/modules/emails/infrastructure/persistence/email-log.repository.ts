@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
+import type { EmailKind, EmailStatus } from '@cafe/shared';
 import { TransactionHost } from '@nestjs-cls/transactional';
 import type { PrismaTxHost } from '../../../../core/database/prisma-tx.js';
 import type { EmailLogRepositoryPort } from '../../application/ports/email-log.repository.port.js';
-import type { EmailKind, EmailStatus } from '../../domain/email-log.js';
 
 @Injectable()
 export class EmailLogRepository implements EmailLogRepositoryPort {
@@ -25,5 +25,16 @@ export class EmailLogRepository implements EmailLogRepositoryPort {
       select: { userId: true, status: true },
     });
     return new Map(rows.map((row) => [row.userId, row.status]));
+  }
+  async find(id: string): ReturnType<EmailLogRepositoryPort['find']> {
+    const { tx } = this.txHost;
+    const log = await tx.emailLog.findUnique({ where: { id }, select: { userId: true, kind: true } });
+    if (!log) return null;
+    const latest = await tx.emailLog.findFirst({
+      where: log,
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      select: { id: true },
+    });
+    return { ...log, isLatest: latest?.id === id };
   }
 }

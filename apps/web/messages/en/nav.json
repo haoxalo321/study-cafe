@@ -15,7 +15,8 @@
     "home": "Home",
     "accounts": "Accounts",
     "auditLog": "Change log",
-    "securityLog": "Security log"
+    "securityLog": "Security log",
+    "emailLog": "Email log"
   },
   "user": {
     "keys": "Keyboard shortcuts",

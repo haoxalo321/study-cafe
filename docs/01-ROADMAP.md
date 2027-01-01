@@ -18,7 +18,13 @@ Mục tiêu: có một bản chạy thật trên mạng, đăng nhập và quả
 | 8 | Hướng dẫn sử dụng, ghi chú phát hành, tài liệu deploy và sự cố | [Hướng dẫn](guide/README.md) | Xong |
 | 9 | Chạy thử trọn luồng trên mạng, phát hành | [Các bước](06-DEPLOY.md) | Chưa làm |
 
-## Đề xuất cho 0.2.0
+## 0.2.0: Nhật ký email
+
+| Việc | Spec | Tình trạng |
+|---|---|---|
+| Xem lịch sử gửi email, gửi lại thủ công | [05](features/05-email-log.md) | Chạy được ở máy |
+
+## Đề xuất cho phiên bản sau
 
 Menu, [spec 03](features/03-menu.md), đang chờ duyệt. Giao diện theo [theme](design/theme.md), áp dụng từ màn hình đầu tiên của 0.1.0.
 

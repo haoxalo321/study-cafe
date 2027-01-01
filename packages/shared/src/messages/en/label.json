@@ -19,5 +19,14 @@
     "WRONG_PASSWORD": "Wrong password",
     "ACCOUNT_LOCKED": "Account is locked",
     "UNKNOWN_EMAIL": "No account with this email"
+  },
+  "emailKind": {
+    "INVITATION": "Invitation",
+    "PASSWORD_RESET": "Password reset",
+    "PASSWORD_CHANGED": "Password changed"
+  },
+  "emailStatus": {
+    "SENT": "Sent",
+    "FAILED": "Not sent"
   }
 }

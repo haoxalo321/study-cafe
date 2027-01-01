@@ -31,6 +31,8 @@ export const API_ROUTES = {
   AUDIT_LOGS: 'audit-logs',
   AUDIT_LOG: 'audit-logs/:id',
   SECURITY_LOGS: 'security-logs',
+  EMAIL_LOGS: 'email-logs',
+  EMAIL_LOG_RESEND: 'email-logs/:id/resend',
 
   /** Vercel Cron gọi mỗi ngày. */
   JOB_RETENTION: 'jobs/retention',

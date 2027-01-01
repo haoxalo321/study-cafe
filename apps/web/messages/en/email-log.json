@@ -1,0 +1,15 @@
+{
+  "title": "Email log",
+  "search": "Search by name or email",
+  "empty": "No emails yet.",
+  "help": "“Sent” means Gmail has accepted the email for delivery. It may still be in the recipient's spam folder. You can resend the latest email of each type, which will contain a new link. The log is kept for 90 days.",
+  "recipient": "Recipient",
+  "kind": "Email type",
+  "status": "Result",
+  "time": "Time",
+  "resend": "Resend",
+  "resending": "Sending…",
+  "resendTo": "Resend email to {name}",
+  "resent": "Email resent to {email}",
+  "resendFailed": "The email was not sent. Please try again later."
+}

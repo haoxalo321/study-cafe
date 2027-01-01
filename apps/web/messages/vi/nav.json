@@ -15,7 +15,8 @@
     "home": "Trang chủ",
     "accounts": "Tài khoản",
     "auditLog": "Nhật ký thay đổi",
-    "securityLog": "Nhật ký bảo mật"
+    "securityLog": "Nhật ký bảo mật",
+    "emailLog": "Nhật ký email"
   },
   "user": {
     "keys": "Phím tắt",

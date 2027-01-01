@@ -19,6 +19,7 @@ import {
   countAccountsQuerySchema,
   type CreateAccountInput,
   createAccountSchema,
+  type EmailResendResult,
   type InvitationResult,
   type ListAccountsQuery,
   listAccountsQuerySchema,
@@ -68,6 +69,13 @@ export class AccountsController {
   @HttpCode(HttpStatus.OK)
   resendInvitation(@Param(ROUTE_PARAM.ID, ParseUUIDPipe) id: string): Promise<InvitationResult> {
     return this.commands.resendInvitation(id);
+  }
+
+  @Post(API_ROUTES.EMAIL_LOG_RESEND)
+  @RequirePermission(Permission.ACCOUNT_CREATE)
+  @HttpCode(HttpStatus.OK)
+  resendEmail(@Param(ROUTE_PARAM.ID, ParseUUIDPipe) id: string): Promise<EmailResendResult> {
+    return this.commands.resendEmail(id);
   }
 
   @Patch(API_ROUTES.ACCOUNT)

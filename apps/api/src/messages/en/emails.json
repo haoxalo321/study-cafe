@@ -29,5 +29,9 @@
     "time": "Time",
     "button": "Reset password",
     "why": "This is a security email, sent whenever the password of an account changes. If you need help, please contact the owner."
+  },
+  "error": {
+    "notFound": "This email is not in the log",
+    "notResendable": "This email cannot be resent. Please reload the page to see the latest email."
   }
 }

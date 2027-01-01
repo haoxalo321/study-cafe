@@ -4,7 +4,7 @@ export const Permission = {
   ACCOUNT_CREATE: 'ACCOUNT_CREATE',
   ACCOUNT_UPDATE: 'ACCOUNT_UPDATE',
   ACCOUNT_LOCK: 'ACCOUNT_LOCK',
-  /** Xem nhật ký thay đổi và nhật ký bảo mật. */
+  /** Xem nhật ký thay đổi, nhật ký bảo mật và nhật ký email. */
   LOG_VIEW: 'LOG_VIEW',
 } as const;
 

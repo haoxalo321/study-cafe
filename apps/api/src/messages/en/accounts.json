@@ -5,6 +5,8 @@
     "selfLock": "You cannot lock your own account",
     "selfRole": "You cannot change your own role",
     "lastOwner": "There must be at least one active owner",
-    "notInvited": "This account is no longer waiting for a password"
+    "notInvited": "This account is no longer waiting for a password",
+    "locked": "This account is locked",
+    "resetLimit": "This person has received 3 password reset emails in the past hour. Please try again later."
   }
 }

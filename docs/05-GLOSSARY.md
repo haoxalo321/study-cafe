@@ -16,6 +16,8 @@ Một khái niệm một từ, trên màn hình và trong code. Thêm khái ni�
 | Phiên đăng nhập | `Session` | Một lần đăng nhập trên một trình duyệt |
 | Nhật ký thay đổi | `AuditLog` | Ai đã thêm, sửa, xóa gì |
 | Nhật ký bảo mật | `SecurityEvent` | Đăng nhập, đổi mật khẩu |
+| Nhật ký email | `EmailLog` | Từng lần gửi email và kết quả |
+| Đã gửi, Không gửi được | `SENT`, `FAILED` | Kết quả một lần gửi email |
 | Lời mời | `PasswordToken` mục đích `INVITATION` | Email có liên kết đặt mật khẩu lần đầu |
 | Ngôn ngữ | `locale` | `vi`, `en` |
 
@@ -26,7 +28,7 @@ Tiếng Anh hiển thị:
 | Tài khoản | Account |
 | Chủ quán, Nhân viên | Owner, Staff |
 | Chờ đặt mật khẩu, Đang hoạt động, Đã khóa | Awaiting password, Active, Locked |
-| Nhật ký thay đổi, Nhật ký bảo mật | Change log, Security log |
+| Nhật ký thay đổi, Nhật ký bảo mật, Nhật ký email | Change log, Security log, Email log |
 | Đăng nhập, Đăng xuất | Sign in, Sign out |
 
 ## Dự kiến, spec chưa duyệt
