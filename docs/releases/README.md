@@ -55,5 +55,6 @@ CI báo đỏ ở PR vào `main` khi nhánh nguồn sai, còn mẩu chưa gộp,
 
 | Phiên bản | Ngày | Bản sửa cho | Nội dung chính |
 |---|---|---|---|
+| [0.1.2](0.1.2.md) | 01/01/2027 | [0.1.1](0.1.1.md) | Tên mới PITSTOP |
 | [0.1.1](0.1.1.md) | 01/01/2027 | [0.1.0](0.1.0.md) | Sửa bước deploy |
 | [0.1.0](0.1.0.md) | 01/01/2027 |  | Nền tảng: tài khoản, phân quyền, nhật ký |
