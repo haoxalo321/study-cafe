@@ -83,9 +83,16 @@ export async function createReleasePr({ preview }) {
   const range = `${MAIN}...${DEV}`;
   const migrations = [
     ...new Set(
-      lines(git('diff', '--name-only', '--diff-filter=A', range, '--', 'apps/api/prisma/migrations/*/migration.sql')).map(
-        (path) => path.split('/')[4],
-      ),
+      lines(
+        git(
+          'diff',
+          '--name-only',
+          '--diff-filter=A',
+          range,
+          '--',
+          'apps/api/prisma/migrations/*/migration.sql',
+        ),
+      ).map((path) => path.split('/')[4]),
     ),
   ];
   const variables = lines(
