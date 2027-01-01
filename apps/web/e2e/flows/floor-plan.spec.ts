@@ -175,13 +175,14 @@ test('quán chưa có chỗ nào: chủ quán có nút dùng sơ đồ mẫu, nh
   }
 });
 
-test('điện thoại mở sẵn theo khu, khu nào vùng nhấn cũng đủ 44px', async ({ as }) => {
+test('điện thoại mở sẵn tất cả khu, chọn khu nào vùng nhấn cũng đủ 44px', async ({ as }) => {
   const page = await as(ACCOUNT.STAFF);
   await page.setViewportSize({ width: 375, height: 812 });
   let plan: FloorPlanData | undefined;
   await changePlan(page, (data) => (plan = data));
   await open(page);
   const zoneSelect = page.locator('main button[aria-haspopup="listbox"]');
+  await expect(zoneSelect).toHaveText('Tất cả khu');
   for (const { id, name } of plan!.zones) {
     await zoneSelect.click();
     await page.getByRole('option', { name, exact: true }).click();

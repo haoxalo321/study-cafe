@@ -16,6 +16,9 @@ import {
   type BookingDay,
   type BookingDayQuery,
   bookingDayQuerySchema,
+  type BookingDayTotals,
+  type BookingTotalsQuery,
+  bookingTotalsQuerySchema,
   type CancelBookingInput,
   cancelBookingSchema,
   Permission,
@@ -42,6 +45,14 @@ export class BookingsController {
   @RequirePermission(Permission.BOOKING_VIEW)
   day(@Query({ schema: bookingDayQuerySchema }) query: BookingDayQuery): Promise<BookingDay> {
     return this.queries.day(query);
+  }
+
+  @Get(API_ROUTES.BOOKING_DAILY_TOTALS)
+  @RequirePermission(Permission.BOOKING_VIEW)
+  dailyTotals(
+    @Query({ schema: bookingTotalsQuerySchema }) query: BookingTotalsQuery,
+  ): Promise<BookingDayTotals[]> {
+    return this.queries.dailyTotals(query);
   }
 
   @Post(API_ROUTES.BOOKINGS)

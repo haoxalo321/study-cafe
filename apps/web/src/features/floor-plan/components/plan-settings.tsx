@@ -9,7 +9,7 @@ import { OptionSelect } from '@/components/common/option-select';
 import { RowIconButton } from '@/components/common/row-actions';
 import { Button } from '@/components/ui/button';
 import { Field, FieldLabel } from '@/components/ui/field';
-import { NEW_RECORD } from '@/lib/hooks/use-sub-page';
+import { NEW_RECORD } from '@/config/routes';
 import type { DraftPlan } from '../floor-plan-draft';
 import { SeatTypeDialog } from './seat-type-dialog';
 import { ZoneDialog } from './zone-dialog';

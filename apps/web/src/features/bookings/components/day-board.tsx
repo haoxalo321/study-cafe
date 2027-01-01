@@ -23,6 +23,7 @@ export function DayBoard({
   now,
   isPastDay,
   plan,
+  startsOnMap,
   selectedId,
   onSelect,
   onEdit,
@@ -32,13 +33,15 @@ export function DayBoard({
   now: number;
   isPastDay: boolean;
   plan: FloorPlanData;
+  /** Màn hẹp: mở sẵn thẻ sơ đồ. */
+  startsOnMap: boolean;
   selectedId: string | undefined;
   onSelect: (id: string | undefined) => void;
   onEdit: (booking: BookingItem) => void;
   onMove: (booking: BookingItem) => void;
 }) {
   const t = useTranslations('bookings');
-  const [view, setView] = useState<View>(View.LIST);
+  const [view, setView] = useState<View>(startsOnMap ? View.MAP : View.LIST);
   /** Chỗ vừa nhấn trên sơ đồ mà không có lượt giữ nào. */
   const [emptySeat, setEmptySeat] = useState<string>();
   const [openId, setOpenId] = useState<string>();

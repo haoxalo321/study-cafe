@@ -74,6 +74,7 @@ export function FloorMap({
   marks,
   dimmed,
   selectedIds,
+  highlightedIds,
   restLabel,
   onSelect,
   onZoneSelect,
@@ -85,6 +86,8 @@ export function FloorMap({
   /** Các chỗ làm mờ đi khi đang làm nổi một loại trạng thái. */
   dimmed?: (seatId: string) => boolean;
   selectedIds?: ReadonlySet<string>;
+  /** Các chỗ đang làm nổi: màn hẹp thì cuộn đến. */
+  highlightedIds?: ReadonlySet<string>;
   /** Câu cho chỗ không có trạng thái nào. */
   restLabel?: string;
   onSelect: (seatId: string) => void;
@@ -96,7 +99,7 @@ export function FloorMap({
   const drag = useRef<(Target & { offset: Point }) | null>(null);
   const [active, setActive] = useState<string>();
   const { scroller, setScroller, canLeft, canRight } = useScrollEdges();
-  useSeatsInView(scroller, selectedIds, view);
+  useSeatsInView(scroller, highlightedIds ?? selectedIds, view);
   const seatTypes = useMemo(() => byId(plan.seatTypes), [plan.seatTypes]);
   const labelOf = useSeatLabel(plan);
   const zoomed = view !== WHOLE_FLOOR;

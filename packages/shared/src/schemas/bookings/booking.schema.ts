@@ -7,6 +7,7 @@ import {
   BOOKING_NOTE_MAX,
   BOOKING_SEAT_REQUEST_MAX,
   BOOKING_SEATS_MAX,
+  BOOKING_TOTALS_DAYS_MAX,
 } from '../../constants/booking.js';
 import type { Versioned } from '../../constants/record-version.js';
 import type { BookingClosing } from '../../enums/booking.enum.js';
@@ -48,6 +49,20 @@ export interface BookingDay {
 
 export const bookingDayQuerySchema = z.object({ date: dateOnlySchema });
 export type BookingDayQuery = z.infer<typeof bookingDayQuerySchema>;
+
+/** Số lượt của một ngày, không tính lượt đã hủy (spec 10 BR-8). */
+export interface BookingDayTotals {
+  date: string;
+  bookings: number;
+  guests: number;
+}
+
+/** `days` ngày liền nhau, bắt đầu từ `from`. */
+export const bookingTotalsQuerySchema = z.object({
+  from: dateOnlySchema,
+  days: z.coerce.number().int().min(1).max(BOOKING_TOTALS_DAYS_MAX),
+});
+export type BookingTotalsQuery = z.infer<typeof bookingTotalsQuerySchema>;
 
 /** Chữ trên một dòng: xuống dòng và khoảng trắng thừa thành một dấu cách, để tin xác nhận luôn đọc lại được. */
 const oneLine = (value: string) => value.replace(/\s+/g, ' ').trim();

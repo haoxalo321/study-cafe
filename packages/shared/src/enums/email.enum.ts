@@ -11,3 +11,7 @@ export const EMAIL_KINDS = Object.values(EmailKind);
 export const EmailStatus = { SENT: 'SENT', FAILED: 'FAILED' } as const;
 export type EmailStatus = (typeof EmailStatus)[keyof typeof EmailStatus];
 export const EMAIL_STATUSES = Object.values(EmailStatus);
+
+/** Cách lọc nhật ký theo kết quả. `NEEDS_RESEND`: email mới nhất của loại đó bị lỗi và còn gửi lại được. */
+export const EmailStatusFilter = { ...EmailStatus, NEEDS_RESEND: 'NEEDS_RESEND' } as const;
+export type EmailStatusFilter = (typeof EmailStatusFilter)[keyof typeof EmailStatusFilter];

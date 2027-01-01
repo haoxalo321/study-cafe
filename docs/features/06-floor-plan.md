@@ -58,7 +58,7 @@ Sơ đồ hiển thị ở hai nơi: trang **Giữ chỗ** ([spec 07](07-booking
 - Vùng nhấn của mỗi chỗ rộng hơn hình vẽ. Khi phóng to một khu, vùng nhấn tối thiểu 44px.
 - Khi kéo, chỗ tự thẳng hàng với chỗ gần đó. Phím mũi tên dời 10 đơn vị, giữ Shift thì 1 đơn vị. Tên khu cũng dời được.
 - Chỗ được chọn ở nơi khác mà nằm ngoài phần đang xem thì sơ đồ chuyển khu hoặc cuộn đến chỗ đó.
-- Dưới 768px mở sẵn theo khu, không thu nhỏ cả quán vào màn hình.
+- Mọi cỡ màn hình đều mở sẵn "Tất cả khu", để không bỏ sót lượt giữ ở khu khác. Dưới 768px sơ đồ không thu nhỏ hết vào màn hình mà cuộn ngang được, số chỗ vẫn đọc được. Chọn khu để phóng to, nhấn một loại ở chú thích thì sơ đồ cuộn đến các chỗ thuộc loại đó.
 - Bàn phím: Tab vào sơ đồ, phím mũi tên sang chỗ gần nhất theo hướng đó, Enter để mở.
 - Lần đầu chưa có chỗ nào: chủ quán thấy "Chưa có chỗ ngồi nào." và nút "Dùng sơ đồ mẫu", tạo 60 chỗ như bản vẽ rồi tự sửa.
 - Tắt mọi chuyển động khi người dùng bật giảm chuyển động.

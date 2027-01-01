@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { BookingItem } from '@cafe/shared';
+import { BUSINESS_TIME_ZONE, BookingClosing, type BookingDayTotals, type BookingItem } from '@cafe/shared';
 import { businessDayRange } from '../../../../common/dates/business-day.js';
 import { PrismaService } from '../../../../core/database/prisma.service.js';
 import type { BookingReadPort } from '../../application/ports/booking.read.port.js';
@@ -46,5 +46,17 @@ export class BookingReadRepository implements BookingReadPort {
       version: updatedAt.toISOString(),
       seats: seats.map(({ seat }) => seat),
     }));
+  }
+
+  totalsBetween(from: string, to: string): Promise<BookingDayTotals[]> {
+    const { gte, lt } = businessDayRange({ from, to });
+    return this.prisma.$queryRaw<BookingDayTotals[]>`
+      SELECT to_char(starts_at AT TIME ZONE ${BUSINESS_TIME_ZONE}, 'YYYY-MM-DD') AS date,
+             count(*)::int AS bookings,
+             sum(guest_count)::int AS guests
+      FROM bookings
+      WHERE starts_at >= ${gte} AND starts_at < ${lt}
+        AND closing IS DISTINCT FROM ${BookingClosing.CANCELLED}::"BookingClosing"
+      GROUP BY 1`;
   }
 }

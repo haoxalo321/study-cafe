@@ -1,12 +1,8 @@
 import { useSearchParams } from 'next/navigation';
 import { useCallback } from 'react';
+import { SUB_PAGE, type SubPage } from '@/config/routes';
 import { queryUrl } from '@/lib/query-url';
 
-/** Tham số trên địa chỉ cho biết đang mở màn hình con nào. Mỗi lúc chỉ mở một. */
-export const SUB_PAGE = { EDIT: 'edit', MOVE: 'move' } as const;
-export type SubPage = (typeof SUB_PAGE)[keyof typeof SUB_PAGE];
-/** Đang thêm bản ghi mới, đứng ở chỗ của id. */
-export const NEW_RECORD = 'new';
 const NONE = { [SUB_PAGE.EDIT]: undefined, [SUB_PAGE.MOVE]: undefined };
 
 /**

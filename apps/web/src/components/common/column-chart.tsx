@@ -2,7 +2,7 @@ import { Tone, TONE_DOT } from '@/components/common/status-badge';
 import { cn } from '@/lib/utils';
 
 const MAX_LABELLED = 12;
-/** Biểu đồ dày: một nhãn dưới trục cho mỗi chừng này cột, tính từ cột mới nhất. */
+/** Biểu đồ dày: một nhãn dưới trục cho mỗi chừng này cột, tính từ cột cuối. */
 const LABEL_EVERY = 7;
 
 export interface Column {
@@ -12,6 +12,8 @@ export interface Column {
   /** Tên đầy đủ cho trình đọc màn hình, vd "Tháng 1/2026". */
   name: string;
   value: number;
+  /** Cột của thời điểm hiện tại, có nền riêng. Chỉ dùng ở biểu đồ dày. */
+  isNow?: boolean;
 }
 
 /**
@@ -23,15 +25,19 @@ export function ColumnChart({
   columns,
   label,
   tone,
+  labelEvery = LABEL_EVERY,
 }: {
   columns: readonly Column[];
   label: string;
+  /** Biểu đồ dày: bao nhiêu cột thì ghi một nhãn. */
+  labelEvery?: number;
   /** Chỉ số mang ý nghĩa tốt, xấu (vd không thành công); mặc định màu chính. */
   tone?: Tone;
 }) {
   const max = Math.max(1, ...columns.map((c) => c.value));
   const color = tone ? TONE_DOT[tone] : 'bg-primary';
-  if (columns.length > MAX_LABELLED) return <DenseColumns {...{ columns, label, max, color }} tone={tone} />;
+  if (columns.length > MAX_LABELLED)
+    return <DenseColumns {...{ columns, label, max, color, labelEvery }} tone={tone} />;
   return (
     <ol aria-label={label} className="flex h-44 items-stretch gap-1 sm:gap-2">
       {columns.map(({ key, label: short, name, value }) => (
@@ -63,24 +69,29 @@ function DenseColumns({
   label,
   max,
   color,
+  labelEvery,
   tone,
 }: {
   columns: readonly Column[];
   label: string;
   max: number;
   color: string;
+  labelEvery: number;
   tone?: Tone;
 }) {
   const last = columns.length - 1;
   const peak = columns.findIndex((c) => c.value === max);
   return (
     <ol aria-label={label} className="flex h-44 items-stretch">
-      {columns.map(({ key, label: short, name, value }, i) => (
+      {columns.map(({ key, label: short, name, value, isNow }, i) => (
         <li key={key} className="group relative flex min-w-0 flex-1 flex-col items-center">
           <span className="sr-only">{`${name}: ${value}`}</span>
           <div
             aria-hidden
-            className="group-hover:bg-muted/60 flex w-full flex-1 flex-col items-center justify-end border-b px-px"
+            className={cn(
+              'group-hover:bg-muted/60 flex w-full flex-1 flex-col items-center justify-end border-b px-px',
+              isNow && 'bg-primary/10',
+            )}
           >
             {i === peak && <span className="mb-1 text-xs tabular-nums">{value}</span>}
             <div
@@ -91,8 +102,14 @@ function DenseColumns({
             />
           </div>
           <span aria-hidden className="text-muted-foreground mt-1.5 h-4 w-0 text-xs">
-            {(last - i) % LABEL_EVERY === 0 && (
-              <span className={cn('absolute whitespace-nowrap', i === last ? 'right-0' : '-translate-x-1/2')}>
+            {(last - i) % labelEvery === 0 && (
+              <span
+                className={cn(
+                  'absolute whitespace-nowrap',
+                  i === last ? 'right-0' : '-translate-x-1/2',
+                  isNow && 'text-foreground font-semibold',
+                )}
+              >
                 {short}
               </span>
             )}

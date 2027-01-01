@@ -37,6 +37,7 @@ export * from './schemas/price-list/price-list.schema.js';
 export * from './schemas/floor-plan/floor-plan.schema.js';
 export * from './schemas/bookings/booking.schema.js';
 export * from './booking/booking-status.js';
+export * from './booking/day-summary.js';
 export * from './booking/booking-message.js';
 export * from './booking/message-fix.js';
 export * from './booking/seat-suggestion.js';

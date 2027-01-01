@@ -54,6 +54,7 @@ export const API_ROUTES = {
   SEAT_RESUME: 'seats/:id/resume',
 
   BOOKINGS: 'bookings',
+  BOOKING_DAILY_TOTALS: 'bookings/daily-totals',
   BOOKING: 'bookings/:id',
   BOOKING_ARRIVE: 'bookings/:id/arrive',
   BOOKING_CANCEL: 'bookings/:id/cancel',

@@ -5,6 +5,8 @@ export const OPENING_MINUTE = 7.5 * HOUR_MINUTES;
 export const CLOSING_MINUTE = 24 * HOUR_MINUTES;
 /** Giữ trước tối đa bao nhiêu ngày. */
 export const BOOKING_DAYS_AHEAD = 60;
+/** Hỏi số lượt của tối đa bao nhiêu ngày trong một lần. */
+export const BOOKING_TOTALS_DAYS_MAX = 31;
 /** Còn từng này phút trở xuống là "Sắp đến". */
 export const BOOKING_SOON_MINUTES = 30;
 /** Hạn chờ khách chưa cọc (BR-2). */

@@ -1,0 +1,31 @@
+{
+  "greeting": "Xin chào, {name}",
+  "today": "Hôm nay",
+  "expected": {
+    "title": "Khách cần đón",
+    "all": "Xem tất cả {count} lượt",
+    "next": "Hiện không có khách trễ hẹn hoặc sắp đến. Lượt tiếp theo lúc {time}, {name}.",
+    "none": "Hôm nay không còn lượt giữ chỗ nào chưa đến."
+  },
+  "count": {
+    "waiting": "Chưa đến",
+    "arrived": "Đã đến",
+    "ended": "Vắng mặt, đã hủy",
+    "all": "Tất cả hôm nay"
+  },
+  "hours": {
+    "title": "Chỗ được giữ theo giờ",
+    "peak": "Đông nhất lúc {time}: {seats} trên {total} chỗ.",
+    "none": "Hôm nay không có chỗ nào đang được giữ."
+  },
+  "days": {
+    "title": "7 ngày tới",
+    "none": "Chưa có lượt nào"
+  },
+  "review": {
+    "title": "Cần kiểm tra",
+    "audience": "Chỉ chủ quán thấy mục này.",
+    "emails": "Email chưa gửi được",
+    "accounts": "Tài khoản chưa đặt mật khẩu"
+  }
+}

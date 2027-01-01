@@ -1,3 +1,5 @@
+'use client';
+
 import { MINUTE_MS } from '@cafe/shared';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
