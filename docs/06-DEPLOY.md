@@ -29,7 +29,14 @@ Chạy lại bằng tay: trang Actions → CI/CD → Run workflow, chọn `main`
 
 ## 3. Cài đặt một lần
 
-Giá trị bí mật nhập thẳng vào lời hỏi của lệnh, không gửi qua chat, không ghi vào tệp.
+1. Chạy `pnpm setup:production`. Lần đầu lệnh tạo `apps/api/.env.production`, tệp này không lên git và Vercel.
+2. Mở tệp, dán bốn giá trị: `DIRECT_URL`, `VERCEL_TOKEN`, `SMTP_USER`, `SMTP_PASSWORD`. Chỗ lấy ghi ngay trên từng dòng.
+3. Chạy lại lệnh. Lệnh dùng thử từng giá trị, đạt hết mới đặt lên GitHub và Vercel. Gmail được thử bằng một email gửi đến chính địa chỉ đó.
+4. Tạo xong chủ quán (mục 4) thì xóa tệp.
+
+`CRON_SECRET` và hai khóa `VERCEL_BYPASS_*` do lệnh tự tạo. Chỉ muốn kiểm thì thêm `--check`. Chủ dự án tự chạy lệnh này, AI agent không đọc tệp và không chạy thay.
+
+Các bảng dưới đây là những gì lệnh đặt, để kiểm lại hoặc thay từng giá trị bằng tay. Giá trị bí mật nhập vào lời hỏi của lệnh, không gửi qua chat.
 
 ### GitHub, environment `production`
 
@@ -82,7 +89,7 @@ Biến khác và ý nghĩa: `apps/api/.env.example`. Đổi biến thì phải d
 
 1. Làm xong mục 3, trừ `SMOKE_EMAIL`, `SMOKE_PASSWORD`.
 2. Phát hành theo `docs/releases/README.md`. Bước deploy tạo các bảng trên Neon.
-3. Tạo chủ quán: `pnpm create-owner --remote`. Lệnh hỏi chuỗi `DIRECT_URL`, họ tên, email, mật khẩu.
+3. Tạo chủ quán: `pnpm create-owner --remote`. Lệnh lấy `DIRECT_URL` từ `apps/api/.env.production`, không có thì hỏi, rồi hỏi họ tên, email, mật khẩu.
 4. Đăng nhập, thêm một tài khoản nhân viên cho smoke test. Gmail nhận được thư gửi đến `<tên>+smoke@gmail.com` trong cùng hộp thư.
 5. Mở email mời, đặt mật khẩu, rồi đặt `SMOKE_EMAIL`, `SMOKE_PASSWORD`. Chạy lại workflow trên `main` để thử phần đăng nhập.
 6. `pnpm release --tag`.

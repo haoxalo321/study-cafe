@@ -22,6 +22,7 @@
     "db:migrate": "pnpm --filter @cafe/api db:migrate",
     "db:seed": "pnpm --filter @cafe/shared build && pnpm --filter @cafe/api db:seed",
     "release": "pnpm --filter @cafe/shared build && node scripts/release.mjs",
+    "setup:production": "pnpm --filter @cafe/shared build && node scripts/setup-production.mjs",
     "check:services": "pnpm --filter @cafe/shared build && pnpm --filter @cafe/api check:services",
     "create-owner": "pnpm --filter @cafe/shared build && pnpm --filter @cafe/api create-owner"
   },
