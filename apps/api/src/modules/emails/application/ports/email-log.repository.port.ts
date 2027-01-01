@@ -1,4 +1,4 @@
-import type { EmailKind, EmailStatus } from '../../domain/email-log.js';
+import type { EmailKind, EmailStatus } from '@cafe/shared';
 
 export const EMAIL_LOG_REPOSITORY = Symbol('EMAIL_LOG_REPOSITORY');
 
@@ -13,4 +13,6 @@ export interface EmailLogRepositoryPort {
   }): Promise<void>;
   /** Kết quả của thư gần nhất thuộc loại này, theo tài khoản. */
   latest(userIds: readonly string[], kind: EmailKind): Promise<Map<string, EmailStatus>>;
+  /** `isLatest`: chưa có email nào cùng loại gửi cho người này sau đó. */
+  find(id: string): Promise<{ userId: string; kind: EmailKind; isLatest: boolean } | null>;
 }

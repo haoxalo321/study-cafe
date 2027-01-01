@@ -29,5 +29,9 @@
     "time": "Thời điểm",
     "button": "Đặt lại mật khẩu",
     "why": "Đây là email bảo mật, được gửi mỗi khi mật khẩu tài khoản thay đổi. Nếu cần hỗ trợ, vui lòng liên hệ chủ quán."
+  },
+  "error": {
+    "notFound": "Không tìm thấy email này trong nhật ký",
+    "notResendable": "Không thể gửi lại email này. Vui lòng tải lại trang để xem email mới nhất."
   }
 }

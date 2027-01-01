@@ -10,6 +10,7 @@ import type home from '../../../messages/vi/home.json';
 import type accounts from '../../../messages/vi/accounts.json';
 import type auditLog from '../../../messages/vi/audit-log.json';
 import type securityLog from '../../../messages/vi/security-log.json';
+import type emailLog from '../../../messages/vi/email-log.json';
 
 /** Một nhóm câu = một tệp trong `messages/<ngôn ngữ>/`, đặt theo thư mục `features/`. Tiếng Việt là bản gốc. */
 export interface Messages {
@@ -25,6 +26,7 @@ export interface Messages {
   accounts: typeof accounts;
   'audit-log': typeof auditLog;
   'security-log': typeof securityLog;
+  'email-log': typeof emailLog;
   /** Nhãn của các giá trị enum. Trình duyệt chỉ nhận nhóm con khai báo ở `MessagesProvider`. */
   label: typeof label;
   /** Câu kiểm tra ô nhập, dùng chung với API. */
@@ -41,6 +43,7 @@ const NAMESPACES: Record<Namespace, true> = {
   accounts: true,
   'audit-log': true,
   'security-log': true,
+  'email-log': true,
   label: true,
   validation: true,
 };

@@ -5,6 +5,8 @@
     "selfLock": "Bạn không thể khóa tài khoản của chính mình",
     "selfRole": "Bạn không thể đổi vai trò của chính mình",
     "lastOwner": "Quán phải còn ít nhất một chủ quán đang hoạt động",
-    "notInvited": "Tài khoản này không còn chờ đặt mật khẩu"
+    "notInvited": "Tài khoản này không còn chờ đặt mật khẩu",
+    "locked": "Tài khoản này đang bị khóa",
+    "resetLimit": "Người này đã nhận 3 email lấy lại mật khẩu trong một giờ. Vui lòng thử lại sau."
   }
 }

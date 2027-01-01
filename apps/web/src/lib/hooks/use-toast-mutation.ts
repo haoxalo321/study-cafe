@@ -42,7 +42,14 @@ export function useToastMutation<TVars, TResult = unknown>({
     mutationFn,
     onSuccess: async (result, vars) => {
       if (successMessage) toast.success(successMessage);
-      await Promise.all(invalidate.map((queryKey) => client.invalidateQueries({ queryKey })));
+      // Lần tải đầu của một danh sách (vd vừa gõ ô tìm) đang dở thì `invalidateQueries` không gọi lại, và dữ liệu cũ nằm
+      // lại trên trang → hủy lần đó trước.
+      await Promise.all(
+        invalidate.map(async (queryKey) => {
+          await client.cancelQueries({ queryKey });
+          await client.invalidateQueries({ queryKey });
+        }),
+      );
       onSuccess?.(result, vars);
     },
     onError: handleError ? (error) => applyApiError(error) : undefined,

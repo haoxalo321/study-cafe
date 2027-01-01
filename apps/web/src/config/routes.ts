@@ -10,6 +10,7 @@ export const ROUTES = {
   ACCOUNTS: '/accounts',
   AUDIT_LOG: '/audit-log',
   SECURITY_LOG: '/security-log',
+  EMAIL_LOG: '/email-log',
 } as const;
 
 export type AppRoute = (typeof ROUTES)[keyof typeof ROUTES];

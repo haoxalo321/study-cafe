@@ -2,6 +2,7 @@ export * from './enums/role.enum.js';
 export * from './enums/permission.enum.js';
 export * from './enums/account-status.enum.js';
 export * from './enums/audit.enum.js';
+export * from './enums/email.enum.js';
 export * from './enums/security-event.enum.js';
 export * from './errors/error-codes.js';
 export * from './constants/role-permissions.js';
