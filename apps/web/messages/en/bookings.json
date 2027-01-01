@@ -1,0 +1,127 @@
+{
+  "title": "Bookings",
+  "add": "Book a seat",
+  "search": "Guest name or seat number",
+  "note": "The floor plan only shows seats booked in advance.",
+  "empty": "There are no bookings on this day.",
+  "notFound": "No matching bookings.",
+  "erasedName": "Name deleted",
+  "summary": "{bookings, plural, one {# booking} other {# bookings}} · {guests, plural, one {# guest} other {# guests}}",
+  "seats": "Seat {numbers}",
+  "guests": "{count, plural, one {# guest} other {# guests}}",
+  "showOnMap": "Show on floor plan",
+  "paid": "Deposit {deposit} / {total}",
+  "unpaid": "No deposit, total {total}",
+  "cancelledBecause": "Cancellation reason: {reason}",
+  "noBooking": "No booking",
+  "seatWithout": "Seat {number}: No booking.",
+  "outdated": "The list could not be updated. This content was loaded at {time}.",
+  "tab": {
+    "list": "List",
+    "map": "Floor plan",
+    "message": "From message",
+    "manual": "Enter manually"
+  },
+  "day": {
+    "previous": "Previous day",
+    "next": "Next day",
+    "pick": "Choose a date",
+    "today": "Today",
+    "todayIs": "Today, {date}"
+  },
+  "group": {
+    "expected": "Expected now",
+    "booked": "Booked",
+    "arrived": "Arrived",
+    "ended": "No-show or cancelled"
+  },
+  "action": {
+    "menu": "Actions for {name}’s booking",
+    "arrive": "Mark as arrived",
+    "edit": "Edit",
+    "move": "Change seat",
+    "copy": "Copy confirmation",
+    "noShow": "Mark as no-show",
+    "cancel": "Cancel booking",
+    "reopen": "Undo"
+  },
+  "arrive": {
+    "title": "Mark {name} as arrived?",
+    "description": "Booking {period}, {seats}."
+  },
+  "noShow": {
+    "title": "Mark {name} as a no-show?",
+    "description": "The booking will end as a no-show. {seats} can then be booked for another guest."
+  },
+  "cancel": {
+    "title": "Cancel {name}’s booking",
+    "reason": "Cancellation reason"
+  },
+  "message": {
+    "label": "Confirmation message",
+    "example": "Example:\n{sample}",
+    "complete": "All details were filled in from the message. Please check them before saving.",
+    "missing": "Could not determine: {fields}. Please fill in the missing details.",
+    "unread": "Lines to check:",
+    "notABooking": "This does not match the confirmation message format. Please follow the sample below or choose Enter manually.",
+    "moreThanOne": "The text contains more than one booking. Please enter one message at a time.",
+    "copySample": "Copy sample",
+    "suggestion": "Suggested correction:",
+    "applyFix": "Apply"
+  },
+  "form": {
+    "add": "New booking",
+    "edit": "Edit booking",
+    "move": "Change seat for {name}",
+    "save": "Save booking",
+    "noTicket": "No combo",
+    "pickTime": "Choose a time",
+    "seatRequestExample": "Example: Double seat",
+    "noteExample": "Example: Seat facing the street",
+    "priceIs": "The price list total is {price}.",
+    "priceDiffers": "The message total is {total}, but the price list total is {price}. Please check it.",
+    "duplicate": "{name} already has a booking at {time}. Please check before saving.",
+    "notSaved": "The booking was not saved. Please check your connection and try again."
+  },
+  "field": {
+    "guestName": "Guest name",
+    "date": "Date",
+    "startTime": "Start time",
+    "endTime": "End time",
+    "guestCount": "Guests",
+    "seatRequest": "Table type",
+    "total": "Total",
+    "deposit": "Deposit",
+    "ticketName": "Combo",
+    "note": "Note",
+    "seats": "Seats"
+  },
+  "pick": {
+    "suggested": "Suggested",
+    "useSuggestion": "Use the suggested seats",
+    "none": "No seats chosen",
+    "hint": "Click the floor plan to add or remove seats.",
+    "waiting": "Please enter the time and number of guests to see a suggestion, or choose on the floor plan.",
+    "full": "No suitable seats are left for this time. Please change the table type or the time.",
+    "missedZone": "{zone} has no suitable seats left. Seats in another zone are suggested.",
+    "tooFew": "The chosen seats only fit {room, plural, one {# person} other {# people}}. Please add more seats.",
+    "taken": "Seat {number} is booked from {from} to {to}. Please choose another seat or change the time.",
+    "paused": "Seat {number} is paused. Please choose another seat.",
+    "takenGroup": "Booked for this time",
+    "free": "No booking for this time"
+  },
+  "noPlan": {
+    "title": "There is no floor plan yet.",
+    "description": "Please set up the floor plan before taking bookings.",
+    "open": "Open floor plan"
+  },
+  "done": {
+    "saved": "Booking saved",
+    "arrived": "Guest marked as arrived",
+    "noShow": "Marked as no-show",
+    "cancelled": "Booking cancelled",
+    "reopened": "Change undone",
+    "copied": "Confirmation copied",
+    "sampleCopied": "Sample copied"
+  }
+}

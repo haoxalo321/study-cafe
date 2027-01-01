@@ -1,22 +1,13 @@
 import { z } from 'zod';
 import {
-  PRICE_MAX,
   TICKET_DESCRIPTION_MAX,
   TICKET_DRINKS_MAX,
   TICKET_MINUTES_MAX,
   TICKET_MINUTES_MIN,
 } from '../../constants/price-list.js';
 import { type Versioned } from '../../constants/record-version.js';
-import { validationText } from '../../i18n/message-ref.js';
+import { priceSchema } from '../common/money.js';
 import { nameSchema, requiredText } from '../common/primitives.js';
-
-/** Tiền đồng, số nguyên (spec 03 BR-2). */
-const priceSchema = z
-  .int({
-    error: ({ input }) => validationText(input === null || input === undefined ? 'required' : 'wholeNumber'),
-  })
-  .min(0)
-  .max(PRICE_MAX, { error: validationText('priceMax') });
 
 /** Mục ngừng bán chỉ người sửa được bảng giá mới nhận (BR-4). */
 interface PriceListRow extends Versioned {

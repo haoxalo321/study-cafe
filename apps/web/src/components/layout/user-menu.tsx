@@ -76,7 +76,7 @@ export function UserMenu({ user }: { user: CurrentUser }) {
               value={value}
               lang={value}
               disabled={changingLocale}
-              onSelect={() => choose(value)}
+              onSelect={() => void choose(value)}
             >
               {LOCALE_NAME[value]}
             </DropdownMenuRadioItem>

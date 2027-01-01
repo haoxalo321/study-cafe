@@ -12,7 +12,8 @@
     "admin": "Administration"
   },
   "item": {
-    "home": "Home",
+    "bookings": "Bookings",
+    "floorPlan": "Floor plan",
     "priceList": "Price list",
     "accounts": "Accounts",
     "auditLog": "Change log",

@@ -1,0 +1,12 @@
+{
+  "error": {
+    "seatNotFound": "Không tìm thấy chỗ ngồi này",
+    "zoneNotFound": "Không tìm thấy khu này",
+    "seatTypeNotFound": "Không tìm thấy loại chỗ này",
+    "numberTaken": "Số chỗ {number} đã được dùng. Vui lòng chọn số khác.",
+    "zoneNameTaken": "Tên khu này đã có",
+    "seatTypeNameTaken": "Tên loại chỗ này đã có",
+    "notEmpty": "Không thể dùng sơ đồ mẫu vì quán đã có chỗ ngồi, khu hoặc loại chỗ",
+    "seatHasBookings": "Chỗ {number} còn {count} lượt giữ chỗ chưa kết thúc. Vui lòng đổi chỗ cho các lượt này trước."
+  }
+}

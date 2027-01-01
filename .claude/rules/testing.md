@@ -24,6 +24,7 @@ paths:
 ## Công cụ
 
 - api: Vitest. Unit `src/**/__tests__/*.spec.ts` (`pnpm test`). E2E `apps/api/test/*.e2e-spec.ts` (`pnpm test:e2e`) chạy trên DB riêng `<db>_test`, tự tạo và migrate, xóa dữ liệu trước mỗi test. Helper ở `apps/api/test/support/`.
+- shared: Vitest, `packages/shared/src/**/__tests__/*.spec.ts`, chạy trong `pnpm test`. Chỉ cho hàm thuần web và API cùng dùng.
 - web: Playwright, `pnpm test:ui` (ADR-013). `apps/web/e2e/pages.spec.ts` tự quét mọi trang trong menu; luồng viết ở `apps/web/e2e/flows/`.
   - Chỉ sửa bài test: `UI_SKIP_BUILD=1 pnpm test:ui flows`.
   - Bài nào đổi mật khẩu, khóa tài khoản thì tự tạo tài khoản bằng `activeAccount`, không dùng tài khoản mẫu.

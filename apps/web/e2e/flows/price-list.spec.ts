@@ -161,7 +161,7 @@ test('đồ bán thêm dài hơn một trang: tìm không dấu, thấy cả mó
   await search.fill('xoi GAC');
   await expect(rowOf(staff, 'Xôi gấc đậu xanh')).toBeVisible();
   await expect(rowOf(staff, 'Thử')).toHaveCount(0);
-  await expect(rowOf(staff, 'Combo 1')).toBeVisible();
+  await expect(staff.getByText('Combo 1', { exact: true })).toBeVisible();
 
   await search.fill('không có món này');
   await expect(staff.getByText('Không có kết quả phù hợp')).toBeVisible();

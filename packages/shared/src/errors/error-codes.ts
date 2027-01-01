@@ -44,6 +44,28 @@ export const ErrorCode = {
 
   // Bảng giá
   PRICE_NAME_TAKEN: 'PRICE_NAME_TAKEN',
+
+  // Sơ đồ quán
+  ZONE_NAME_TAKEN: 'ZONE_NAME_TAKEN',
+  SEAT_TYPE_NAME_TAKEN: 'SEAT_TYPE_NAME_TAKEN',
+  /** Số chỗ đã có, kể cả ở chỗ đã ngưng dùng. */
+  SEAT_NUMBER_TAKEN: 'SEAT_NUMBER_TAKEN',
+  /** Tạo sơ đồ mẫu khi quán đã có chỗ ngồi. */
+  FLOOR_PLAN_NOT_EMPTY: 'FLOOR_PLAN_NOT_EMPTY',
+  /** Tạm ngưng hoặc ngưng dùng chỗ còn lượt giữ chưa kết thúc. */
+  SEAT_HAS_BOOKINGS: 'SEAT_HAS_BOOKINGS',
+
+  // Giữ chỗ
+  /** Giờ giữ ngoài giờ mở cửa, đã qua hoặc quá xa. */
+  BOOKING_PERIOD_INVALID: 'BOOKING_PERIOD_INVALID',
+  /** Chỗ đã giữ cho lượt khác trong khung giờ này. */
+  BOOKING_SEAT_TAKEN: 'BOOKING_SEAT_TAKEN',
+  /** Chỗ đang tạm ngưng hoặc đã ngưng dùng. */
+  BOOKING_SEAT_UNAVAILABLE: 'BOOKING_SEAT_UNAVAILABLE',
+  /** Các chỗ đã chọn không đủ cho số khách. */
+  BOOKING_CAPACITY: 'BOOKING_CAPACITY',
+  /** Trạng thái hiện tại không cho làm việc này. */
+  BOOKING_STATUS_CONFLICT: 'BOOKING_STATUS_CONFLICT',
 } as const;
 
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];

@@ -43,6 +43,23 @@ export const API_ROUTES = {
   EXTRA_ITEM_STOP: 'extra-items/:id/stop-selling',
   EXTRA_ITEM_RESUME: 'extra-items/:id/resume-selling',
 
+  FLOOR_PLAN: 'floor-plan',
+  FLOOR_PLAN_SAMPLE: 'floor-plan/sample',
+  FLOOR_PLAN_SEATS: 'floor-plan/seats',
+  ZONES: 'zones',
+  ZONE: 'zones/:id',
+  SEAT_TYPES: 'seat-types',
+  SEAT_TYPE: 'seat-types/:id',
+  SEAT_PAUSE: 'seats/:id/pause',
+  SEAT_RESUME: 'seats/:id/resume',
+
+  BOOKINGS: 'bookings',
+  BOOKING: 'bookings/:id',
+  BOOKING_ARRIVE: 'bookings/:id/arrive',
+  BOOKING_CANCEL: 'bookings/:id/cancel',
+  BOOKING_NO_SHOW: 'bookings/:id/no-show',
+  BOOKING_REOPEN: 'bookings/:id/reopen',
+
   /** Vercel Cron gọi mỗi ngày. */
   JOB_RETENTION: 'jobs/retention',
 } as const;

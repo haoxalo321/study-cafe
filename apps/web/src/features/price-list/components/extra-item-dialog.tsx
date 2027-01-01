@@ -3,8 +3,8 @@
 import { createExtraItemSchema, type ExtraItemRow } from '@cafe/shared';
 import { useTranslations } from 'next-intl';
 import { TextField } from '@/components/common/form-field';
+import { MoneyField, toAmount } from '@/components/common/money-field';
 import { extraItemsApi } from '../api/price-list.api';
-import { PriceField, toPrice } from './price-field';
 import { type PriceDialogProps, PriceFormDialog } from './price-form-dialog';
 
 interface FormValues {
@@ -14,7 +14,7 @@ interface FormValues {
 
 const EMPTY: FormValues = { name: '', price: '' };
 const toForm = ({ name, price }: ExtraItemRow): FormValues => ({ name, price: String(price) });
-const toInput = ({ name, price }: FormValues) => ({ name, price: toPrice(price) });
+const toInput = ({ name, price }: FormValues) => ({ name, price: toAmount(price) });
 
 export function ExtraItemDialog(props: PriceDialogProps<ExtraItemRow>) {
   const t = useTranslations('price-list');
@@ -31,7 +31,7 @@ export function ExtraItemDialog(props: PriceDialogProps<ExtraItemRow>) {
       {(form) => (
         <>
           <TextField form={form} name="name" label={t('field.extraItem')} autoComplete="off" />
-          <PriceField form={form} name="price" label={t('field.price')} />
+          <MoneyField form={form} name="price" label={t('field.price')} />
         </>
       )}
     </PriceFormDialog>

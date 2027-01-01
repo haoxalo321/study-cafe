@@ -1,0 +1,15 @@
+{
+  "error": {
+    "notFound": "This booking was not found",
+    "endBeforeStart": "The end time must be after the start time",
+    "outsideOpening": "The café is open from {from} to {to}. Choose another time.",
+    "tooFar": "Bookings can be made up to {days} days ahead",
+    "past": "This time has passed. Choose another time.",
+    "seatTaken": "Seat {number} is already booked from {from} to {to}. Choose another seat or time.",
+    "seatPaused": "Seat {number} is paused. Choose another seat.",
+    "seatRetired": "The chosen seat is no longer in use. Choose another seat.",
+    "capacity": "The chosen seats fit {room} people, but this booking has {guests} guests. Choose more seats.",
+    "ticketStopped": "This combo is no longer on sale. Choose another combo.",
+    "status": "This booking has just changed, so this action isn't available. Check the booking again."
+  }
+}

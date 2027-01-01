@@ -2,6 +2,7 @@
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { type ReactNode, useState } from 'react';
+import { DiscardDialog } from '@/components/common/discard-dialog';
 import { Toaster } from '@/components/ui/sonner';
 import { ApiRequestError } from '@/lib/api/api-error';
 
@@ -27,6 +28,7 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={client}>
       {children}
+      <DiscardDialog />
       <Toaster richColors position="top-right" />
     </QueryClientProvider>
   );

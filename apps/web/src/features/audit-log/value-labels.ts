@@ -11,6 +11,10 @@ export const VALUE_LABEL_GROUPS: Record<AuditEntity, Partial<Record<AuditField, 
   [AuditEntity.ACCOUNT]: { role: 'role', status: 'accountStatus' },
   [AuditEntity.TICKET_TYPE]: {},
   [AuditEntity.EXTRA_ITEM]: {},
+  [AuditEntity.ZONE]: {},
+  [AuditEntity.SEAT_TYPE]: { shape: 'seatShape' },
+  [AuditEntity.SEAT]: {},
+  [AuditEntity.BOOKING]: { closing: 'bookingStatus' },
 };
 
 /** Nhãn mà trang chi tiết phải gửi xuống trình duyệt: tên nhóm tính lúc chạy nên máy không tự tìm ra. */

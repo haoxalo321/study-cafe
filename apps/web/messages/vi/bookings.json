@@ -1,0 +1,127 @@
+{
+  "title": "Giữ chỗ",
+  "add": "Giữ chỗ",
+  "search": "Tên khách hoặc số chỗ",
+  "note": "Sơ đồ chỉ hiển thị chỗ được giữ trước.",
+  "empty": "Chưa có lượt giữ chỗ nào trong ngày này.",
+  "notFound": "Không tìm thấy lượt giữ phù hợp.",
+  "erasedName": "Đã xóa tên",
+  "summary": "{bookings} lượt · {guests} khách",
+  "seats": "Chỗ {numbers}",
+  "guests": "{count} khách",
+  "showOnMap": "Xem trên sơ đồ",
+  "paid": "Cọc {deposit} / {total}",
+  "unpaid": "Chưa cọc, tổng {total}",
+  "cancelledBecause": "Lý do hủy: {reason}",
+  "noBooking": "Không có lượt giữ",
+  "seatWithout": "Chỗ {number}: Không có lượt giữ.",
+  "outdated": "Không cập nhật được danh sách. Nội dung đang hiển thị được tải lúc {time}.",
+  "tab": {
+    "list": "Danh sách",
+    "map": "Sơ đồ",
+    "message": "Nhập từ tin nhắn",
+    "manual": "Nhập thủ công"
+  },
+  "day": {
+    "previous": "Ngày trước",
+    "next": "Ngày sau",
+    "pick": "Chọn ngày",
+    "today": "Hôm nay",
+    "todayIs": "Hôm nay, {date}"
+  },
+  "group": {
+    "expected": "Đang chờ khách đến",
+    "booked": "Đã giữ",
+    "arrived": "Đã đến",
+    "ended": "Vắng mặt, đã hủy"
+  },
+  "action": {
+    "menu": "Thao tác với lượt của {name}",
+    "arrive": "Đánh dấu đã đến",
+    "edit": "Sửa",
+    "move": "Đổi chỗ",
+    "copy": "Sao chép tin xác nhận",
+    "noShow": "Đánh dấu vắng mặt",
+    "cancel": "Hủy giữ chỗ",
+    "reopen": "Hoàn tác"
+  },
+  "arrive": {
+    "title": "Đánh dấu {name} đã đến?",
+    "description": "Lượt giữ {period}, {seats}."
+  },
+  "noShow": {
+    "title": "Đánh dấu {name} vắng mặt?",
+    "description": "Lượt giữ chỗ sẽ kết thúc với trạng thái vắng mặt. {seats} có thể giữ cho khách khác."
+  },
+  "cancel": {
+    "title": "Hủy giữ chỗ của {name}",
+    "reason": "Lý do hủy"
+  },
+  "message": {
+    "label": "Tin xác nhận",
+    "example": "Ví dụ:\n{sample}",
+    "complete": "Đã nhập đủ thông tin từ tin nhắn. Vui lòng kiểm tra trước khi lưu.",
+    "missing": "Chưa xác định được {fields}. Vui lòng nhập bổ sung.",
+    "unread": "Các dòng cần kiểm tra:",
+    "notABooking": "Nội dung chưa đúng mẫu tin xác nhận. Vui lòng nhập theo tin mẫu bên dưới hoặc chọn Nhập thủ công.",
+    "moreThanOne": "Nội dung có nhiều hơn một lượt giữ chỗ. Vui lòng nhập từng tin nhắn.",
+    "copySample": "Sao chép tin mẫu",
+    "suggestion": "Gợi ý sửa:",
+    "applyFix": "Sửa theo gợi ý"
+  },
+  "form": {
+    "add": "Giữ chỗ mới",
+    "edit": "Sửa lượt giữ chỗ",
+    "move": "Đổi chỗ cho {name}",
+    "save": "Lưu giữ chỗ",
+    "noTicket": "Không chọn combo",
+    "pickTime": "Chọn giờ",
+    "seatRequestExample": "Ví dụ: Ghế đôi",
+    "noteExample": "Ví dụ: Ghế hướng ra mặt tiền",
+    "priceIs": "Theo bảng giá là {price}.",
+    "priceDiffers": "Tổng tiền trong tin nhắn là {total}, theo bảng giá là {price}. Vui lòng kiểm tra lại.",
+    "duplicate": "{name} đã có lượt giữ chỗ lúc {time}. Vui lòng kiểm tra trước khi lưu.",
+    "notSaved": "Chưa lưu được lượt giữ chỗ. Vui lòng kiểm tra kết nối mạng và thử lại."
+  },
+  "field": {
+    "guestName": "Tên khách",
+    "date": "Ngày",
+    "startTime": "Giờ bắt đầu",
+    "endTime": "Giờ kết thúc",
+    "guestCount": "Số khách",
+    "seatRequest": "Loại bàn",
+    "total": "Tổng tiền",
+    "deposit": "Tiền cọc",
+    "ticketName": "Combo",
+    "note": "Ghi chú",
+    "seats": "Chỗ giữ"
+  },
+  "pick": {
+    "suggested": "Gợi ý",
+    "useSuggestion": "Dùng chỗ gợi ý",
+    "none": "Chưa chọn chỗ",
+    "hint": "Nhấn vào sơ đồ để chọn hoặc bỏ chọn chỗ.",
+    "waiting": "Vui lòng nhập giờ và số khách để xem chỗ gợi ý, hoặc chọn trên sơ đồ.",
+    "full": "Không còn chỗ phù hợp trong khung giờ này. Vui lòng đổi loại bàn hoặc đổi giờ.",
+    "missedZone": "Khu {zone} không còn chỗ phù hợp. Hệ thống gợi ý chỗ ở khu khác.",
+    "tooFew": "Các chỗ đã chọn chỉ đủ cho {room} người. Vui lòng chọn thêm chỗ.",
+    "taken": "Chỗ {number} đã có lượt giữ từ {from} đến {to}. Vui lòng chọn chỗ khác hoặc đổi giờ.",
+    "paused": "Chỗ {number} đang tạm ngưng. Vui lòng chọn chỗ khác.",
+    "takenGroup": "Đã giữ trong khung giờ này",
+    "free": "Chưa có lượt giữ trong khung giờ này"
+  },
+  "noPlan": {
+    "title": "Chưa có sơ đồ quán.",
+    "description": "Vui lòng thiết lập sơ đồ trước khi giữ chỗ.",
+    "open": "Mở Sơ đồ quán"
+  },
+  "done": {
+    "saved": "Đã lưu giữ chỗ",
+    "arrived": "Đã ghi nhận khách đến",
+    "noShow": "Đã đánh dấu vắng mặt",
+    "cancelled": "Đã hủy giữ chỗ",
+    "reopened": "Đã hoàn tác",
+    "copied": "Đã sao chép tin xác nhận",
+    "sampleCopied": "Đã sao chép tin mẫu"
+  }
+}

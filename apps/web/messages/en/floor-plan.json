@@ -1,0 +1,98 @@
+{
+  "title": "Floor plan",
+  "wholeFloor": "Whole floor",
+  "allZones": "All zones",
+  "legend": "Legend",
+  "people": "{count, plural, one {# person} other {# people}}",
+  "typeWithCapacity": "{name} ({count, plural, one {# person} other {# people}})",
+  "tab": {
+    "map": "Floor plan",
+    "list": "List"
+  },
+  "place": {
+    "entrance": "Entrance",
+    "counter": "Counter",
+    "street": "Street"
+  },
+  "seat": {
+    "name": "Seat {number}",
+    "label": "Seat {number}, {type}, {zone}",
+    "pausedBecause": "Paused: {reason}"
+  },
+  "status": {
+    "open": "Open",
+    "paused": "Paused"
+  },
+  "field": {
+    "seat": "Seat number",
+    "zone": "Zone",
+    "seatType": "Seat type",
+    "capacity": "Capacity",
+    "status": "Status"
+  },
+  "action": {
+    "menu": "Actions for seat {number}",
+    "pause": "Pause",
+    "resume": "Reopen",
+    "edit": "Edit",
+    "editNamed": "Edit {name}"
+  },
+  "pause": {
+    "title": "Pause seat {number}",
+    "reason": "Reason for pausing",
+    "reasonExample": "Example: Broken lamp"
+  },
+  "empty": {
+    "title": "No seats yet.",
+    "owner": "Use the sample floor plan or add seats.",
+    "staff": "Ask the owner to set up the floor plan.",
+    "sample": "Use sample floor plan"
+  },
+  "zone": {
+    "title": "Zones",
+    "add": "Add zone",
+    "edit": "Rename zone",
+    "name": "Zone name"
+  },
+  "seatType": {
+    "title": "Seat types",
+    "add": "Add seat type",
+    "edit": "Edit seat type",
+    "name": "Seat type name",
+    "shape": "Drawing on the floor plan"
+  },
+  "edit": {
+    "open": "Edit floor plan",
+    "add": "Add seat",
+    "hint": "Drag to move, or select a seat and use the arrow keys.",
+    "zoneLabel": "Zone name {name}",
+    "right": "Seat to the right",
+    "noRight": "None",
+    "turnLeft": "Rotate left",
+    "turnRight": "Rotate right",
+    "retire": "Retire seat",
+    "drop": "Remove this seat",
+    "reuse": "Retired seats",
+    "reusePick": "Select a seat to use again",
+    "number": {
+      "invalid": "Enter a number from 1 to 999.",
+      "taken": "This number is already in use. Choose another one."
+    },
+    "fixNumber": "The floor plan wasn't saved. Check the seat number.",
+    "needZoneAndType": "Add a zone and a seat type first.",
+    "full": "All seat numbers from 1 to 999 are in use.",
+    "discard": "Discard changes",
+    "discardTitle": "Discard unsaved changes?",
+    "discardDescription": "The floor plan will return to the last saved version."
+  },
+  "done": {
+    "sample": "Sample floor plan created",
+    "saved": "Floor plan saved",
+    "paused": "Seat {number} paused",
+    "resumed": "Seat {number} reopened",
+    "zoneAdded": "Zone added",
+    "zoneSaved": "Zone renamed",
+    "seatTypeAdded": "Seat type added",
+    "seatTypeSaved": "Seat type saved"
+  }
+}

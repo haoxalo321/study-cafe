@@ -33,6 +33,7 @@ const NOT_AUDITED: Record<string, string> = {
   email_logs: 'Bản thân là nhật ký',
   audit_logs: 'Bản thân là nhật ký',
   security_events: 'Bản thân là nhật ký',
+  booking_seats: 'Chỗ của lượt giữ, chỉ có mã nên đọc không hiểu. Xem chỗ hiện tại ngay trên lượt giữ',
   idempotency_keys: 'Dữ liệu kỹ thuật, giữ một ngày',
 };
 

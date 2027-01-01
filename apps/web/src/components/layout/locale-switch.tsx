@@ -10,6 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { askDiscard } from '@/lib/ask-discard';
 import { useChangeLocale } from '@/lib/i18n/use-change-locale';
 
 /** Ô trình duyệt hay tự điền: không tính là đang gõ dở. */
@@ -30,9 +31,9 @@ export function useChooseLocale({ signedIn }: { signedIn: boolean }) {
   const t = useTranslations('common.language');
   const { change, pending } = useChangeLocale({ signedIn });
 
-  function choose(locale: Locale) {
-    if (locale === current || (hasTypedText() && !window.confirm(t('confirmLoseText')))) return;
-    change(locale);
+  async function choose(locale: Locale) {
+    if (locale === current) return;
+    if (!hasTypedText() || (await askDiscard(t('losesText')))) change(locale);
   }
   return { choose, pending };
 }
@@ -59,7 +60,7 @@ export function LocaleSwitch({ signedIn = false }: { signedIn?: boolean }) {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {LOCALES.map((locale) => (
-          <DropdownMenuItem key={locale} lang={locale} onSelect={() => choose(locale)}>
+          <DropdownMenuItem key={locale} lang={locale} onSelect={() => void choose(locale)}>
             {LOCALE_NAME[locale]}
             {locale === current && <Check className="ml-auto size-4" aria-hidden />}
           </DropdownMenuItem>

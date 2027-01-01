@@ -33,10 +33,13 @@ Deploy lần đầu dừng giữa chừng, bản chạy thật là [0.1.1](relea
 
 Bảng giá, [spec 03](features/03-price-list.md), đã code xong, chưa phát hành. Giao diện theo [theme](design/theme.md), áp dụng từ màn hình đầu tiên của 0.1.0.
 
+Sơ đồ quán ([spec 06](features/06-floor-plan.md)) và giữ chỗ ([spec 07](features/07-booking.md)): đã code xong, chưa phát hành.
+
 ## Để sau
 
+- Việc cần làm của nhân viên: đã có bản nháp [spec 08](features/08-daily-tasks.md), chưa code. Cần duyệt spec và chốt bốn câu hỏi mở ở mục 11 trước khi làm.
 - Thông báo trong ứng dụng, nhập và xuất Excel, PDF ([spec 04](features/04-system.md) mục 7).
 - Tự merge PR phát hành khi chủ dự án bình luận LGTM, như Inter-Ship (ADR-014).
 - Sao lưu định kỳ và cảnh báo khi lỗi, cần có trước khi lưu dữ liệu thật.
 
-Nghiệp vụ của quán theo mục 5 của [tài liệu sản phẩm](00-PRODUCT.md): chỗ ngồi, cách tính phần vượt giờ, lượt ngồi, tính tiền, doanh thu. Cần chốt câu 2–7 ở mục 10 của tài liệu đó trước khi viết spec.
+Nghiệp vụ của quán theo mục 5 của [tài liệu sản phẩm](00-PRODUCT.md): cách tính phần vượt giờ, lượt ngồi, tính tiền, doanh thu (ADR-018). Cần chốt câu 3–7 ở mục 10 của tài liệu đó trước khi viết spec.

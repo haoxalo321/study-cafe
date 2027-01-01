@@ -12,6 +12,7 @@ import {
   type PriceListRepositoryPort,
   TICKET_TYPE_REPOSITORY,
 } from './application/ports/price-list.repository.port.js';
+import { PriceListFacade } from './application/price-list.facade.js';
 import { PriceListQueries } from './application/price-list.queries.js';
 import {
   ExtraItemCommands,
@@ -48,11 +49,13 @@ const commandsProvider = <TInput>(
   controllers: [TicketTypeController, ExtraItemController],
   providers: [
     PriceListQueries,
+    PriceListFacade,
     { provide: PRICE_LIST_READ, useClass: PriceListReadRepository },
     { provide: TICKET_TYPE_REPOSITORY, useClass: TicketTypeRepository },
     { provide: EXTRA_ITEM_REPOSITORY, useClass: ExtraItemRepository },
     commandsProvider(TicketTypeCommands, VersionedRecord.TICKET_TYPE, TICKET_TYPE_REPOSITORY),
     commandsProvider(ExtraItemCommands, VersionedRecord.EXTRA_ITEM, EXTRA_ITEM_REPOSITORY),
   ],
+  exports: [PriceListFacade],
 })
 export class PriceListModule {}

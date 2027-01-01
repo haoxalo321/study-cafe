@@ -10,6 +10,8 @@ export interface PriceListFilter {
 export interface PriceListReadPort {
   /** Theo giá, rồi theo tên (BR-5). */
   ticketTypes(filter: PriceListFilter): Promise<TicketTypeItem[]>;
+  /** null = không có combo này hoặc đã ngừng bán. */
+  ticketNameOnSale(id: string): Promise<string | null>;
   /** Theo tên. */
   extraItems(filter: PriceListFilter): Promise<ExtraItemRow[]>;
 }

@@ -1,10 +1,11 @@
 import { AccountStatus, Role } from '@cafe/shared';
 import { hashPassword } from '../src/core/security/password-hash.js';
 import { connect } from './database.js';
+import { seedFloorPlan } from './sample-floor-plan.js';
 import { seedPriceList } from './sample-price-list.js';
 
 /**
- * Tài khoản và bảng giá mẫu để chạy ở máy dev. Chỉ chạy với database trên chính máy này: mật khẩu nằm trong repo công khai nên
+ * Tài khoản, bảng giá và sơ đồ mẫu để chạy ở máy dev. Chỉ chạy với database trên chính máy này: mật khẩu nằm trong repo công khai nên
  * không được có ở bản chạy thật. Chủ quán thật tạo bằng `pnpm create-owner`.
  */
 const PASSWORD = 'Cafe@12345';
@@ -28,6 +29,8 @@ for (const account of ACCOUNTS) {
   await db.staffUser.upsert({ where: { email: account.email }, create: data, update: data });
 }
 const priceList = await seedPriceList(db);
+const floorPlan = await seedFloorPlan(db);
 await db.$disconnect();
 console.log(`Đã tạo ${ACCOUNTS.length} tài khoản mẫu. Mật khẩu: xem prisma/seed.ts`);
 console.log(priceList ? 'Đã tạo bảng giá mẫu' : 'Đã có bảng giá, giữ nguyên');
+console.log(floorPlan ? 'Đã tạo sơ đồ mẫu' : 'Đã có chỗ ngồi, giữ nguyên');

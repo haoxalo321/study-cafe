@@ -4,9 +4,11 @@ import { WEB_ROUTES } from '@cafe/shared';
 export const ROUTES = {
   /** Trang mà email dẫn đến. */
   ...WEB_ROUTES,
+  /** Trang mở ra sau khi đăng nhập: Giữ chỗ. */
   HOME: '/',
   /** Tài khoản của người đang đăng nhập. */
   ACCOUNT: '/account',
+  FLOOR_PLAN: '/floor-plan',
   PRICE_LIST: '/price-list',
   ACCOUNTS: '/accounts',
   AUDIT_LOG: '/audit-log',

@@ -9,6 +9,9 @@ export const VersionedRecord = {
   ACCOUNT: 'account',
   TICKET_TYPE: 'ticketType',
   EXTRA_ITEM: 'extraItem',
+  ZONE: 'zone',
+  SEAT_TYPE: 'seatType',
+  BOOKING: 'booking',
 } as const;
 export type VersionedRecord = (typeof VersionedRecord)[keyof typeof VersionedRecord];
 
