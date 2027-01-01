@@ -1,6 +1,6 @@
 # ADR-004: Đăng nhập bằng tài khoản riêng, phiên lưu trong database
 
-- Trạng thái: ACCEPTED (chủ dự án duyệt ngày 2027-01-01)
+- Trạng thái: ACCEPTED (chủ dự án duyệt ngày 2027-01-01). ADR-007 thay phần tên đăng nhập và quên mật khẩu
 - Ngày: 2027-01-01
 
 ## Bối cảnh

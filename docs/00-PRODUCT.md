@@ -53,7 +53,9 @@ Quán thu tiền vé lúc khách vào hay lúc khách về là câu hỏi 3 ở 
 
 ## 5. Phạm vi
 
-### Bản đầu
+Phiên bản phát hành đầu tiên (0.1.0) chỉ có phần tài khoản và nền kỹ thuật, xem [roadmap](01-ROADMAP.md). Các chức năng của quán làm ở những phiên bản sau.
+
+### Bản đầu dùng được tại quán
 
 | Nhóm | Chức năng |
 |---|---|
@@ -154,7 +156,7 @@ Chưa trả lời:
 | 6 | Ai dùng, trên thiết bị gì? | Chủ quán và nhân viên, máy tính bảng ở quầy | Giao diện |
 | 7 | Khách có được ra ngoài rồi quay lại không? | Được, giờ vẫn tính | Lượt ngồi |
 
-## 11. Bản đầu coi là xong khi
+## 11. Bản đầu dùng được tại quán coi là xong khi
 
 - Chủ quán tự cài đặt được sơ đồ và bảng giá, không cần lập trình viên.
 - Một nhân viên mới làm được trọn luồng ở mục 4 mà không cần hướng dẫn.
