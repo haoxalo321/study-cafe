@@ -1,0 +1,33 @@
+{
+  "name": "study-cafe",
+  "private": true,
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @cafe/shared build && pnpm --parallel --filter @cafe/shared --filter @cafe/api --filter @cafe/web dev",
+    "build": "pnpm --filter @cafe/shared build && pnpm --filter @cafe/api --filter @cafe/web build",
+    "lint": "pnpm --filter @cafe/shared build && pnpm -r lint && node scripts/check-patterns.mjs && node scripts/check-i18n.mjs && node scripts/check-i18n-pages.mjs && node scripts/check-structure.mjs && node scripts/check-docs.mjs && node scripts/test-spec.mjs --check && node scripts/check-migrations.mjs && pnpm lint:arch",
+    "lint:arch": "depcruise apps/api/src --config apps/api/.dependency-cruiser.cjs && depcruise apps/web/src --config apps/web/.dependency-cruiser.cjs",
+    "typecheck": "pnpm --filter @cafe/shared build && pnpm -r typecheck",
+    "test": "pnpm --filter @cafe/shared build && pnpm -r test",
+    "test:e2e": "pnpm --filter @cafe/shared build && pnpm --filter @cafe/api test:e2e",
+    "test:ui": "pnpm --filter @cafe/shared build && pnpm --filter @cafe/web test:ui",
+    "test:ui:report": "pnpm --filter @cafe/web test:ui:report",
+    "test:spec": "node scripts/test-spec.mjs",
+    "format": "prettier --write .",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @cafe/api db:migrate",
+    "db:seed": "pnpm --filter @cafe/shared build && pnpm --filter @cafe/api db:seed",
+    "release": "pnpm --filter @cafe/shared build && node scripts/release.mjs",
+    "setup:production": "pnpm --filter @cafe/shared build && node scripts/setup-production.mjs",
+    "check:services": "pnpm --filter @cafe/shared build && pnpm --filter @cafe/api check:services",
+    "create-owner": "pnpm --filter @cafe/shared build && pnpm --filter @cafe/api create-owner"
+  },
+  "devDependencies": {
+    "dependency-cruiser": "18.9.1",
+    "prettier": "^3.10.3"
+  }
+}

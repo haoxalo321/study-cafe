@@ -1,0 +1,114 @@
+{
+  "time": {
+    "justNow": "vừa xong",
+    "monthShort": "Th{month}"
+  },
+  "explain": "Giải thích: {subject}",
+  "loading": "Đang tải…",
+  "saving": "Đang lưu…",
+  "retry": "Thử lại",
+  "back": "Quay lại",
+  "help": "Giải thích",
+  "close": "Đóng",
+  "cancel": "Hủy",
+  "confirm": "Xác nhận",
+  "processing": "Đang xử lý…",
+  "actions": "Thao tác",
+  "unavailable": "Không lấy được số liệu",
+  "breadcrumb": "Đường dẫn trang",
+  "list": {
+    "all": "Tất cả",
+    "search": "Tìm kiếm…",
+    "moreStatuses": "Trạng thái khác",
+    "more": "Khác",
+    "filters": "Bộ lọc",
+    "moreFilters": "Bộ lọc khác",
+    "fewerFilters": "Thu gọn",
+    "clear": "Xóa bộ lọc",
+    "clearSearch": "Xóa từ khóa",
+    "removeFilter": "Bỏ lọc {label}",
+    "noMatch": "Không có kết quả phù hợp",
+    "noMatchHint": "Vui lòng thử từ khóa khác hoặc bỏ bớt bộ lọc."
+  },
+  "sort": {
+    "label": "Sắp xếp",
+    "default": "Mặc định",
+    "option": {
+      "asc": "{name}, tăng dần",
+      "desc": "{name}, giảm dần"
+    },
+    "current": {
+      "asc": "đang sắp xếp tăng dần",
+      "desc": "đang sắp xếp giảm dần"
+    },
+    "next": {
+      "none": "Sắp xếp theo {by} tăng dần",
+      "asc": "Sắp xếp theo {by} giảm dần",
+      "desc": "Bỏ sắp xếp theo {by}"
+    }
+  },
+  "page": {
+    "size": "Số dòng mỗi trang",
+    "range": "Hiển thị <b>{from}–{to}</b> trên <b>{total}</b>",
+    "position": "Trang {page}/{last}",
+    "previous": "Trang trước",
+    "next": "Trang sau"
+  },
+  "pick": {
+    "search": "Gõ để tìm…",
+    "searchLabel": "Tìm trong danh sách",
+    "searching": "Đang tìm…",
+    "none": "Không tìm thấy",
+    "suggestions": "Danh sách gợi ý",
+    "notSuggested": "Không có trong danh sách gợi ý. Tên bạn nhập vẫn sẽ được lưu.",
+    "chosen": "Đã chọn {count} mục",
+    "full": "Đã chọn đủ {max} mục. Bỏ bớt một mục để chọn mục khác.",
+    "chosenList": "{label} đã chọn",
+    "remove": "Bỏ {name}"
+  },
+  "detail": {
+    "notFound": "Không tìm thấy dữ liệu",
+    "notFoundHint": "Nội dung không tồn tại hoặc bạn không có quyền xem.",
+    "failed": "Không tải được dữ liệu"
+  },
+  "unsaved": {
+    "title": "Bỏ thay đổi chưa lưu?",
+    "description": "Nội dung vừa nhập sẽ không được lưu nếu bạn đóng cửa sổ này.",
+    "keep": "Tiếp tục nhập",
+    "discard": "Bỏ thay đổi"
+  },
+  "record": {
+    "label": "Chuyển mục trong danh sách",
+    "previous": "Mục trước (phím {key})",
+    "next": "Mục sau (phím {key})"
+  },
+  "dateRangeReversed": "Ngày bắt đầu phải trước ngày kết thúc.",
+  "error": {
+    "network": "Không kết nối được máy chủ, vui lòng thử lại",
+    "sessionExpired": "Phiên đăng nhập đã hết hạn",
+    "withId": "{message} (Mã lỗi: {id})"
+  },
+  "leaveUnsaved": "Bỏ thay đổi chưa lưu? Nội dung vừa nhập sẽ không được lưu nếu bạn rời khỏi trang.",
+  "copyFailed": "Không sao chép được. Vui lòng sao chép thủ công.",
+  "bulk": {
+    "idle": "Chọn {noun} để thao tác",
+    "nothing": "Trang này không có {noun} cần xử lý",
+    "group": "Thao tác với {noun} đã chọn",
+    "selectPage": "Chọn tất cả {noun} trên trang này",
+    "selected": "Đã chọn {count}",
+    "clear": "Bỏ chọn"
+  },
+  "related": "Liên quan",
+  "reload": "Tải lại",
+  "step": "Bước",
+  "optional": "Không bắt buộc",
+  "language": {
+    "label": "Ngôn ngữ: {name}",
+    "confirmLoseText": "Nội dung đang nhập sẽ bị xóa khi đổi ngôn ngữ. Bạn có muốn tiếp tục không?"
+  },
+  "dateRange": {
+    "from": "Từ ngày",
+    "to": "Đến ngày",
+    "until": "đến"
+  }
+}

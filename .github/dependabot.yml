@@ -1,0 +1,44 @@
+# Cập nhật phụ thuộc mỗi tuần, gom thành ít PR để CI kiểm. Bản major tách PR riêng để đọc kỹ.
+version: 2
+updates:
+  # Action trong .github/workflows — giữ SHA ghim luôn mới (vd khi actions/checkout vá lỗi).
+  - package-ecosystem: github-actions
+    directory: /
+    # Bản cập nhật đi cùng lần phát hành kế tiếp.
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Ho_Chi_Minh
+    groups:
+      github-actions:
+        patterns: ['*']
+    commit-message:
+      prefix: chore(ci)
+
+  # Thư viện npm của cả monorepo (pnpm workspace).
+  - package-ecosystem: npm
+    directory: /
+    # Bản cập nhật đi cùng lần phát hành kế tiếp.
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Ho_Chi_Minh
+    open-pull-requests-limit: 5
+    groups:
+      # vitest + @vitest/* phải cùng phiên bản → luôn nâng chung.
+      vitest:
+        patterns: ['vitest', '@vitest/*']
+      # Bản vá / tính năng nhỏ gom 1 PR; bản major (có thể phá vỡ) để PR riêng.
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Kiểu Node theo máy chạy (Node 22, .nvmrc, Vercel), major mới cho dùng API mà Node 22 không có.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # typescript-eslint chưa hỗ trợ TypeScript 7, nâng tay khi hỗ trợ.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+    commit-message:
+      prefix: chore(deps)

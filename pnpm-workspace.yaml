@@ -1,0 +1,17 @@
+packages:
+  - apps/*
+  - packages/*
+
+# pnpm chỉ chạy build script của package được liệt kê ở đây.
+allowBuilds:
+  argon2: true
+  prisma: true
+  '@prisma/engines': true
+  '@prisma/client': true
+  esbuild: true
+  # Gói có sẵn bản dựng, không cần chạy script.
+  sharp: false
+  unrs-resolver: false
+  '@parcel/watcher': false
+  '@swc/core': false
+  '@scarf/scarf': false

@@ -27,6 +27,7 @@ Khác với phần mềm bán hàng cho quán cafe thông thường, đơn vị 
 |---|---|---|
 | [Láng Study Space, Hà Nội](https://www.sapo.vn/khach-hang-sapo-fnb/lang-study-space-toi-uu-van-hanh-cung-sapo) | Combo giờ kèm đồ uống, tính thêm khi vượt giờ. Có khu cafe, khu yên tĩnh, phòng họp. Khó khăn lớn nhất là canh giờ thủ công khi đông | Bài giới thiệu khách hàng của Sapo, không phải đánh giá độc lập |
 | [Một quán tại TP.HCM](https://znews.vn/cong-xuong-hoc-bai-lam-viec-tai-tphcm-ban-khong-gian-theo-gio-post1616455.html) | 40.000 đồng / 3 giờ, 55.000 đồng / 4 giờ, kèm một đồ uống. Ở lâu hơn thì gia hạn và trả thêm | Lấy từ tóm tắt kết quả tìm kiếm, chưa đối chiếu bài gốc |
+| Menu mẫu chủ dự án gửi | Combo 25.000 đồng và 30.000 đồng / 4 giờ, kèm một nước. Ăn vặt bán lẻ. Xem [khảo sát menu](research/menu-and-theme.md) | Ảnh menu, chưa hỏi quán |
 
 - Chưa tìm được bảng giá gói tháng của quán nào, nên gói trả trước chưa có căn cứ thực tế.
 - Nhiều quán khác chỉ tính tiền theo đồ uống và không giới hạn giờ. Quán kiểu đó không cần phần lớn sản phẩm này.
@@ -53,7 +54,9 @@ Quán thu tiền vé lúc khách vào hay lúc khách về là câu hỏi 3 ở 
 
 ## 5. Phạm vi
 
-### Bản đầu
+Phiên bản phát hành đầu tiên (0.1.0) chỉ có phần tài khoản và nền kỹ thuật, xem [roadmap](01-ROADMAP.md). Các chức năng của quán làm ở những phiên bản sau.
+
+### Bản đầu dùng được tại quán
 
 | Nhóm | Chức năng |
 |---|---|
@@ -147,14 +150,14 @@ Chưa trả lời:
 
 | # | Câu hỏi | Đang giả định | Ảnh hưởng |
 |---|---|---|---|
-| 2 | Tính tiền theo combo giờ, theo giờ thực tế, theo lượt hay theo đồ uống? | Combo giờ kèm đồ uống | Bảng giá, mục 5 và BR-4 |
+| 2 | Tính tiền theo combo giờ, theo giờ thực tế, theo lượt hay theo đồ uống? | Combo giờ kèm đồ uống (khớp với menu mẫu) | Bảng giá, mục 5 và BR-4 |
 | 3 | Thu tiền lúc khách vào hay lúc khách về? | Lúc khách về | Luồng chính, phiếu tính tiền |
 | 4 | Vượt giờ tính thế nào, có phút miễn phí không? | Có, theo khung | BR-4 |
 | 5 | Có bao nhiêu chỗ, mấy khu, có phòng họp thuê nguyên phòng không? | Chỉ bán từng chỗ | Sơ đồ chỗ ngồi, `Seat` |
 | 6 | Ai dùng, trên thiết bị gì? | Chủ quán và nhân viên, máy tính bảng ở quầy | Giao diện |
 | 7 | Khách có được ra ngoài rồi quay lại không? | Được, giờ vẫn tính | Lượt ngồi |
 
-## 11. Bản đầu coi là xong khi
+## 11. Bản đầu dùng được tại quán coi là xong khi
 
 - Chủ quán tự cài đặt được sơ đồ và bảng giá, không cần lập trình viên.
 - Một nhân viên mới làm được trọn luồng ở mục 4 mà không cần hướng dẫn.

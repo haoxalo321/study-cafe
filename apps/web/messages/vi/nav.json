@@ -1,0 +1,46 @@
+{
+  "label": "Menu chính",
+  "open": "Mở menu",
+  "menu": "Menu",
+  "skip": "Chuyển đến nội dung chính",
+  "pin": "Ghim {item}",
+  "unpin": "Bỏ ghim {item}",
+  "pinHint": "Ghim lên đầu menu",
+  "unpinHint": "Bỏ ghim",
+  "section": {
+    "pinned": "Đã ghim",
+    "admin": "Quản trị"
+  },
+  "item": {
+    "home": "Trang chủ",
+    "accounts": "Tài khoản",
+    "auditLog": "Nhật ký thay đổi",
+    "securityLog": "Nhật ký bảo mật"
+  },
+  "user": {
+    "keys": "Phím tắt",
+    "signOut": "Đăng xuất",
+    "signingOut": "Đang đăng xuất…",
+    "account": "Tài khoản của tôi",
+    "language": "Ngôn ngữ"
+  },
+  "forbidden": {
+    "title": "Không có quyền truy cập",
+    "description": "Vai trò của bạn không có quyền truy cập trang này. Vui lòng liên hệ chủ quán nếu cần.",
+    "home": "Về trang chủ"
+  },
+  "keys": {
+    "or": "hoặc",
+    "group": {
+      "detail": "Trang chi tiết (mở từ danh sách)",
+      "general": "Chung"
+    },
+    "item": {
+      "next": "Mục sau trong danh sách",
+      "previous": "Mục trước trong danh sách",
+      "skip": "Nhấn lần đầu để hiển thị \"Chuyển đến nội dung chính\"",
+      "close": "Đóng hộp thoại",
+      "help": "Mở bảng phím tắt này"
+    }
+  }
+}

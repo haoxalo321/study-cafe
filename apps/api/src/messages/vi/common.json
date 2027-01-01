@@ -1,0 +1,24 @@
+{
+  "http": {
+    "invalid": "Dữ liệu gửi lên không hợp lệ",
+    "signIn": "Vui lòng đăng nhập",
+    "forbidden": "Bạn không có quyền thực hiện thao tác này",
+    "notFound": "Không tìm thấy nội dung này",
+    "tooLarge": "Dữ liệu gửi lên quá lớn",
+    "tooFast": "Bạn thao tác quá nhanh, vui lòng thử lại sau",
+    "busy": "Hệ thống đang bận, vui lòng thử lại sau ít phút",
+    "internal": "Đã có lỗi hệ thống, vui lòng thử lại sau",
+    "crossSite": "Yêu cầu không hợp lệ. Vui lòng tải lại trang và thử lại."
+  },
+  "auth": {
+    "session": "Phiên đăng nhập không hợp lệ hoặc đã hết hạn"
+  },
+  "record": {
+    "stale": "Nội dung này vừa được người khác cập nhật. Vui lòng tải lại để xem bản mới nhất.",
+    "badKey": "Mã chống gửi trùng không hợp lệ",
+    "resent": "Yêu cầu này đã được gửi với nội dung khác. Vui lòng tải lại trang và thử lại."
+  },
+  "file": {
+    "notFound": "Tệp này không còn trên hệ thống"
+  }
+}

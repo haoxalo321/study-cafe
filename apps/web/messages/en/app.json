@@ -1,0 +1,16 @@
+{
+  "tagline": "Study café management",
+  "description": "Management software for study cafés",
+  "error": {
+    "title": "Something went wrong",
+    "description": "This page could not be loaded. Please try again. If the problem continues, contact the owner and include the code below.",
+    "code": "Error code: {digest}",
+    "retry": "Try again",
+    "home": "Go to home page"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The address is incorrect or the page no longer exists. Please check the address or go to the home page.",
+    "home": "Go to home page"
+  }
+}

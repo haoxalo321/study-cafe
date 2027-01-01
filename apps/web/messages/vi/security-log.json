@@ -1,0 +1,11 @@
+{
+  "title": "Nhật ký bảo mật",
+  "search": "Tìm theo tên, email",
+  "empty": "Chưa có sự kiện nào.",
+  "help": "Các lần giống nhau trong 10 phút được gộp thành một dòng. Nhật ký được giữ 180 ngày.",
+  "time": "Thời gian",
+  "event": "Sự kiện",
+  "account": "Tài khoản",
+  "unknownAccount": "Không có tài khoản",
+  "times": "{count} lần"
+}

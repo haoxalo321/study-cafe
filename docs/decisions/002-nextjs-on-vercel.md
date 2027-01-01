@@ -1,6 +1,6 @@
 # ADR-002: Một ứng dụng Next.js gồm cả giao diện và API, chạy trên Vercel
 
-- Trạng thái: ACCEPTED (chủ dự án chốt ngày 2027-01-01)
+- Trạng thái: SUPERSEDED by ADR-006 (2027-01-01)
 - Ngày: 2027-01-01
 
 ## Bối cảnh

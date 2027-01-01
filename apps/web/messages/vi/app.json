@@ -1,0 +1,16 @@
+{
+  "tagline": "Quản lý quán cà phê học bài",
+  "description": "Phần mềm quản lý quán cà phê học bài",
+  "error": {
+    "title": "Đã có lỗi xảy ra",
+    "description": "Không tải được trang này. Vui lòng thử lại. Nếu vẫn lỗi, hãy liên hệ chủ quán và gửi kèm mã bên dưới.",
+    "code": "Mã lỗi: {digest}",
+    "retry": "Thử lại",
+    "home": "Về trang chủ"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Đường dẫn không đúng hoặc trang không còn tồn tại. Vui lòng kiểm tra lại địa chỉ hoặc quay về trang chủ.",
+    "home": "Về trang chủ"
+  }
+}

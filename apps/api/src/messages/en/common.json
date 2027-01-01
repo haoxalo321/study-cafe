@@ -1,0 +1,24 @@
+{
+  "http": {
+    "invalid": "The submitted data is not valid",
+    "signIn": "Please sign in",
+    "forbidden": "You do not have permission to do this",
+    "notFound": "This content was not found",
+    "tooLarge": "The submitted data is too large",
+    "tooFast": "You are going too fast. Please try again later",
+    "busy": "The system is busy. Please try again in a few minutes",
+    "internal": "Something went wrong. Please try again later",
+    "crossSite": "Invalid request. Please reload the page and try again."
+  },
+  "auth": {
+    "session": "Your session is invalid or has expired"
+  },
+  "record": {
+    "stale": "Someone else has just updated this. Please reload to see the latest version.",
+    "badKey": "Invalid resend key",
+    "resent": "This request was already sent with different content. Please reload the page and try again."
+  },
+  "file": {
+    "notFound": "This file is no longer available"
+  }
+}
