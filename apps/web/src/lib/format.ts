@@ -1,4 +1,4 @@
-import { BUSINESS_TIME_ZONE, BUSINESS_UTC_OFFSET } from '@cafe/shared';
+import { BUSINESS_TIME_ZONE, DAY_MS, HOUR_MS, MINUTE_MS } from '@cafe/shared';
 
 /** Hiển thị khi không có giá trị. */
 export const EMPTY_VALUE = '—';
@@ -21,9 +21,6 @@ export function initialsOf(fullName: string): string {
   return (words.length > 1 ? `${words[0]?.[0] ?? ''}${last[0] ?? ''}` : last.slice(0, 2)).toUpperCase();
 }
 
-const MINUTE_MS = 60_000;
-const HOUR_MS = 60 * MINUTE_MS;
-const DAY_MS = 24 * HOUR_MS;
 /** Quá số ngày này → hiện ngày giờ đầy đủ thay cho thời gian tương đối. */
 const RELATIVE_MAX_DAYS = 7;
 /** Ngày lịch theo giờ Việt Nam dạng `YYYY-MM-DD` (locale en-CA cho đúng thứ tự) — để tính "hôm qua" theo lịch, không theo 24 giờ. */
@@ -34,18 +31,6 @@ const DAY_KEY = new Intl.DateTimeFormat('en-CA', {
   day: '2-digit',
 });
 const calendarDay = (ms: number) => Date.parse(DAY_KEY.format(ms)) / DAY_MS;
-
-/**
- * Số ngày lịch (giờ Việt Nam) từ hôm nay tới ngày `YYYY-MM-DD`: 0 = hôm nay, âm = đã qua.
- */
-export function daysUntil(dateOnly: string, now: number = Date.now()): number {
-  return Math.round(Date.parse(dateOnly.slice(0, 10)) / DAY_MS - calendarDay(now));
-}
-
-/** "Hôm nay" theo giờ Việt Nam, dạng `YYYY-MM-DD` — giá trị mặc định cho ô ngày. */
-export function todayDateOnly(): string {
-  return DAY_KEY.format(new Date());
-}
 
 /** Ngày (giờ Việt Nam, `YYYY-MM-DD`) của 1 thời điểm ISO — nhóm danh sách theo ngày. */
 export function dateOnlyOf(value: string | number): string {
@@ -62,11 +47,6 @@ const TIME_OF_DAY = new Intl.DateTimeFormat('en-GB', {
 /** Giờ trong ngày (giờ Việt Nam, `HH:mm`) của 1 thời điểm ISO — giá trị mặc định ô giờ. */
 export function timeOfDay(value: string | number): string {
   return TIME_OF_DAY.format(new Date(value));
-}
-
-/** Ngày `YYYY-MM-DD` + giờ `HH:mm` nhập theo giờ Việt Nam → thời điểm ISO 8601 có múi giờ gửi API. */
-export function businessInstant(dateOnly: string, time: string): string {
-  return `${dateOnly}T${time}:00${BUSINESS_UTC_OFFSET}`;
 }
 
 export interface FormatWords {
@@ -94,6 +74,7 @@ export function createFormat(locale: string, { justNow }: FormatWords) {
   });
   const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
   const integer = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+  const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'VND' });
   const oneDecimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 });
 
@@ -127,6 +108,8 @@ export function createFormat(locale: string, { justNow }: FormatWords) {
     },
     /** Số nguyên có dấu ngăn hàng nghìn. */
     formatInteger: (value: number): string => integer.format(value),
+    /** Tiền đồng: "25.000 ₫". */
+    formatMoney: (value: number): string => money.format(value),
     /** Tối đa 1 chữ số lẻ. */
     formatDecimal: (value: number): string => oneDecimal.format(value),
     /** Tỷ lệ 0–1 → "67 %". Không có → "—". */

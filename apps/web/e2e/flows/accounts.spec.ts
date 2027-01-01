@@ -14,7 +14,7 @@ import { confirm, expect, ready, signIn, test } from '../support/test';
 test('thêm nhân viên: nhận email mời, đặt mật khẩu rồi đăng nhập được', async ({ as, page }) => {
   const account = await activeAccount(await as(ACCOUNT.OWNER), page, 'Nhân viên mới');
   await signIn(page, account, NEW_PASSWORD);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(account.fullName);
+  await expect(page.getByRole('banner')).toContainText(account.fullName);
 });
 
 test('gửi lại lời mời thì liên kết cũ hết tác dụng', async ({ as, page }) => {

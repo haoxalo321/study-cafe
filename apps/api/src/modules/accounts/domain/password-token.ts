@@ -1,10 +1,7 @@
-import { INVITATION_LINK_HOURS, RESET_LINK_MINUTES } from '@cafe/shared';
+import { HOUR_MS, INVITATION_LINK_HOURS, MINUTE_MS, RESET_LINK_MINUTES } from '@cafe/shared';
 
 export const PasswordTokenPurpose = { INVITATION: 'INVITATION', RESET: 'RESET' } as const;
 export type PasswordTokenPurpose = (typeof PasswordTokenPurpose)[keyof typeof PasswordTokenPurpose];
-
-const MINUTE_MS = 60_000;
-const HOUR_MS = 60 * MINUTE_MS;
 
 const TTL_MS: Record<PasswordTokenPurpose, number> = {
   [PasswordTokenPurpose.INVITATION]: INVITATION_LINK_HOURS * HOUR_MS,

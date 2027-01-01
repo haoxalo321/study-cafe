@@ -39,11 +39,20 @@ Thêm nhân viên bằng email, đổi vai trò, khóa và mở khóa tài kho�
 
 1. Trên `dev` mới nhất: `pnpm release --preview` để xem số phiên bản và các thay đổi đang chờ.
 2. Nhánh `chore/release-<phiên bản>`: chạy `pnpm release "<tên phiên bản>"`, commit, PR vào `dev`. Từ lúc này không gộp thêm PR vào `dev` cho đến khi phát hành xong.
-3. `pnpm release --pr` tạo PR `dev` → `main`, có danh sách thay đổi, migration và biến môi trường mới. Đặt các biến đó ở Vercel trước khi merge.
+3. `pnpm release --pr` tạo PR `dev` → `main`, có danh sách thay đổi, migration và biến môi trường mới, theo mẫu PR của repo. Điền tiếp chỗ lệnh nhắc. Đặt các biến đó ở Vercel trước khi merge.
 4. Chủ dự án nhắn **LGTM**. Merge bằng **merge commit**, giữ nhánh `dev`. GitHub Actions deploy (`docs/06-DEPLOY.md`).
 5. Deploy xanh: `pnpm release --tag` tạo tag và GitHub Release. Lệnh dừng khi bản đang chạy chưa có phiên bản này.
 
 CI báo đỏ ở PR vào `main` khi nhánh nguồn sai, còn mẩu chưa gộp, chưa có phiên bản mới, hoặc `main` có bản sửa gấp mà `dev` chưa có (`scripts/ci-release-pr.sh`).
+
+### Một phiên bản tại một thời điểm
+
+Mỗi thời điểm chỉ có **một** phiên bản chờ phát hành và **một** PR `dev` → `main`. Phiên bản được coi là phát hành xong khi đã deploy và có tag.
+
+- Đang có phiên bản chờ thì PR khác ở lại nhánh của nó, merge vào `dev` sau khi phát hành xong.
+- Chủ dự án muốn đưa thêm thay đổi vào bản đang chờ thì gộp vào **chính bản đó**: merge vào `dev`, đưa mẩu ghi chú của bản đang chờ trở lại `next/`, xóa tệp phiên bản cũ, chạy lại `pnpm release`. Số phiên bản tính lại theo bảng ở trên, số cũ bỏ.
+- Dùng tiếp PR `dev` → `main` đang mở: đổi tiêu đề và mô tả theo `pnpm release --pr --preview`, rồi xin LGTM lại.
+- Cần sửa gấp bản đang chạy thì phát hành bản sửa gấp trước, gộp ngược vào `dev`, rồi mới phát hành tiếp bản đang chờ.
 
 ### Sửa gấp
 
@@ -55,6 +64,7 @@ CI báo đỏ ở PR vào `main` khi nhánh nguồn sai, còn mẩu chưa gộp,
 
 | Phiên bản | Ngày | Bản sửa cho | Nội dung chính |
 |---|---|---|---|
+| [0.3.0](0.3.0.md) | 01/01/2027 |  | Giữ chỗ, sơ đồ quán, bảng giá |
 | [0.2.0](0.2.0.md) | 01/01/2027 |  | Nhật ký email, thương hiệu PITSTOP |
 | [0.1.1](0.1.1.md) | 01/01/2027 | [0.1.0](0.1.0.md) | Sửa bước deploy |
 | [0.1.0](0.1.0.md) | 01/01/2027 |  | Nền tảng: tài khoản, phân quyền, nhật ký |

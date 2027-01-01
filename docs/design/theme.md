@@ -23,7 +23,8 @@ Tên biến theo shadcn/ui (ADR-006).
 | `--primary`, `--sidebar` | `#8B3B22` | Nút chính, liên kết, menu bên |
 | `--sidebar-primary` | trắng 12% | Nền của mục đang mở trên menu bên |
 | `--sidebar-heading` | `#F6C98A` | Nhãn nhóm và vạch của mục đang mở trên menu bên |
-| `--primary-hover`, `--sidebar-accent` | `#6F2E1A` | Nút chính khi rê chuột, mục menu bên khi rê chuột |
+| `--primary-hover` | `#6F2E1A` | Nút chính khi rê chuột |
+| `--sidebar-accent` | trắng 6% | Mục menu bên khi rê chuột |
 | `--primary-foreground` | `#FFFFFF` | Chữ trên nút chính |
 | `--sidebar-foreground` | `#F3E6D6` | Chữ trên menu bên |
 | `--accent` | `#F6E4DA` | Nền của lựa chọn đang bật, dòng đang rê chuột |
@@ -39,7 +40,7 @@ Tên biến theo shadcn/ui (ADR-006).
 | `--destructive` | `#C01F33` | Lỗi, việc nguy hiểm |
 | `--destructive-soft` | `#FDE8EC` | Nền thông báo lỗi |
 | `--success` / `--success-soft` | `#1F6B45` / `#E4F2EA` | Đang bán, thành công |
-| `--warning` / `--warning-soft` | `#855000` / `#FDF0D5` | Hết món, sắp hết giờ |
+| `--warning` / `--warning-soft` | `#855000` / `#FDF0D5` | Sắp hết giờ |
 | `--info` / `--info-soft` | `#1F5C7A` / `#E3EFF5` | Đang chờ, thông tin |
 
 ### Tương phản đã đo (WCAG 2)
@@ -81,13 +82,17 @@ Không dùng `--border` làm viền duy nhất của ô nhập.
 
 ## 4. Hình khối
 
-Kích thước và bố cục lấy theo component dùng chung chép từ Inter-Ship (ADR-009), không đặt riêng.
+Kích thước, bố cục và hình khối lấy theo Inter-Ship (ADR-009), chỉ màu là của PITSTOP. Chủ dự án chốt ngày 2027-01-01.
 
 | Thành phần | Quy định |
 |---|---|
-| Bo góc | Gốc `--radius` 0,625rem. Nút, ô nhập 10px. Thẻ 14px |
-| Bóng | Chỉ hộp thoại và menu thả xuống có bóng. Thẻ dùng đường kẻ |
-| Sọc chéo đất nung và kem | Chỉ ở trang đăng nhập và trang lỗi. Không dùng ở bảng, biểu mẫu |
+| Bo góc | Gốc `--radius` 0,875rem. Nút bo tròn hai đầu. Ô nhập 12px. Thẻ khoảng 20px |
+| Bóng | Hộp thoại, menu thả xuống, và thẻ nhấn được khi rê chuột. Thẻ thường dùng đường kẻ |
+| Thẻ nhấn được khi rê chuột | Nhấc 2px, có bóng, viền `--border-hover`. Tắt khi người dùng bật giảm chuyển động |
+| Tiêu đề trang | Gạch dưới 48 × 4px, ba màu: đất nung, vàng, nâu đậm |
+| Ô biểu tượng | Lục giác, cùng dáng với logo |
+| Sọc chéo đất nung và kem | Trang đăng nhập, trang lỗi, và một vạch 4px ở mép trên màn hình làm việc như Inter-Ship. Không dùng ở bảng, biểu mẫu |
+| Trang đăng nhập | Cột trái là tranh không gian quán (`components/layout/scene/workspace.svg`), câu thương hiệu đặt trên mảng tường trống. Màn hẹp còn một dải tranh phía trên. Tranh chỉ để trang trí, chuyển động chậm và tắt khi người dùng bật giảm chuyển động |
 | Vùng chạm | Xem `.claude/rules/frontend.md` |
 
 ## 5. Chưa làm

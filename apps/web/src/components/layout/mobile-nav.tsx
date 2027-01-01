@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { type MouseEvent, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { BrandMark } from './brand';
+import { BrandMark, SidebarFooter } from './brand';
 import { NavLinks } from './nav-links';
 
 /** Menu dạng ngăn kéo cho màn < 1024px. Chọn 1 mục → tự đóng. */
@@ -37,6 +37,7 @@ export function MobileNav() {
         <div className="flex-1 overflow-y-auto px-3 py-5 [&_a]:min-h-11" onClick={closeOnLink}>
           <NavLinks />
         </div>
+        <SidebarFooter />
       </SheetContent>
     </Sheet>
   );

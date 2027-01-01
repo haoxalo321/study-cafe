@@ -7,6 +7,6 @@ for (const account of Object.values(ACCOUNT))
     await signIn(page, account);
     await page.waitForURL((url) => url.pathname === ROUTES.HOME);
     await ready(page);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(account.fullName);
+    await expect(page.getByRole('banner')).toContainText(account.fullName);
     await page.context().storageState({ path: sessionFile(account) });
   });

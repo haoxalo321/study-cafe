@@ -2,7 +2,20 @@
 
 Chỉ làm việc thuộc phiên bản đang mở. Ý mới ghi vào "Để sau".
 
-## 0.2.0: Nhật ký email, thương hiệu PITSTOP (chờ phát hành)
+## 0.3.0: Giữ chỗ, sơ đồ quán, bảng giá (chờ phát hành)
+
+| Việc | Spec | Tình trạng |
+|---|---|---|
+| Bảng giá: combo giờ, đồ bán thêm | [03](features/03-price-list.md) | Xong |
+| Sơ đồ quán: xem, tạm ngưng chỗ, chỉnh sửa | [06](features/06-floor-plan.md) | Xong. Chưa có bảng test case, chưa có người mới dùng thử |
+| Giữ chỗ: từ tin nhắn hoặc thủ công, chống trùng giờ | [07](features/07-booking.md) | Xong. Chưa có bảng test case, chưa có người mới dùng thử |
+| Menu, hình khối, trang đăng nhập mới | [04](features/04-system.md) | Xong |
+
+[Ghi chú phát hành](releases/0.3.0.md).
+
+Sau khi deploy, chủ quán cần nhập bảng giá và nhấn "Dùng sơ đồ mẫu" rồi sửa lại cho đúng quán. Hai phần này ban đầu trống.
+
+## 0.2.0: Nhật ký email, thương hiệu PITSTOP (đã phát hành 01/01/2027)
 
 | Việc | Spec | Tình trạng |
 |---|---|---|
@@ -29,14 +42,11 @@ Deploy lần đầu dừng giữa chừng, bản chạy thật là [0.1.1](relea
 | 8 | Hướng dẫn sử dụng, ghi chú phát hành, tài liệu deploy và sự cố | [Hướng dẫn](guide/README.md) | Xong |
 | 9 | Chạy thử trọn luồng trên mạng, phát hành | [Các bước](06-DEPLOY.md) | Xong |
 
-## Đề xuất cho phiên bản sau
-
-Menu, [spec 03](features/03-menu.md), đang chờ duyệt. Giao diện theo [theme](design/theme.md), áp dụng từ màn hình đầu tiên của 0.1.0.
-
 ## Để sau
 
+- Việc cần làm của nhân viên: đã có bản nháp [spec 08](features/08-daily-tasks.md), chưa code. Cần duyệt spec và chốt bốn câu hỏi mở ở mục 11 trước khi làm.
 - Thông báo trong ứng dụng, nhập và xuất Excel, PDF ([spec 04](features/04-system.md) mục 7).
 - Tự merge PR phát hành khi chủ dự án bình luận LGTM, như Inter-Ship (ADR-014).
 - Sao lưu định kỳ và cảnh báo khi lỗi, cần có trước khi lưu dữ liệu thật.
 
-Nghiệp vụ của quán theo mục 5 của [tài liệu sản phẩm](00-PRODUCT.md): chỗ ngồi, bảng giá, lượt ngồi, tính tiền, doanh thu. Cần chốt câu 2–7 ở mục 10 của tài liệu đó trước khi viết spec.
+Nghiệp vụ của quán theo mục 5 của [tài liệu sản phẩm](00-PRODUCT.md): cách tính phần vượt giờ, lượt ngồi, tính tiền, doanh thu (ADR-018). Cần chốt câu 3–7 ở mục 10 của tài liệu đó trước khi viết spec.

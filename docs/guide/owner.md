@@ -35,11 +35,46 @@ Nhân viên nghỉ việc thì khóa tài khoản, không có nút xóa để l�
 
 Chọn **Mở khóa tài khoản** để cho đăng nhập trở lại. Bạn không thể tự khóa mình, và luôn phải còn ít nhất một chủ quán đang hoạt động.
 
+## Bảng giá
+
+Mở mục **Bảng giá** trên menu. Trang có hai danh sách: **Combo giờ** và **Đồ bán thêm**. Nhân viên xem được các mục đang bán, chỉ chủ quán sửa được.
+
+### Thêm combo giờ hoặc đồ bán thêm
+
+1. Nhấn **Thêm combo** hoặc **Thêm món** ở đầu danh sách.
+2. Nhập tên và giá. Với combo giờ, chọn thêm thời gian ngồi và số nước kèm theo. Ô mô tả dùng để ghi các loại nước khách được chọn.
+3. Nhấn **Lưu**.
+
+### Đổi giá
+
+Nhấn biểu tượng ba chấm ở cuối dòng, chọn **Sửa**, nhập giá mới rồi nhấn **Lưu**. Xem lại giá cũ và người đổi ở mục **Nhật ký thay đổi**.
+
+### Tìm món
+
+Khi **Đồ bán thêm** có hơn 20 món, ô tìm kiếm sẽ hiển thị ở đầu danh sách. Nhập một phần tên món, không cần gõ dấu.
+
+### Ngừng bán và bán lại
+
+Nhấn biểu tượng ba chấm, chọn **Ngừng bán** rồi xác nhận. Nhân viên sẽ không còn thấy mục đó, còn bạn vẫn thấy ở cuối danh sách. Chọn **Bán lại** để đưa trở lại bảng giá. Không có nút xóa.
+
+## Sơ đồ quán
+
+Mở mục **Sơ đồ quán** trên menu. Lần đầu chưa có chỗ nào thì nhấn **Dùng sơ đồ mẫu** để có sẵn 60 chỗ, sau đó sửa lại cho đúng quán.
+
+### Chỉnh sửa sơ đồ
+
+1. Nhấn **Chỉnh sửa sơ đồ**.
+2. Kéo chỗ đến vị trí mới, hoặc chọn một chỗ rồi dùng phím mũi tên. Ô bên cạnh dùng để đổi số, khu, loại chỗ và hướng.
+3. Nhấn **Thêm chỗ** để thêm. Bỏ hẳn một chỗ thì chọn chỗ đó, nhấn **Ngưng dùng**.
+4. Nhấn **Lưu**. Nhấn **Bỏ thay đổi** để trở về bản đã lưu.
+
+Chọn **Chỗ liền kề bên phải** để hệ thống biết hai chỗ cạnh nhau khi xếp khách đi cùng.
+
 ## Nhật ký
 
 ### Xem ai đã thay đổi gì
 
-Mở mục **Nhật ký thay đổi**. Mỗi dòng cho biết thời gian, đối tượng, nội dung và người thực hiện. Nhấn vào dòng để xem giá trị trước và sau. Giá trị của email không được lưu, nhật ký chỉ ghi là đã thay đổi.
+Mở mục **Nhật ký thay đổi**. Mỗi dòng cho biết thời gian, đối tượng, nội dung và người thực hiện. Nhấn vào dòng để xem giá trị trước và sau. Giá trị của email, tên khách và ghi chú không được lưu, nhật ký chỉ ghi là đã thay đổi.
 
 Nhật ký thay đổi được giữ 24 tháng.
 

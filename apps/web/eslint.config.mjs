@@ -5,6 +5,12 @@ import nextTs from 'eslint-config-next/typescript';
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    rules: {
+      // Hộp của trình duyệt khác giao diện ứng dụng. Dùng `askDiscard` hoặc `ConfirmAction`.
+      'no-alert': 'error',
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

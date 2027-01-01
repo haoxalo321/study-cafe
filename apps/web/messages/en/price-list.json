@@ -1,0 +1,51 @@
+{
+  "title": "Price list",
+  "ticketType": {
+    "title": "Hourly combos",
+    "add": "Add combo",
+    "edit": "Edit combo",
+    "empty": "No hourly combos yet."
+  },
+  "extraItem": {
+    "title": "Extras",
+    "add": "Add item",
+    "edit": "Edit item",
+    "empty": "No items yet.",
+    "search": "Search by item name"
+  },
+  "field": {
+    "ticketType": "Combo name",
+    "extraItem": "Item name",
+    "price": "Price",
+    "duration": "Time included",
+    "drinks": "Drinks included",
+    "description": "Description",
+    "descriptionExample": "For example: Nescafé, Cozy tea",
+    "status": "Status"
+  },
+  "duration": {
+    "hours": "{count, plural, one {# hour} other {# hours}}",
+    "minutes": "{count, plural, one {# minute} other {# minutes}}"
+  },
+  "drinks": "{count, plural, =0 {None} one {# drink} other {# drinks}}",
+  "status": {
+    "selling": "On sale",
+    "stopped": "Discontinued"
+  },
+  "action": {
+    "menu": "Actions for {name}",
+    "edit": "Edit",
+    "stop": "Stop selling",
+    "resume": "Sell again"
+  },
+  "stop": {
+    "title": "Stop selling {name}?",
+    "description": "Staff will no longer see it in the price list. You can sell it again at any time."
+  },
+  "done": {
+    "added": "Added to the price list",
+    "saved": "Price list saved",
+    "stopped": "Stopped selling {name}",
+    "resumed": "{name} is on sale again"
+  }
+}

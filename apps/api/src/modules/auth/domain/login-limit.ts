@@ -1,4 +1,5 @@
-const MINUTE_MS = 60_000;
+import { MINUTE_MS } from '@cafe/shared';
+
 /** Sai chừng này lần trong khoảng `WINDOW_MS` thì phải chờ (spec 01 BR-9). */
 export const MAX_ATTEMPTS = 5;
 const WINDOW_MS = 15 * MINUTE_MS;

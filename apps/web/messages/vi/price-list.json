@@ -1,0 +1,51 @@
+{
+  "title": "Bảng giá",
+  "ticketType": {
+    "title": "Combo giờ",
+    "add": "Thêm combo",
+    "edit": "Sửa combo",
+    "empty": "Chưa có combo giờ nào."
+  },
+  "extraItem": {
+    "title": "Đồ bán thêm",
+    "add": "Thêm món",
+    "edit": "Sửa món",
+    "empty": "Chưa có món nào.",
+    "search": "Tìm theo tên món"
+  },
+  "field": {
+    "ticketType": "Tên combo",
+    "extraItem": "Tên món",
+    "price": "Giá",
+    "duration": "Thời gian ngồi",
+    "drinks": "Nước kèm theo",
+    "description": "Mô tả",
+    "descriptionExample": "Ví dụ: Nescafé, Trà Cozy",
+    "status": "Trạng thái"
+  },
+  "duration": {
+    "hours": "{count} giờ",
+    "minutes": "{count} phút"
+  },
+  "drinks": "{count, plural, =0 {Không có} other {# nước}}",
+  "status": {
+    "selling": "Đang bán",
+    "stopped": "Ngừng bán"
+  },
+  "action": {
+    "menu": "Thao tác với {name}",
+    "edit": "Sửa",
+    "stop": "Ngừng bán",
+    "resume": "Bán lại"
+  },
+  "stop": {
+    "title": "Ngừng bán {name}?",
+    "description": "Nhân viên sẽ không còn thấy mục này trong bảng giá. Bạn có thể bán lại bất cứ lúc nào."
+  },
+  "done": {
+    "added": "Đã thêm vào bảng giá",
+    "saved": "Đã lưu bảng giá",
+    "stopped": "Đã ngừng bán {name}",
+    "resumed": "Đã bán lại {name}"
+  }
+}

@@ -25,5 +25,10 @@
   "passwordMax": "Mật khẩu tối đa {max} ký tự",
   "passwordCurrent": "Vui lòng nhập mật khẩu hiện tại",
   "passwordSame": "Mật khẩu mới phải khác mật khẩu hiện tại",
-  "passwordMismatch": "Mật khẩu nhập lại không khớp"
+  "passwordMismatch": "Mật khẩu nhập lại không khớp",
+  "wholeNumber": "Vui lòng nhập số nguyên",
+  "priceMax": "Giá tối đa 10.000.000 đồng",
+  "moneyMin": "Số tiền tối thiểu 1.000 đồng",
+  "depositMax": "Tiền cọc không được lớn hơn tổng tiền",
+  "seatRequired": "Vui lòng chọn chỗ"
 }

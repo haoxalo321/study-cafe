@@ -3,13 +3,14 @@ import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { CurrentUserProvider } from '@/lib/auth/current-user-context';
 import { AppHeader } from './app-header';
-import { BrandMark, CopyrightNote } from './brand';
+import { BrandMark, CopyrightNote, SidebarFooter } from './brand';
 import { HeaderContext } from './header-context';
 import { KeyboardShortcuts } from './keyboard-shortcuts';
 import { MobileNav } from './mobile-nav';
 import { NavigationHistoryProvider } from './navigation-history';
 import { NavLinks } from './nav-links';
 import { PageGuard } from './page-guard';
+import { StripeBar } from './stripe-bar';
 import { UserMenu } from './user-menu';
 
 /**
@@ -29,10 +30,11 @@ const SKIP_LINK =
 function Sidebar({ children }: { children?: ReactNode }) {
   return (
     <aside className={SIDEBAR}>
-      <div className="border-sidebar-border flex h-16 shrink-0 items-center border-b px-4">
+      <div className="border-sidebar-border flex h-16 shrink-0 items-center border-b px-4 pt-1">
         <BrandMark />
       </div>
       <div className="flex-1 overflow-y-auto px-3 py-5">{children}</div>
+      <SidebarFooter />
     </aside>
   );
 }
@@ -42,6 +44,7 @@ export function AppShell({ user, children }: { user: CurrentUser; children: Reac
   return (
     <CurrentUserProvider user={user}>
       <NavigationHistoryProvider>
+        <StripeBar className="stripe-bar-thin fixed inset-x-0 top-0 z-30 print:hidden" />
         <a href={`#${MAIN_CONTENT_ID}`} className={SKIP_LINK}>
           {t('skip')}
         </a>

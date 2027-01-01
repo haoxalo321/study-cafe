@@ -7,5 +7,6 @@
     "outDir": "dist",
     "declarationMap": true
   },
-  "include": ["src", "src/messages/**/*.json"]
+  "include": ["src", "src/messages/**/*.json"],
+  "exclude": ["src/**/__tests__"]
 }

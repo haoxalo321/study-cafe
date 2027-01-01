@@ -1,0 +1,15 @@
+{
+  "error": {
+    "notFound": "Không tìm thấy lượt giữ chỗ này",
+    "endBeforeStart": "Giờ kết thúc phải sau giờ bắt đầu",
+    "outsideOpening": "Quán mở cửa từ {from} đến {to}. Vui lòng chọn giờ khác.",
+    "tooFar": "Chỉ có thể giữ chỗ trước tối đa {days} ngày",
+    "past": "Giờ hẹn đã qua. Vui lòng chọn giờ khác.",
+    "seatTaken": "Chỗ {number} đã có lượt giữ từ {from} đến {to}. Vui lòng chọn chỗ khác hoặc đổi giờ.",
+    "seatPaused": "Chỗ {number} đang tạm ngưng. Vui lòng chọn chỗ khác.",
+    "seatRetired": "Chỗ đã chọn không còn được sử dụng. Vui lòng chọn chỗ khác.",
+    "capacity": "Các chỗ đã chọn đủ cho {room} người, lượt này có {guests} khách. Vui lòng chọn thêm chỗ.",
+    "ticketStopped": "Combo này đã ngừng bán. Vui lòng chọn combo khác.",
+    "status": "Lượt giữ chỗ vừa thay đổi nên không thể thực hiện thao tác này. Vui lòng xem lại lượt này."
+  }
+}

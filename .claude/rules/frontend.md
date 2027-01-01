@@ -94,7 +94,9 @@ Chép từ Inter-Ship. Thấy thiếu khối nào thì xem Inter-Ship có chưa 
 | Dòng `BarList` có tỷ lệ riêng (vd tỷ lệ chuyển của phễu) + dòng phụ xuống dòng | `BarItem.share` (chuỗi rỗng = không hiện %), `BarItem.hint` |
 | **Trình bày:** `PageHeader description` **không** chứa câu mô tả chức năng trang ("Theo dõi…", "Việc cần làm và…") — chỉ dữ liệu (số lượng, tên); số theo trạng thái của danh sách nằm ở `StatusTabs`; không lặp thông tin đã ở đầu trang trong thẻ bên dưới; mô tả khối (`description`) chỉ là dữ kiện ngắn (thời điểm, số lượng), không giải thích luật dài — câu giải thích → icon "?" (`SectionCard help`, `AuthShell help`, hoặc `components/common/help-tip.tsx`). Hậu quả của thao tác khó hoàn tác, lỗi, điều kiện bắt buộc thì **luôn hiện**, không giấu trong "?". |
 | **Chữ giải thích trong form, hộp thoại**: (1) sửa ô nhập để khỏi phải giải thích, vd tự đổi chữ gõ sang dạng hợp lệ, hiện sẵn kết quả; (2) điều phải biết để nhập đúng, hoặc không hoàn tác được → một câu ngắn dưới ô (`FieldDescription`); (3) thông tin thêm (việc gì xảy ra sau đó, dữ liệu dùng vào đâu) → icon "?" cạnh nhãn (`help` của `TextField`, `SelectField`, `FormFieldShell`) hoặc cạnh tiêu đề hộp (`components/common/dialog-heading.tsx`); (4) câu chỉ lặp lại nhãn → bỏ. `DialogDescription` chỉ dùng cho dữ liệu (tên món, tên tài khoản), hậu quả và quyền riêng tư. |
-| Cảnh báo khi rời trang lúc chưa lưu (đóng thẻ, nhấn liên kết trong ứng dụng) | `useBeforeUnload(dirty)` (`lib/hooks/use-before-unload.ts`) |
+| Cảnh báo khi rời trang lúc chưa lưu (nhấn liên kết, lùi, đóng thẻ) | `useBeforeUnload(dirty)` (`lib/hooks/use-before-unload.ts`) |
+| Hỏi trước khi bỏ nội dung đang nhập | `await askDiscard()` (`lib/ask-discard.ts`). Không dùng `window.confirm`, `alert` (ESLint `no-alert` chặn) |
+| Màn hình con chiếm cả trang (thêm, sửa) | `useSubPage()` (`lib/hooks/use-sub-page.ts`) để nằm trên địa chỉ trang, kèm `PageHeader back` cho đường dẫn và nút Quay lại. Không mở bằng `useState` |
 | Người đang đăng nhập / có quyền không | `useCurrentUser`, `usePermission(Permission.X)` (`lib/auth/current-user-context.tsx`) |
 | Trang chỉ một số người mở được | `permission` trên mục menu (`config/navigation.ts`) → `PageGuard` trong `AppShell` tự chặn trang của mục đó, không gọi API |
 | Ô chọn từ danh sách (mọi drop list) | `components/common/option-select.tsx` (`OptionSelect`): từ 8 lựa chọn tự có ô tìm không dấu. Không dùng thẳng `components/ui/select.tsx` |
@@ -113,7 +115,7 @@ Mẫu để bám theo: danh sách `features/accounts/components/account-list.tsx
 
 1. **Danh sách nào cũng phải có giới hạn số dòng.** Trước khi vẽ, tự hỏi: có 10.000 dòng thì sao?
    - Dữ liệu tăng theo thời gian (lượt ngồi, hóa đơn, nhật ký…): phân trang ở API, `useQuery` nhận `page`.
-   - Danh sách ngắn, API trả đủ một lần (nhóm món, combo giờ…): `usePagedRows` (`lib/hooks/use-paged-rows.ts`). Bảng trong báo cáo dùng `REPORT_PAGE_SIZE`.
+   - Danh sách ngắn, API trả đủ một lần (combo giờ, đồ bán thêm…): `usePagedRows` (`lib/hooks/use-paged-rows.ts`). Bảng trong báo cáo dùng `REPORT_PAGE_SIZE`.
    - Chỉ xem vài dòng mới nhất: lấy đúng số dòng đó và có liên kết "Xem tất cả".
 2. Chân thẻ dùng `<PaginationBar />`, qua `footer` của `SectionCard` hoặc `ListCard`. Chỉ có một trang thì thanh này tự ẩn.
 3. **Không lấy 100 dòng rồi coi là đủ.** Ô chọn và bảng cần đủ dữ liệu dùng `apiRequestAll` (`lib/api/http-client.ts`).

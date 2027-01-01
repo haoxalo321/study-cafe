@@ -1,5 +1,5 @@
 import type { INestApplication } from '@nestjs/common';
-import { AccountStatus, API_ROUTES, apiUrl, type ApiRoute, ErrorCode, Role } from '@cafe/shared';
+import { AccountStatus, API_ROUTES, type ApiRoute, apiUrl, ErrorCode, MINUTE_MS, Role } from '@cafe/shared';
 import request from 'supertest';
 import type { PrismaService } from '../src/core/database/prisma.service.js';
 import { httpOf, login, loginAs } from './support/http.js';
@@ -14,7 +14,6 @@ import {
 
 const STAFF = 'staff@test.local';
 const NEW_PASSWORD = 'mật khẩu mới 1';
-const MINUTE_MS = 60_000;
 
 describe('Đặt lại và đổi mật khẩu (e2e)', () => {
   let app: INestApplication;

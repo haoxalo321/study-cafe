@@ -7,6 +7,11 @@ export const RECORD_VERSION = Symbol('RECORD_VERSION');
 /** Loại bản ghi nhiều người cùng sửa được. */
 export const VersionedRecord = {
   ACCOUNT: 'account',
+  TICKET_TYPE: 'ticketType',
+  EXTRA_ITEM: 'extraItem',
+  ZONE: 'zone',
+  SEAT_TYPE: 'seatType',
+  BOOKING: 'booking',
 } as const;
 export type VersionedRecord = (typeof VersionedRecord)[keyof typeof VersionedRecord];
 

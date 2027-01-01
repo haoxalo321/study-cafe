@@ -12,6 +12,11 @@ import type { PrismaTxHost } from './prisma-tx.js';
 /** Bảng và cột khóa của từng loại — giá trị cố định, không lấy từ request. */
 const SOURCE: Record<VersionedRecord, { table: Prisma.Sql; key: Prisma.Sql }> = {
   [VersionedRecord.ACCOUNT]: { table: Prisma.sql`staff_users`, key: Prisma.sql`id` },
+  [VersionedRecord.TICKET_TYPE]: { table: Prisma.sql`ticket_types`, key: Prisma.sql`id` },
+  [VersionedRecord.EXTRA_ITEM]: { table: Prisma.sql`extra_items`, key: Prisma.sql`id` },
+  [VersionedRecord.ZONE]: { table: Prisma.sql`zones`, key: Prisma.sql`id` },
+  [VersionedRecord.SEAT_TYPE]: { table: Prisma.sql`seat_types`, key: Prisma.sql`id` },
+  [VersionedRecord.BOOKING]: { table: Prisma.sql`bookings`, key: Prisma.sql`id` },
 };
 
 @Injectable()

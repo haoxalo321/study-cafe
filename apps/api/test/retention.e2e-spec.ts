@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { INestApplication } from '@nestjs/common';
-import { API_ROUTES, apiUrl, Role } from '@cafe/shared';
+import { API_ROUTES, apiUrl, DAY_MS, Role } from '@cafe/shared';
 import request from 'supertest';
 import type { PrismaService } from '../src/core/database/prisma.service.js';
 import { httpOf, loginAs } from './support/http.js';
@@ -13,7 +13,6 @@ import {
 } from './support/test-app.js';
 
 const EMAIL = 'owner@test.local';
-const DAY_MS = 86_400_000;
 
 describe('Dọn dữ liệu quá hạn (e2e)', () => {
   let app: INestApplication;

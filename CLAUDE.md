@@ -4,7 +4,7 @@ Giữ file này NGẮN. Chi tiết nằm trong `docs/` và `.claude/rules/`.
 
 ## 1. Dự án là gì
 
-Phần mềm quản lý **một** quán cafe học bài: chỗ ngồi, tính giờ, menu, tính tiền. Người dùng: chủ quán và nhân viên, dùng máy tính bảng ở quầy và điện thoại. Giao diện tiếng Việt và tiếng Anh. Dự án luyện tập, chỉ dùng gói miễn phí.
+Phần mềm quản lý **một** không gian làm việc và học tập tính tiền theo giờ, có phục vụ đồ uống: chỗ ngồi, tính giờ, menu, tính tiền. Người dùng: chủ quán và nhân viên, dùng máy tính bảng ở quầy và điện thoại. Giao diện tiếng Việt và tiếng Anh. Dự án luyện tập, chỉ dùng gói miễn phí.
 
 Tên sản phẩm là **PITSTOP**. Repo, database và hai project Vercel giữ tên kỹ thuật `study-cafe*`, không đổi theo.
 
@@ -25,7 +25,7 @@ Repo này **công khai** và tách riêng khỏi Inter-Ship. Bộ khung chép t�
 | Commit, PR, quy trình | `.claude/rules/workflow.md` |
 | Đổi phần người dùng thấy, phát hành | `docs/releases/README.md`, `docs/guide/README.md` |
 | Deploy, biến môi trường, hệ thống đang lỗi | `docs/06-DEPLOY.md`, `docs/07-INCIDENTS.md` |
-| Mọi code | `.claude/rules/no-magic-strings.md`, `.claude/rules/reuse.md` |
+| Mọi code | `.claude/rules/no-magic-strings.md`, `.claude/rules/reuse.md`, `.claude/rules/quality-gate.md` |
 | Quyết định kiến trúc, thư viện | `docs/decisions/README.md` |
 
 ## 3. Stack
@@ -45,15 +45,16 @@ Repo này **công khai** và tách riêng khỏi Inter-Ship. Bộ khung chép t�
 7. Code bằng tiếng Anh theo `docs/05-GLOSSARY.md`. Chữ hiển thị nằm trong tệp câu, **đủ tiếng Việt và tiếng Anh**.
 8. **Không bịa** API, field, hành vi. Không chắc thì đọc code hoặc hỏi.
 9. **Repo công khai:** không commit secret, `.env`, email cá nhân, tên và logo của quán khác, dữ liệu khách. Tên và logo PITSTOP được phép (chủ dự án đồng ý ngày 2027-01-01).
-10. Không tự commit, push, tạo PR khi chưa được yêu cầu. Mọi thay đổi qua PR vào `dev`. `dev` → `main` chỉ khi chủ dự án nhắn **LGTM**. AI không bao giờ tự comment `LGTM`.
+10. Không tự commit, push, tạo PR khi chưa được yêu cầu. Mọi thay đổi qua PR vào `dev`. `dev` → `main` chỉ khi chủ dự án nhắn **LGTM**, mỗi thời điểm chỉ một phiên bản chờ phát hành. AI không bao giờ tự comment `LGTM`.
 11. Ngoại lệ của công cụ kiểm tra phải ghi lý do: `// check-allow <luật>: <lý do>`.
+12. **Soát 8 tiêu chí ở cả web và API trước khi báo xong**: mở rộng được, code sạch, không lặp code, không magic string, đúng mẫu, lựa chọn tốt nhất sau khảo sát, hiệu năng, trải nghiệm người dùng (`.claude/rules/quality-gate.md`).
 
 ## 5. Quy trình mỗi task
 
 1. Đọc roadmap và nhật ký mới nhất → xác định task.
 2. Thiếu spec → viết spec, dừng chờ duyệt.
 3. Code theo quy tắc → viết test → lint, typecheck, test.
-4. Chạy skill `done-checklist`, mở trình duyệt kiểm thật.
+4. Soát 8 tiêu chí, chạy skill `done-checklist`, mở trình duyệt kiểm thật.
 5. Thêm một file vào `docs/progress/`.
 
 ## 6. Lệnh

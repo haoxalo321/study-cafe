@@ -5,6 +5,7 @@
   },
   "explain": "More information: {subject}",
   "loading": "Loading…",
+  "save": "Save",
   "saving": "Saving…",
   "retry": "Try again",
   "back": "Back",
@@ -73,7 +74,7 @@
   },
   "unsaved": {
     "title": "Discard unsaved changes?",
-    "description": "What you have entered will be lost if you close this window.",
+    "description": "The details you entered will not be saved.",
     "keep": "Keep editing",
     "discard": "Discard changes"
   },
@@ -88,7 +89,6 @@
     "sessionExpired": "Your session has expired",
     "withId": "{message} (Error ID: {id})"
   },
-  "leaveUnsaved": "Discard unsaved changes? What you have entered will be lost if you leave this page.",
   "copyFailed": "Could not copy. Please copy it manually.",
   "bulk": {
     "idle": "Select {noun} to use these actions",
@@ -104,7 +104,7 @@
   "optional": "Optional",
   "language": {
     "label": "Language: {name}",
-    "confirmLoseText": "What you have typed will be cleared when the language changes. Do you want to continue?"
+    "losesText": "What you have typed will be cleared when the language changes."
   },
   "dateRange": {
     "from": "From date",

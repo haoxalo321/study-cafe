@@ -1,6 +1,6 @@
 {
-  "tagline": "Study café management",
-  "description": "Management software for study cafés",
+  "tagline": "Workspace management",
+  "description": "Workspace management software",
   "error": {
     "title": "Something went wrong",
     "description": "This page could not be loaded. Please try again. If the problem continues, contact the owner and include the code below.",
