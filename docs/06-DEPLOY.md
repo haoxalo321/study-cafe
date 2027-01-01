@@ -90,9 +90,10 @@ Biến khác và ý nghĩa: `apps/api/.env.example`. Đổi biến thì phải d
 1. Làm xong mục 3, trừ `SMOKE_EMAIL`, `SMOKE_PASSWORD`.
 2. Phát hành theo `docs/releases/README.md`. Bước deploy tạo các bảng trên Neon.
 3. Tạo chủ quán: `pnpm create-owner --remote`. Lệnh lấy `DIRECT_URL` từ `apps/api/.env.production`, không có thì hỏi, rồi hỏi họ tên, email, mật khẩu.
-4. Đăng nhập, thêm một tài khoản nhân viên cho smoke test. Gmail nhận được thư gửi đến `<tên>+smoke@gmail.com` trong cùng hộp thư.
-5. Mở email mời, đặt mật khẩu, rồi đặt `SMOKE_EMAIL`, `SMOKE_PASSWORD`. Chạy lại workflow trên `main` để thử phần đăng nhập.
-6. `pnpm release --tag`.
+4. Đưa bảng giá và sơ đồ mẫu lên: `pnpm seed:shop --remote`. Không tạo tài khoản, phần nào đã có dữ liệu thì giữ nguyên.
+5. Đăng nhập, thêm một tài khoản nhân viên cho smoke test. Gmail nhận được thư gửi đến `<tên>+smoke@gmail.com` trong cùng hộp thư.
+6. Mở email mời, đặt mật khẩu, rồi đặt `SMOKE_EMAIL`, `SMOKE_PASSWORD`. Chạy lại workflow trên `main` để thử phần đăng nhập.
+7. `pnpm release --tag`.
 
 Hôm sau kiểm Vercel Cron: project `study-cafe-api` → Logs, tìm `/api/v1/jobs/retention`, phải trả 200. Trả 404 là thiếu hoặc sai `CRON_SECRET`.
 

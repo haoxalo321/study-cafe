@@ -90,7 +90,7 @@ Lịch sử đổi giá nằm ở `audit_logs` (ADR-011), không có bảng riê
 
 ### Dữ liệu mẫu
 
-Chép từ ảnh menu chủ dự án gửi. Chỉ tạo ở máy dev. Trên bản chạy thật chủ quán tự nhập.
+Chép từ ảnh menu chủ dự án gửi. Ở máy dev có sẵn sau `pnpm db:seed`. Lên bản chạy thật bằng `pnpm seed:shop --remote`, chỉ thêm khi bảng giá còn trống, sau đó chủ quán tự sửa.
 
 | Combo giờ | Giá | Giờ ngồi | Nước kèm | Mô tả |
 |---|---|---|---|---|
