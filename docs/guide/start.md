@@ -43,7 +43,7 @@ Nhấn tên của bạn ở góc trên bên phải, chọn **Ngôn ngữ**. Màn
 
 ## Giữ chỗ cho khách
 
-Mở mục **Giữ chỗ** để xem khách giữ trước trong ngày. Đây cũng là trang mở ra sau khi đăng nhập. Khách sắp đến và trễ hẹn nằm trên cùng. Nhấn số chỗ của một lượt để xem trên sơ đồ, hoặc nhấn một chỗ trên sơ đồ để xem lượt giữ. Khách đã đến và lượt đã hủy được gập lại ở cuối danh sách, nhấn tên nhóm để mở. Ô tìm kiếm nhận tên khách hoặc số chỗ.
+Mở mục **Giữ chỗ** để xem khách giữ trước trong ngày. Đây cũng là trang mở ra sau khi đăng nhập. Khách sắp đến và trễ hẹn nằm trên cùng. Nhấn vào một lượt để xem chi tiết, gồm số tiền còn lại và giờ giữ chỗ đến. Nhấn số chỗ của một lượt để xem trên sơ đồ, hoặc nhấn một chỗ trên sơ đồ để xem lượt giữ. Khách đã đến và lượt đã hủy được gập lại ở cuối danh sách, nhấn tên nhóm để mở. Ô tìm kiếm nhận tên khách hoặc số chỗ.
 
 Sơ đồ chỉ hiển thị chỗ được giữ trước, không cho biết chỗ nào đang có người ngồi.
 

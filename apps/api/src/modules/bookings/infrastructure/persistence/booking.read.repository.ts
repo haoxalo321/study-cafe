@@ -27,6 +27,8 @@ export class BookingReadRepository implements BookingReadPort {
         arrivedAt: true,
         closing: true,
         cancelReason: true,
+        closedAt: true,
+        createdAt: true,
         updatedAt: true,
         seats: {
           select: { seat: { select: { id: true, number: true } } },
@@ -34,11 +36,13 @@ export class BookingReadRepository implements BookingReadPort {
         },
       },
     });
-    return rows.map(({ startsAt, endsAt, arrivedAt, updatedAt, seats, ...row }) => ({
+    return rows.map(({ startsAt, endsAt, arrivedAt, closedAt, createdAt, updatedAt, seats, ...row }) => ({
       ...row,
       startsAt: startsAt.toISOString(),
       endsAt: endsAt.toISOString(),
       arrivedAt: arrivedAt?.toISOString() ?? null,
+      closedAt: closedAt?.toISOString() ?? null,
+      createdAt: createdAt.toISOString(),
       version: updatedAt.toISOString(),
       seats: seats.map(({ seat }) => seat),
     }));

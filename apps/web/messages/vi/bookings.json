@@ -45,6 +45,15 @@
     "cancel": "Hủy giữ chỗ",
     "reopen": "Hoàn tác"
   },
+  "detail": {
+    "open": "Xem chi tiết",
+    "period": "Thời gian",
+    "remaining": "Còn lại",
+    "heldUntil": "Giữ chỗ đến",
+    "arrivedAt": "Khách đến lúc",
+    "cancelledAt": "Hủy lúc",
+    "createdAt": "Lưu lúc"
+  },
   "arrive": {
     "title": "Đánh dấu {name} đã đến?",
     "description": "Lượt giữ {period}, {seats}."

@@ -7,6 +7,7 @@ import { PageTabsList } from '@/components/common/page-tabs';
 import { Tabs, TabsContent, TabsTrigger } from '@/components/ui/tabs';
 import { FloorPlanView } from '@/features/floor-plan';
 import { useBookingMarks } from '../hooks/use-booking-marks';
+import { BookingDetailDialog } from './booking-detail-dialog';
 import { BookingList } from './booking-list';
 import { BookingRow } from './booking-row';
 import { MapColumn, WORKSPACE_CLASS } from './workspace';
@@ -40,6 +41,7 @@ export function DayBoard({
   const [view, setView] = useState<View>(View.LIST);
   /** Chỗ vừa nhấn trên sơ đồ mà không có lượt giữ nào. */
   const [emptySeat, setEmptySeat] = useState<string>();
+  const [openId, setOpenId] = useState<string>();
   const { marks, groups, bySeat } = useBookingMarks(items, now, isPastDay);
   const selected = items.find(({ id }) => id === selectedId);
   const board = useRef<HTMLDivElement>(null);
@@ -60,12 +62,15 @@ export function DayBoard({
     setEmptySeat(bookings.length === 0 ? seatId : undefined);
   }
 
-  const row = (booking: BookingItem) => ({
-    booking,
-    now,
-    onEdit: () => onEdit(booking),
-    onMove: () => onMove(booking),
-  });
+  function open(id: string) {
+    onSelect(id);
+    setOpenId(id);
+  }
+  /** Màn hẹp: sơ đồ ở thẻ bên cạnh. */
+  function showOnMap(id: string) {
+    onSelect(id);
+    setView(View.MAP);
+  }
 
   return (
     <Tabs value={view} onValueChange={(next) => setView(next as View)} className="gap-4">
@@ -85,11 +90,8 @@ export function DayBoard({
             items={items}
             now={now}
             selectedId={selectedId}
-            onSelect={(id) => {
-              onSelect(id);
-              // Màn hẹp: sơ đồ ở thẻ bên cạnh.
-              setView(View.MAP);
-            }}
+            onOpen={open}
+            onSelect={showOnMap}
             onEdit={onEdit}
             onMove={onMove}
           />
@@ -116,12 +118,30 @@ export function DayBoard({
             />
             {selected && (
               <ul className="bg-card mt-4 overflow-clip rounded-xl border shadow-xs xl:hidden">
-                <BookingRow {...row(selected)} selected showStatus onSelect={() => onSelect(undefined)} />
+                <BookingRow
+                  booking={selected}
+                  now={now}
+                  selected
+                  showStatus
+                  onOpen={() => open(selected.id)}
+                  onSelect={() => onSelect(undefined)}
+                  onEdit={() => onEdit(selected)}
+                  onMove={() => onMove(selected)}
+                />
               </ul>
             )}
           </TabsContent>
         </MapColumn>
       </div>
+      <BookingDetailDialog
+        booking={items.find(({ id }) => id === openId)}
+        now={now}
+        plan={plan}
+        onClose={() => setOpenId(undefined)}
+        onShowOnMap={showOnMap}
+        onEdit={onEdit}
+        onMove={onMove}
+      />
     </Tabs>
   );
 }

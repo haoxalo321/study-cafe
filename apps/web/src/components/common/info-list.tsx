@@ -8,6 +8,8 @@ const COLUMNS = {
   3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
   /** Dải thông tin ngắn ở đầu khối (thời gian, tiến độ, hạn…). */
   4: 'grid-cols-2 lg:grid-cols-4',
+  /** Hộp thoại nhiều giá trị ngắn: điện thoại vẫn xếp hai cột để không phải cuộn dài. */
+  pair: 'grid-cols-2',
 } as const;
 
 /** Lưới nhãn – giá trị (trang chi tiết, hộp thoại chi tiết). Trang chi tiết thường dùng 2 cột, hộp thoại 1 cột. */

@@ -53,15 +53,20 @@ const messageOf = (booking: BookingItem, guestName: string) =>
     note: booking.note ?? '',
   });
 
-/** Một nút chính ("Đánh dấu đã đến" hoặc "Hoàn tác") và menu ⋯, là hai ô cuối của dòng. Chỉ có những việc làm được lúc này. */
+/**
+ * Một nút chính ("Đánh dấu đã đến" hoặc "Hoàn tác") và menu ⋯, chỉ gồm những việc làm được lúc này. Là hai ô cuối của
+ * dòng. `inDialog`: nằm ở chân hộp chi tiết, đủ chỗ nên có thêm nút "Sửa".
+ */
 export function BookingActions({
   booking,
   now,
+  inDialog = false,
   onEdit,
   onMove,
 }: {
   booking: BookingItem;
   now: number;
+  inDialog?: boolean;
   onEdit: () => void;
   onMove: () => void;
 }) {
@@ -101,68 +106,93 @@ export function BookingActions({
   const name = nameOf(booking);
   const isExpected = EXPECTED_STATUSES.includes(bookingStatus(booking, now));
 
+  /** Dòng hẹp: khách chưa đến giờ thì việc này nằm trong menu ⋯, nhường chỗ cho lượt khác. */
+  const arriveInMenu = !inDialog && !isExpected;
+  const buttonSize = inDialog ? 'default' : 'sm';
+  const buttonClass = inDialog ? undefined : BUTTON_CLASS;
+
+  const primary = can(BookingAction.REOPEN) ? (
+    <Button
+      size={buttonSize}
+      className={buttonClass}
+      variant="outline"
+      disabled={reopen.isPending}
+      onClick={() => reopen.mutate(booking)}
+    >
+      <Undo2 aria-hidden />
+      {t('action.reopen')}
+    </Button>
+  ) : (
+    can(BookingAction.ARRIVE) && (
+      <Button
+        size={buttonSize}
+        className={cn(buttonClass, arriveInMenu && 'hidden @2xl:inline-flex')}
+        variant={arriveInMenu ? 'outline' : 'default'}
+        onClick={() => openDialog(Dialog.ARRIVE)}
+      >
+        <UserCheck aria-hidden />
+        {t('action.arrive')}
+      </Button>
+    )
+  );
+  const menu = (
+    <RowActionsMenu
+      header={inDialog}
+      label={t('action.menu', { name })}
+      actions={[
+        arriveInMenu &&
+          can(BookingAction.ARRIVE) && {
+            label: t('action.arrive'),
+            icon: UserCheck,
+            onSelect: () => openDialog(Dialog.ARRIVE),
+            confirms: true,
+          },
+        !inDialog && can(BookingAction.EDIT) && { label: t('action.edit'), icon: Pencil, onSelect: onEdit },
+        can(BookingAction.EDIT) && { label: t('action.move'), icon: Armchair, onSelect: onMove },
+        guestName !== null && {
+          label: t('action.copy'),
+          icon: Copy,
+          onSelect: () => void copyText(messageOf(booking, guestName), t('done.copied')),
+        },
+        can(BookingAction.NO_SHOW) && {
+          label: t('action.noShow'),
+          icon: UserX,
+          onSelect: () => openDialog(Dialog.NO_SHOW),
+          confirms: true,
+          destructive: true,
+        },
+        can(BookingAction.CANCEL) && {
+          label: t('action.cancel'),
+          icon: CircleX,
+          onSelect: () => openDialog(Dialog.CANCEL),
+          confirms: true,
+          destructive: true,
+        },
+      ]}
+    />
+  );
+
   return (
     <>
-      {can(BookingAction.REOPEN) ? (
-        <Button
-          size="sm"
-          className={BUTTON_CLASS}
-          variant="outline"
-          disabled={reopen.isPending}
-          onClick={() => reopen.mutate(booking)}
-        >
-          <Undo2 aria-hidden />
-          {t('action.reopen')}
-        </Button>
+      {inDialog ? (
+        <>
+          <div className="grow-0!">{menu}</div>
+          {can(BookingAction.EDIT) && (
+            <Button variant="outline" onClick={onEdit}>
+              <Pencil aria-hidden />
+              {t('action.edit')}
+            </Button>
+          )}
+          {primary}
+        </>
       ) : (
-        can(BookingAction.ARRIVE) && (
-          <Button
-            size="sm"
-            // Dòng hẹp: khách chưa đến giờ thì việc này nằm trong menu ⋯, nhường chỗ cho lượt khác.
-            className={cn(BUTTON_CLASS, !isExpected && 'hidden @2xl:inline-flex')}
-            variant={isExpected ? 'default' : 'outline'}
-            onClick={() => openDialog(Dialog.ARRIVE)}
-          >
-            <UserCheck aria-hidden />
-            {t('action.arrive')}
-          </Button>
-        )
+        <>
+          {primary}
+          <div className="relative col-start-3 row-start-1 -my-1 -mr-2 @2xl:col-start-6 @2xl:my-0">
+            {menu}
+          </div>
+        </>
       )}
-      <div className="relative col-start-3 row-start-1 -my-1 -mr-2 @2xl:col-start-6 @2xl:my-0">
-        <RowActionsMenu
-          label={t('action.menu', { name })}
-          actions={[
-            can(BookingAction.ARRIVE) &&
-              !isExpected && {
-                label: t('action.arrive'),
-                icon: UserCheck,
-                onSelect: () => openDialog(Dialog.ARRIVE),
-                confirms: true,
-              },
-            can(BookingAction.EDIT) && { label: t('action.edit'), icon: Pencil, onSelect: onEdit },
-            can(BookingAction.EDIT) && { label: t('action.move'), icon: Armchair, onSelect: onMove },
-            guestName !== null && {
-              label: t('action.copy'),
-              icon: Copy,
-              onSelect: () => void copyText(messageOf(booking, guestName), t('done.copied')),
-            },
-            can(BookingAction.NO_SHOW) && {
-              label: t('action.noShow'),
-              icon: UserX,
-              onSelect: () => openDialog(Dialog.NO_SHOW),
-              confirms: true,
-              destructive: true,
-            },
-            can(BookingAction.CANCEL) && {
-              label: t('action.cancel'),
-              icon: CircleX,
-              onSelect: () => openDialog(Dialog.CANCEL),
-              confirms: true,
-              destructive: true,
-            },
-          ]}
-        />
-      </div>
       <ConfirmAction
         {...dialogProps(Dialog.ARRIVE)}
         title={t('arrive.title', { name })}

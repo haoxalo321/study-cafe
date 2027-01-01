@@ -31,6 +31,7 @@ const DAY = {
   PHONE: addDays(today, 9),
   FOLDED: addDays(today, 10),
   TABLET: addDays(today, 11),
+  DETAIL: addDays(today, 12),
 } as const;
 
 const shortDate = (date: string) => `${Number(date.slice(8))}/${Number(date.slice(5, 7))}`;
@@ -257,6 +258,55 @@ test('nhập thủ công: combo tự điền giờ và tiền, chọn chỗ trê
   await expect(seatOf(page, 24)).toHaveAccessibleName(/Quốc Bảo$/);
 });
 
+test('nhấn vào một lượt: xem đủ thông tin, làm được việc ngay trong hộp, mở sơ đồ', async ({ as }) => {
+  const page = await as(ACCOUNT.STAFF);
+  await open(page, DAY.DETAIL);
+  await paste(page, messageOf({ date: DAY.DETAIL, name: 'Gia Hân', money: 'Tổng tiền: 50k - Cọc: 20k' }));
+  await save(page);
+  const row = bookingOf(page, 'Gia Hân');
+  await expect(row).toBeVisible();
+
+  // Nhấn vào chỗ trống trên dòng, không chỉ đúng tên khách.
+  await row.click({ position: { x: 20, y: 8 } });
+  const detail = page.getByRole('dialog', { name: 'Gia Hân' });
+  const valueOf = (label: string) =>
+    detail
+      .locator('div')
+      .filter({ has: page.locator('dt').getByText(label, { exact: true }) })
+      .locator('dd')
+      .last();
+  await expect(detail).toContainText('Đã giữ');
+  await expect(valueOf('Thời gian')).toContainText('14:00–18:00');
+  await expect(valueOf('Chỗ giữ')).toContainText('Mặt tiền');
+  await expect(valueOf('Loại bàn')).toHaveText('Ghế đôi');
+  await expect(valueOf('Ghi chú')).toHaveText('ghế đôi hướng ra mặt tiền');
+  await expect(valueOf('Còn lại')).toContainText('30.000');
+  await expect(valueOf('Giữ chỗ đến')).toHaveText('18:00');
+  await expect(valueOf('Lưu lúc')).toContainText(':');
+
+  // Hủy rồi hoàn tác mà không phải rời hộp.
+  await detail.getByRole('button', { name: 'Thao tác với lượt của Gia Hân' }).click();
+  await page.getByRole('menuitem', { name: 'Hủy giữ chỗ' }).click();
+  const cancel = page.getByRole('dialog', { name: 'Hủy giữ chỗ của Gia Hân' });
+  await cancel.getByLabel(/^Lý do hủy/).fill('Khách bận');
+  await cancel.getByRole('button', { name: 'Hủy giữ chỗ' }).click();
+  await expect(valueOf('Lý do hủy')).toHaveText('Khách bận');
+  await expect(valueOf('Hủy lúc')).toContainText(':');
+  await detail.getByRole('button', { name: 'Hoàn tác' }).click();
+  await expect(detail).toContainText('Đã giữ');
+
+  // Đóng hộp: lượt vừa xem vẫn nổi lên ở danh sách và trên sơ đồ.
+  await detail.getByRole('button', { name: 'Xem trên sơ đồ' }).click();
+  await expect(detail).toHaveCount(0);
+  await expect(seatOf(page, 10)).toHaveAttribute('aria-pressed', 'true');
+
+  // Sửa từ hộp chi tiết rồi quay lại danh sách.
+  await row.getByRole('button', { name: 'Gia Hân', exact: true }).click();
+  await detail.getByRole('button', { name: 'Sửa' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Sửa lượt giữ chỗ' })).toBeVisible();
+  await expect(detail).toHaveCount(0);
+});
+
 test('khách đến trong ngày: đánh dấu đã đến, hoàn tác được', async ({ as }) => {
   const page = await as(ACCOUNT.STAFF);
   await open(page, today);
@@ -310,6 +360,8 @@ test('nhóm đã xong gập sẵn: nhấn để mở, chọn trên sơ đồ ho�
     arrivedAt: null,
     closing: null,
     cancelReason: null,
+    closedAt: null,
+    createdAt: at('08:00'),
     version: at('08:00'),
     seats: [{ id: plan.seats.find(({ number }) => number === seat)!.id, number: seat }],
     ...more,

@@ -378,9 +378,14 @@ describe('Giữ chỗ (e2e, spec 07)', () => {
     it('BR-13 hủy rồi hoàn tác: được khi chỗ chưa giữ cho người khác và chưa hết giờ', async () => {
       const id = await created([10]);
       await call('post', API_ROUTES.BOOKING_CANCEL, id).send({ reason: 'Khách bận' }).expect(204);
-      expect(await find(id)).toMatchObject({ closing: BookingClosing.CANCELLED, cancelReason: 'Khách bận' });
+      expect(await find(id)).toMatchObject({
+        closing: BookingClosing.CANCELLED,
+        cancelReason: 'Khách bận',
+        closedAt: expect.any(String),
+        createdAt: expect.any(String),
+      });
       await call('post', API_ROUTES.BOOKING_REOPEN, id).expect(204);
-      expect(await find(id)).toMatchObject({ closing: null, cancelReason: null });
+      expect(await find(id)).toMatchObject({ closing: null, cancelReason: null, closedAt: null });
       await call('post', API_ROUTES.BOOKING_CANCEL, id).send({ reason: null }).expect(204);
       const taker = await created([10], '15:00', '16:00');
       expect(errorOf(await call('post', API_ROUTES.BOOKING_REOPEN, id).expect(409)).code).toBe(

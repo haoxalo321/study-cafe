@@ -45,6 +45,15 @@
     "cancel": "Cancel booking",
     "reopen": "Undo"
   },
+  "detail": {
+    "open": "View details",
+    "period": "Time",
+    "remaining": "Remaining",
+    "heldUntil": "Held until",
+    "arrivedAt": "Arrived at",
+    "cancelledAt": "Cancelled at",
+    "createdAt": "Saved at"
+  },
   "arrive": {
     "title": "Mark {name} as arrived?",
     "description": "Booking {period}, {seats}."

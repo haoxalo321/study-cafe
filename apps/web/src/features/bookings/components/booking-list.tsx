@@ -33,6 +33,7 @@ export function BookingList({
   items,
   now,
   selectedId,
+  onOpen,
   onSelect,
   onEdit,
   onMove,
@@ -40,6 +41,7 @@ export function BookingList({
   items: readonly BookingItem[];
   now: number;
   selectedId: string | undefined;
+  onOpen: (id: string) => void;
   onSelect: (id: string) => void;
   onEdit: (booking: BookingItem) => void;
   onMove: (booking: BookingItem) => void;
@@ -127,6 +129,7 @@ export function BookingList({
                     selected={booking.id === selectedId}
                     // Nhóm chỉ gồm một trạng thái thì tiêu đề đã nói rồi.
                     showStatus={statuses.length > 1}
+                    onOpen={() => onOpen(booking.id)}
                     onSelect={() => onSelect(booking.id)}
                     onEdit={() => onEdit(booking)}
                     onMove={() => onMove(booking)}

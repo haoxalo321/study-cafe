@@ -32,6 +32,9 @@ export interface BookingItem extends Versioned {
   arrivedAt: string | null;
   closing: BookingClosing | null;
   cancelReason: string | null;
+  /** Lúc ghi nhận vắng mặt hoặc hủy. */
+  closedAt: string | null;
+  createdAt: string;
   /** Theo số chỗ. */
   seats: { id: string; number: number }[];
 }

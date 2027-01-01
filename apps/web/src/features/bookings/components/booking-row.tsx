@@ -15,13 +15,14 @@ const CELL_CLASS = 'col-span-2 col-start-2 mt-0.5 @2xl:col-span-1 @2xl:row-start
 
 /**
  * Một lượt giữ: giờ, khách, chỗ, tiền, thao tác luôn ở cùng vị trí. Dòng đủ rộng thì xếp thành cột, hẹp thì xếp dọc. Nhấn
- * số chỗ để xem trên sơ đồ, khi sơ đồ nằm ngay bên cạnh thì nhấn cả dòng cũng được.
+ * vào dòng để xem chi tiết, nhấn số chỗ để xem trên sơ đồ.
  */
 export function BookingRow({
   booking,
   now,
   selected,
   showStatus,
+  onOpen,
   onSelect,
   onEdit,
   onMove,
@@ -31,6 +32,7 @@ export function BookingRow({
   selected: boolean;
   /** Tắt khi tiêu đề nhóm đã nói đúng trạng thái đó. */
   showStatus: boolean;
+  onOpen: () => void;
   onSelect: () => void;
   onEdit: () => void;
   onMove: () => void;
@@ -58,7 +60,14 @@ export function BookingRow({
         </p>
         <div className="contents @2xl:col-start-2 @2xl:row-start-1 @2xl:block">
           <p className="col-start-2 row-start-1 flex flex-wrap items-center gap-x-2.5 text-base leading-6">
-            <span className="font-semibold wrap-anywhere">{nameOf(booking)}</span>
+            <button
+              type="button"
+              title={t('detail.open')}
+              onClick={onOpen}
+              className="after:focus-visible:ring-ring/50 cursor-pointer text-left font-semibold wrap-anywhere outline-none after:absolute after:inset-0 after:focus-visible:ring-3 after:focus-visible:ring-inset"
+            >
+              {nameOf(booking)}
+            </button>
             {showStatus && <BookingStatusLabel status={bookingStatus(booking, now)} />}
           </p>
           {note && (
@@ -87,7 +96,7 @@ export function BookingRow({
             aria-pressed={selected}
             title={t('showOnMap')}
             onClick={onSelect}
-            className="text-primary focus-visible:ring-ring/50 inline-flex items-center gap-1.5 rounded-sm text-left font-semibold underline-offset-4 outline-none hover:underline focus-visible:ring-3 max-md:-my-2 max-md:min-h-10 xl:after:absolute xl:after:inset-0"
+            className="text-primary focus-visible:ring-ring/50 relative inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-left font-semibold underline-offset-4 outline-none hover:underline focus-visible:ring-3 max-md:-my-2 max-md:min-h-10"
           >
             <Armchair className="size-4 shrink-0" aria-hidden />
             {seatsOf(booking)}
