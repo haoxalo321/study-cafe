@@ -12,7 +12,7 @@ import { trackRecentRecord, useRecentRecords } from '@/lib/recent-records';
 import { RecordPager } from './record-pager';
 
 const BACK_CLASS =
-  'bg-card text-muted-foreground hover:text-foreground hover:border-primary/40 inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors';
+  'bg-card text-muted-foreground hover:text-foreground hover:border-primary/40 inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors disabled:pointer-events-none disabled:opacity-50';
 
 const pathOf = (href: string) => href.split('?')[0];
 
@@ -22,10 +22,11 @@ interface Crumb {
 }
 
 /**
- * Đường dẫn trang (trang chủ › mục menu › trang cha › trang hiện tại) + nút "Quay lại".
+ * Đường dẫn trang (Trang chủ › mục menu › trang cha › trang hiện tại) + nút "Quay lại", có ở mọi trang.
  * Tự dựng từ menu (`config/navigation.ts`); trang chi tiết truyền `parent` (trang cha) và `current` (tên bản ghi).
- * Ẩn ở trang chủ, trừ khi đang mở màn hình con của nó. Trang chi tiết (có `parent` + `current`) tự vào danh sách "xem gần đây" của ô tìm nhanh,
- * và hiện nút bản ghi trước/sau khi mở từ một danh sách (`RecordPager`).
+ * Trang mở đầu cũng là một mục menu ngang hàng nên "Trang chủ" là cấp riêng, không lấy tên mục đó.
+ * Trang chi tiết (có `parent` + `current`) tự vào danh sách "xem gần đây" của ô tìm nhanh, và hiện nút bản ghi trước/sau
+ * khi mở từ một danh sách (`RecordPager`).
  */
 export function Breadcrumbs({ parent, current }: { parent?: Crumb & { href: string }; current?: string }) {
   const t = useTranslations('common');
@@ -46,32 +47,30 @@ export function Breadcrumbs({ parent, current }: { parent?: Crumb & { href: stri
       trackRecentRecord(user.id, { href: pathname, name: current, sub: recentSub }, recent);
   }, [parent, current, pathname, recentSub, recent, user.id]);
 
-  const crumbs: Crumb[] = [];
+  const trail: Crumb[] = [];
   const push = (c: Crumb) => {
-    const same = crumbs.find((x) => x.href && c.href && pathOf(x.href) === pathOf(c.href));
+    const same = trail.find((x) => x.href && c.href && pathOf(x.href) === pathOf(c.href));
     // Cùng một trang: giữ địa chỉ sau, có thể kèm bộ lọc hoặc ngày đang xem.
     if (same) same.href = c.href;
-    else crumbs.push(c);
+    else trail.push(c);
   };
-  // Trang chủ: không có đường dẫn / nút quay lại (tiêu đề "Xin chào…" không phải tên trang con).
-  if (home?.href === pathname && !parent) return null;
-  if (home) push({ label: tNav(`item.${home.label}`), href: home.href });
   const onSectionPage = section?.href === pathname && !parent;
   if (section && sectionLabel) push({ label: sectionLabel, href: onSectionPage ? undefined : section.href });
   if (parent) push(parent);
   // Trang hiện tại: tên bản ghi. Trang chính là mục menu → dùng nhãn menu (tiêu đề dài hơn không thêm 1 cấp giả).
-  const last = crumbs.at(-1);
-  if (!onSectionPage && current && current !== last?.label) crumbs.push({ label: current });
+  const last = trail.at(-1);
+  if (!onSectionPage && current && current !== last?.label) trail.push({ label: current });
   else if (last?.href === pathname) delete last.href;
 
-  if (crumbs.length < 2) return null;
+  if (trail.length === 0) return null;
+  const crumbs = home ? [{ label: t('homePage'), href: home.href }, ...trail] : trail;
   const fallback = parent?.href ?? crumbs.findLast((c) => c.href && c.href !== pathname)?.href;
 
   return (
     <div className="mb-3 flex min-w-0 items-center gap-3 print:hidden">
-      {/* Mở thẳng bằng liên kết thì không có trang trước: về trang cha. */}
+      {/* Mở thẳng bằng liên kết thì không có trang trước: về trang cha. Đang ở trang chủ thì nút mờ đi, không mất chỗ. */}
       {canGoBack || !fallback ? (
-        <button type="button" onClick={() => router.back()} className={BACK_CLASS}>
+        <button type="button" disabled={!canGoBack} onClick={() => router.back()} className={BACK_CLASS}>
           <ArrowLeft className="size-4" aria-hidden />
           {t('back')}
         </button>
