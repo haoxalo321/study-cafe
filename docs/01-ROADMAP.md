@@ -2,11 +2,14 @@
 
 Chỉ làm việc thuộc phiên bản đang mở. Ý mới ghi vào "Để sau".
 
-## 0.4.0: Trang chủ (đang làm)
+## 0.4.0: Trang chủ (chờ phát hành)
+
+[Ghi chú phát hành](releases/0.4.0.md).
 
 | Việc | Spec | Tình trạng |
 |---|---|---|
 | Trang chủ: khách cần đón, số liệu hôm nay, giờ đông, 7 ngày tới | [10](features/10-home-page.md) | Xong |
+| Sơ đồ trên điện thoại mở sẵn tất cả khu | [06](features/06-floor-plan.md) | Xong |
 
 ## 0.3.1: Đường dẫn trang có ở mọi trang (đã phát hành 01/01/2027)
 
