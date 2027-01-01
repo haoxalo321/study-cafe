@@ -79,11 +79,14 @@ async function checkTables(page: Page, path: string) {
   await page.setViewportSize(size);
 }
 
-async function check(page: Page, path: string) {
+async function check(page: Page, path: string, { common }: Messages) {
   await page.goto(path);
   await ready(page);
   expect.soft(await extraWidth(page), `${path} bị tràn ngang`).toBeLessThanOrEqual(0);
   expect.soft(await namelessControls(page), `${path} có nút không có tên`).toEqual([]);
+  await expect
+    .soft(page.getByRole('navigation', { name: common.breadcrumb }), `${path} không có đường dẫn trang`)
+    .toBeVisible();
 }
 
 type Messages = (typeof MESSAGES)[Locale];
@@ -136,7 +139,7 @@ for (const { account, locale, messages } of CASES)
     const paths = await menuPaths(page, messages);
     expect(paths).toContain(ROUTES.HOME);
     for (const path of paths) {
-      await check(page, path);
+      await check(page, path, messages);
       const detail = path === ROUTES.HOME ? undefined : await firstDetail(page, path);
       if (!isMobile) {
         await checkTables(page, path);
@@ -147,7 +150,7 @@ for (const { account, locale, messages } of CASES)
         await ready(page);
       }
       if (!detail) continue;
-      await check(page, detail);
+      await check(page, detail, messages);
       if (isMobile) continue;
       await checkTables(page, detail);
       await expect
@@ -155,5 +158,5 @@ for (const { account, locale, messages } of CASES)
         .toHaveAttribute('href', path);
     }
     // Mở từ menu tài khoản, không có trên menu chính.
-    await check(page, ROUTES.ACCOUNT);
+    await check(page, ROUTES.ACCOUNT, messages);
   });

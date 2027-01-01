@@ -2,7 +2,11 @@
 
 Chỉ làm việc thuộc phiên bản đang mở. Ý mới ghi vào "Để sau".
 
-## 0.3.0: Giữ chỗ, sơ đồ quán, bảng giá (chờ phát hành)
+## 0.3.1: Đường dẫn trang có ở mọi trang (chờ phát hành)
+
+Bản sửa gấp cho 0.3.0. [Ghi chú phát hành](releases/0.3.1.md).
+
+## 0.3.0: Giữ chỗ, sơ đồ quán, bảng giá (đã phát hành 01/01/2027)
 
 | Việc | Spec | Tình trạng |
 |---|---|---|
@@ -44,6 +48,7 @@ Deploy lần đầu dừng giữa chừng, bản chạy thật là [0.1.1](relea
 
 ## Để sau
 
+- Trang chủ riêng (chủ dự án yêu cầu ngày 01/01/2027). Hiện Giữ chỗ đang làm trang mở đầu, nằm ở địa chỉ `/`. Khi làm thì Giữ chỗ chuyển sang địa chỉ riêng, đường dẫn trang "Trang chủ › …" giữ nguyên. Cần khảo sát và viết spec: chủ quán, nhân viên mở lên cần thấy gì trước tiên.
 - Việc cần làm của nhân viên: đã có bản nháp [spec 08](features/08-daily-tasks.md), chưa code. Cần duyệt spec và chốt bốn câu hỏi mở ở mục 11 trước khi làm.
 - Thông báo trong ứng dụng, nhập và xuất Excel, PDF ([spec 04](features/04-system.md) mục 7).
 - Tự merge PR phát hành khi chủ dự án bình luận LGTM, như Inter-Ship (ADR-014).

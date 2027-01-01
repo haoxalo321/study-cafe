@@ -64,6 +64,7 @@ Mỗi thời điểm chỉ có **một** phiên bản chờ phát hành và **m�
 
 | Phiên bản | Ngày | Bản sửa cho | Nội dung chính |
 |---|---|---|---|
+| [0.3.1](0.3.1.md) | 01/01/2027 | [0.3.0](0.3.0.md) | Đường dẫn trang có ở mọi trang |
 | [0.3.0](0.3.0.md) | 01/01/2027 |  | Giữ chỗ, sơ đồ quán, bảng giá |
 | [0.2.0](0.2.0.md) | 01/01/2027 |  | Nhật ký email, thương hiệu PITSTOP |
 | [0.1.1](0.1.1.md) | 01/01/2027 | [0.1.0](0.1.0.md) | Sửa bước deploy |

@@ -89,7 +89,7 @@ test('màn hình con: có đường dẫn trang, tải lại vẫn đúng, Quay 
   await ready(page);
   await page.getByRole('button', { name: 'Chỉnh sửa sơ đồ' }).click();
   const trail = page.getByRole('navigation', { name: 'Đường dẫn trang' });
-  await expect(trail.getByRole('listitem')).toHaveText(['Giữ chỗ', 'Sơ đồ quán', 'Chỉnh sửa sơ đồ']);
+  await expect(trail.getByRole('listitem')).toHaveText(['Trang chủ', 'Sơ đồ quán', 'Chỉnh sửa sơ đồ']);
 
   await page.reload();
   await expect(title(page, 'Chỉnh sửa sơ đồ')).toBeVisible();
@@ -98,9 +98,11 @@ test('màn hình con: có đường dẫn trang, tải lại vẫn đúng, Quay 
 
   await page.goto(ROUTES.HOME);
   await ready(page);
-  await expect(trail).toHaveCount(0);
+  // Trang mở đầu: vẫn có đường dẫn, chưa có trang trước nên nút mờ đi.
+  await expect(trail.getByRole('listitem')).toHaveText(['Trang chủ', 'Giữ chỗ']);
+  await expect(page.getByRole('button', { name: 'Quay lại' })).toBeDisabled();
   await page.getByRole('button', { name: 'Giữ chỗ', exact: true }).click();
-  await expect(trail.getByRole('listitem')).toHaveText(['Giữ chỗ', 'Giữ chỗ mới']);
+  await expect(trail.getByRole('listitem')).toHaveText(['Trang chủ', 'Giữ chỗ', 'Giữ chỗ mới']);
   await page.goBack();
   await expect(title(page, 'Giữ chỗ')).toBeVisible();
 });
