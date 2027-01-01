@@ -30,7 +30,7 @@ export function MobileNav() {
         <SheetTitle className="sr-only">{t('menu')}</SheetTitle>
         <SheetDescription className="sr-only">{tApp('tagline')}</SheetDescription>
         {/* Chừa bên phải cho nút đóng của ngăn kéo. */}
-        <div className="border-sidebar-border flex min-h-16 shrink-0 items-center border-b py-3 pr-12 pl-5">
+        <div className="border-sidebar-border flex min-h-16 shrink-0 items-center border-b py-2 pr-12 pl-4">
           <BrandMark />
         </div>
         {/* Vùng bấm ≥ 44px trên cảm ứng. */}

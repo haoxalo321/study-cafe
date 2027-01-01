@@ -1,9 +1,13 @@
-export const EmailKind = {
-  INVITATION: 'INVITATION',
-  PASSWORD_RESET: 'PASSWORD_RESET',
-  PASSWORD_CHANGED: 'PASSWORD_CHANGED',
-} as const;
-export type EmailKind = (typeof EmailKind)[keyof typeof EmailKind];
+import { AccountStatus, EmailKind } from '@cafe/shared';
 
-export const EmailStatus = { SENT: 'SENT', FAILED: 'FAILED' } as const;
-export type EmailStatus = (typeof EmailStatus)[keyof typeof EmailStatus];
+/** Tài khoản đang ở trạng thái này thì gửi lại được loại email này (spec 05 BR-4 đến BR-6). */
+export function canResend(kind: EmailKind, accountStatus: AccountStatus): boolean {
+  switch (kind) {
+    case EmailKind.INVITATION:
+      return accountStatus === AccountStatus.INVITED;
+    case EmailKind.PASSWORD_RESET:
+      return accountStatus !== AccountStatus.LOCKED;
+    case EmailKind.PASSWORD_CHANGED:
+      return false;
+  }
+}

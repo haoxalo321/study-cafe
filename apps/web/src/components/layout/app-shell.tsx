@@ -29,7 +29,7 @@ const SKIP_LINK =
 function Sidebar({ children }: { children?: ReactNode }) {
   return (
     <aside className={SIDEBAR}>
-      <div className="border-sidebar-border flex h-16 shrink-0 items-center border-b px-5">
+      <div className="border-sidebar-border flex h-16 shrink-0 items-center border-b px-4">
         <BrandMark />
       </div>
       <div className="flex-1 overflow-y-auto px-3 py-5">{children}</div>

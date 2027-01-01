@@ -35,11 +35,11 @@ Xong khi `/health` trả commit cũ và đăng nhập được. Sau khi quay lui
 
 | Biểu hiện | Nguyên nhân thường gặp |
 |---|---|
-| Danh sách tài khoản hiển thị "Chưa gửi được email mời" | Sai `SMTP_USER`, `SMTP_PASSWORD`, hoặc `EMAIL_DRIVER` chưa là `smtp` |
+| Nhật ký email báo "Không gửi được", hoặc danh sách tài khoản báo "Chưa gửi được email mời" | Sai `SMTP_USER`, `SMTP_PASSWORD`, hoặc `EMAIL_DRIVER` chưa là `smtp` |
 | Trước gửi được, nay không | Đổi mật khẩu Google làm mật khẩu ứng dụng bị thu hồi, hoặc hết hạn mức gửi trong ngày |
 | Đã gửi mà không thấy | Thư nằm trong mục Thư rác |
 
-Kiểm nhanh ở máy: `pnpm check:services`. Lý do của từng thư nằm trong bảng `email_logs`.
+Kiểm nhanh ở máy: `pnpm check:services`. Lý do của từng email ở trang **Nhật ký email**, sửa xong thì nhấn **Gửi lại** tại đó.
 
 ## 4. Mất hoặc sai dữ liệu (chưa thử)
 

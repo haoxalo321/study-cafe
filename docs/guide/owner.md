@@ -48,3 +48,16 @@ Nhật ký thay đổi được giữ 24 tháng.
 Mở mục **Nhật ký bảo mật** để xem các lần đăng nhập, đăng nhập không thành công và đổi mật khẩu. Nhật ký này được giữ 180 ngày.
 
 Thấy nhiều lần đăng nhập không thành công của một nhân viên thì hỏi lại người đó. Nếu không phải họ, nhờ họ đổi mật khẩu.
+
+### Xem email đã gửi và gửi lại
+
+Nhân viên báo không nhận được email thì mở mục **Nhật ký email**, tìm theo tên hoặc email của người đó.
+
+| Kết quả | Nên làm |
+|---|---|
+| Đã gửi | Nhờ người nhận tìm trong mục Thư rác. Không thấy thì nhấn **Gửi lại** |
+| Không gửi được | Nhấn **Gửi lại**. Vẫn lỗi thì gửi lý do hiển thị bên dưới cho người quản lý hệ thống |
+
+Nút **Gửi lại** chỉ có ở email mới nhất của mỗi loại. Email gửi lại có liên kết mới. Với email mời, liên kết trong email cũ sẽ không dùng được nữa. Email lấy lại mật khẩu gửi được tối đa 3 lần mỗi giờ cho một người.
+
+Nhật ký email được giữ 90 ngày.

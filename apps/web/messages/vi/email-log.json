@@ -1,0 +1,15 @@
+{
+  "title": "Nhật ký email",
+  "search": "Tìm theo tên, email",
+  "empty": "Chưa có email nào.",
+  "help": "“Đã gửi” là Gmail đã nhận để chuyển đi, người nhận có thể thấy trong mục Thư rác. Bạn có thể gửi lại email mới nhất của mỗi loại, email đó sẽ có liên kết mới. Nhật ký được giữ 90 ngày.",
+  "recipient": "Người nhận",
+  "kind": "Loại email",
+  "status": "Kết quả",
+  "time": "Thời gian",
+  "resend": "Gửi lại",
+  "resending": "Đang gửi…",
+  "resendTo": "Gửi lại email cho {name}",
+  "resent": "Đã gửi lại email đến {email}",
+  "resendFailed": "Chưa gửi được email. Vui lòng thử lại sau."
+}

@@ -1,5 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { CreateAccountInput, InvitationResult, UpdateAccountInput } from '@cafe/shared';
+import {
+  type CreateAccountInput,
+  EmailKind,
+  type EmailResendResult,
+  type InvitationResult,
+  type UpdateAccountInput,
+} from '@cafe/shared';
 import type { Actor } from '../../../common/access/actor.js';
 import {
   RECORD_VERSION,
@@ -9,8 +15,14 @@ import {
 } from '../../../common/ports/record-version.port.js';
 import { SESSION_REVOKER, type SessionRevokerPort } from '../../../common/ports/session-revoker.port.js';
 import { TRANSACTION, type TransactionPort } from '../../../common/ports/transaction.port.js';
-import { EmailsFacade } from '../../emails/index.js';
-import { AccountNotFoundError, AccountNotInvitedError, LastOwnerError } from '../domain/account.errors.js';
+import { EmailNotResendableError, EmailsFacade } from '../../emails/index.js';
+import {
+  AccountLockedError,
+  AccountNotFoundError,
+  AccountNotInvitedError,
+  LastOwnerError,
+  ResetLimitError,
+} from '../domain/account.errors.js';
 import type { Account } from '../domain/account.js';
 import { PasswordLinks } from './password-links.js';
 import { ACCOUNT_REPOSITORY, type AccountRepositoryPort } from './ports/account.repository.port.js';
@@ -40,6 +52,19 @@ export class AccountCommands {
     });
   }
 
+  /** Gửi email mới cùng loại với một dòng trong nhật ký email (spec 05). */
+  async resendEmail(logId: string): Promise<EmailResendResult> {
+    const { userId, kind } = await this.emails.resendTarget(logId);
+    switch (kind) {
+      case EmailKind.INVITATION:
+        return { sent: (await this.resendInvitation(userId)).invitationSent };
+      case EmailKind.PASSWORD_RESET:
+        return { sent: await this.sendReset(userId) };
+      case EmailKind.PASSWORD_CHANGED:
+        throw new EmailNotResendableError();
+    }
+  }
+
   async update(id: string, patch: UpdateAccountInput, actor: Actor, seen: SeenVersion): Promise<void> {
     await this.keepingAnOwner(async () => {
       const account = await this.versions.open(VersionedRecord.ACCOUNT, id, seen, () => this.forUpdate(id));
@@ -64,6 +89,17 @@ export class AccountCommands {
       account.unlock();
       await this.accounts.save(account);
     });
+  }
+
+  private async sendReset(id: string): Promise<boolean> {
+    const { account, link } = await this.tx.run(async () => {
+      const opened = await this.forUpdate(id);
+      if (!opened.canSetPassword()) throw new AccountLockedError();
+      const created = await this.links.reset(id);
+      if (!created) throw new ResetLimitError();
+      return { account: opened, link: created };
+    });
+    return this.emails.passwordReset(account, link);
   }
 
   private async invite(open: () => Promise<Account>): Promise<InvitationResult> {

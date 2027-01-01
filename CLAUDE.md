@@ -1,4 +1,4 @@
-# Study Cafe: luật gốc cho AI agent
+# PITSTOP: luật gốc cho AI agent
 
 Giữ file này NGẮN. Chi tiết nằm trong `docs/` và `.claude/rules/`.
 
@@ -6,7 +6,9 @@ Giữ file này NGẮN. Chi tiết nằm trong `docs/` và `.claude/rules/`.
 
 Phần mềm quản lý **một** quán cafe học bài: chỗ ngồi, tính giờ, menu, tính tiền. Người dùng: chủ quán và nhân viên, dùng máy tính bảng ở quầy và điện thoại. Giao diện tiếng Việt và tiếng Anh. Dự án luyện tập, chỉ dùng gói miễn phí.
 
-Repo này **công khai** và tách riêng khỏi Inter-Ship. Bộ khung chép từ Inter-Ship (ADR-009): được đọc repo đó để tham khảo, **không sửa gì ở đó**.
+Tên sản phẩm là **PITSTOP**. Repo, database và hai project Vercel giữ tên kỹ thuật `study-cafe*`, không đổi theo.
+
+Repo này **công khai** và tách riêng khỏi Inter-Ship. Bộ khung chép từ Inter-Ship (ADR-009): chỉ đọc và chép từ nhánh `main` (`git show origin/main:<tệp>`), **không sửa gì ở đó**.
 
 ## 2. Đọc gì trước khi làm
 
@@ -42,7 +44,7 @@ Repo này **công khai** và tách riêng khỏi Inter-Ship. Bộ khung chép t�
 6. **Contract đặt ở `packages/shared`**, không khai báo lặp ở web và api.
 7. Code bằng tiếng Anh theo `docs/05-GLOSSARY.md`. Chữ hiển thị nằm trong tệp câu, **đủ tiếng Việt và tiếng Anh**.
 8. **Không bịa** API, field, hành vi. Không chắc thì đọc code hoặc hỏi.
-9. **Repo công khai:** không commit secret, `.env`, email cá nhân, tên và logo của quán thật, dữ liệu khách.
+9. **Repo công khai:** không commit secret, `.env`, email cá nhân, tên và logo của quán khác, dữ liệu khách. Tên và logo PITSTOP được phép (chủ dự án đồng ý ngày 2027-01-01).
 10. Không tự commit, push, tạo PR khi chưa được yêu cầu. Mọi thay đổi qua PR vào `dev`. `dev` → `main` chỉ khi chủ dự án nhắn **LGTM**. AI không bao giờ tự comment `LGTM`.
 11. Ngoại lệ của công cụ kiểm tra phải ghi lý do: `// check-allow <luật>: <lý do>`.
 

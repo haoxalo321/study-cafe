@@ -21,6 +21,7 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-strong: var(--sidebar-strong);
+  --color-sidebar-heading: var(--sidebar-heading);
   --color-sidebar: var(--sidebar);
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -91,8 +92,10 @@
   --sidebar: #8b3b22;
   --sidebar-foreground: #f3e6d6;
   --sidebar-strong: #ffffff;
-  --sidebar-primary: #f3e6d6;
-  --sidebar-primary-foreground: #8b3b22;
+  /* Nhãn nhóm và vạch của mục đang mở */
+  --sidebar-heading: #f6c98a;
+  --sidebar-primary: rgb(255 255 255 / 0.12);
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #6f2e1a;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #a25a42;

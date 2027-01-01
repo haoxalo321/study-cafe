@@ -35,6 +35,12 @@ export const ErrorCode = {
   ACCOUNT_LAST_OWNER: 'ACCOUNT_LAST_OWNER',
   /** Gửi lại lời mời cho tài khoản không còn chờ đặt mật khẩu. */
   ACCOUNT_NOT_INVITED: 'ACCOUNT_NOT_INVITED',
+  /** Tài khoản đang bị khóa. */
+  ACCOUNT_LOCKED: 'ACCOUNT_LOCKED',
+
+  // Nhật ký email
+  /** Không phải email mới nhất, hoặc loại email không gửi lại được. */
+  EMAIL_NOT_RESENDABLE: 'EMAIL_NOT_RESENDABLE',
 } as const;
 
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];

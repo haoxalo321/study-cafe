@@ -4,7 +4,7 @@
 - Ngày: 2027-01-01
 - Khảo sát: [docs/research/menu-and-theme.md](../research/menu-and-theme.md)
 
-Màu lấy từ ảnh menu mẫu chủ dự án gửi: nền đất nung, chữ kem, sọc đỏ và kem. Logo và tên quán trong ảnh không đưa vào repo vì repo công khai.
+Màu lấy từ ảnh menu mẫu chủ dự án gửi: nền đất nung, chữ kem, sọc đỏ và kem. Logo PITSTOP vẽ lại dạng SVG ở `apps/web/src/components/layout/logo`, chủ dự án đồng ý đưa lên repo công khai.
 
 ## 1. Nguyên tắc
 
@@ -21,9 +21,11 @@ Tên biến theo shadcn/ui (ADR-006).
 | Biến | Mã màu | Dùng cho |
 |---|---|---|
 | `--primary`, `--sidebar` | `#8B3B22` | Nút chính, liên kết, menu bên |
+| `--sidebar-primary` | trắng 12% | Nền của mục đang mở trên menu bên |
+| `--sidebar-heading` | `#F6C98A` | Nhãn nhóm và vạch của mục đang mở trên menu bên |
 | `--primary-hover`, `--sidebar-accent` | `#6F2E1A` | Nút chính khi rê chuột, mục menu bên khi rê chuột |
 | `--primary-foreground` | `#FFFFFF` | Chữ trên nút chính |
-| `--sidebar-foreground` | `#F3E6D6` | Chữ trên menu bên, nền của mục đang chọn |
+| `--sidebar-foreground` | `#F3E6D6` | Chữ trên menu bên |
 | `--accent` | `#F6E4DA` | Nền của lựa chọn đang bật, dòng đang rê chuột |
 | `--accent-foreground` | `#6F2E1A` | Chữ trên `--accent` |
 | `--canvas` | `#FAF5EE` | Nền trang |
@@ -52,6 +54,7 @@ Chữ cần ít nhất 4,5:1. Viền ô nhập cần ít nhất 3:1.
 | `--accent-foreground` trên `--accent` | 8,18 |
 | Trắng trên đất nung / trên đất nung đậm | 7,65 / 10,09 |
 | Kem trên đất nung | 6,23 |
+| Nhãn nhóm trên menu bên / chữ trắng trên mục đang mở / vạch của mục đang mở | 4,97 / 5,74 / 3,73 |
 | Đất nung trên nền trang / trên `--accent` | 7,05 / 6,20 |
 | Viền ô nhập trên thẻ / trên nền trang | 3,76 / 3,47 |
 | Đỏ trên thẻ / trên nền đỏ nhạt | 6,03 / 5,14 |

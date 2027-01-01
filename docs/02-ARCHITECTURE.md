@@ -67,7 +67,7 @@ apps/api/
 └── test/              e2e trên database riêng
 ```
 
-Module đã có: `accounts` (tài khoản), `auth` (đăng nhập, phiên, mật khẩu), `emails` (soạn và gửi thư), `audit-log`, `security-log` (chỉ đọc nhật ký). Thêm module cần ADR, rồi thêm vào `API_MODULES` ở `scripts/check-structure.mjs`.
+Module đã có: `accounts` (tài khoản), `auth` (đăng nhập, phiên, mật khẩu), `emails` (soạn, gửi thư và nhật ký email), `audit-log`, `security-log` (chỉ đọc nhật ký). Thêm module cần ADR, rồi thêm vào `API_MODULES` ở `scripts/check-structure.mjs`.
 
 ### 3.2 Một module
 
@@ -130,7 +130,7 @@ apps/web/
     ├── proxy.ts       không có cookie phiên → /login
     ├── instrumentation-client.ts   nghe nút lùi của trình duyệt, để hỏi khi chưa lưu
     ├── app/[locale]/  chỉ routing: (auth) không cần đăng nhập, (app) cần đăng nhập
-    ├── features/      accounts, audit-log, auth, home, security-log: {api, hooks, components}/ và index.ts
+    ├── features/      accounts, audit-log, auth, email-log, home, security-log: {api, hooks, components}/ và index.ts
     ├── components/    ui/ (shadcn), common/ (khối dùng chung), layout/ (khung ứng dụng)
     ├── lib/           gọi API, phiên, form, hook, câu chữ, định dạng
     └── config/        env, đường dẫn trang, menu

@@ -1,6 +1,6 @@
 ---
 name: test-spec
-description: Đọc một spec của Study Cafe, viết test case, viết bài test tự động, chạy và ra báo cáo. Dùng khi code xong một spec, khi được yêu cầu "test kỹ", "viết test case", "/test-spec <số>".
+description: Đọc một spec của PITSTOP, viết test case, viết bài test tự động, chạy và ra báo cáo. Dùng khi code xong một spec, khi được yêu cầu "test kỹ", "viết test case", "/test-spec <số>".
 ---
 
 # Test theo spec

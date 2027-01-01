@@ -1,5 +1,5 @@
 /** Tên sản phẩm — web (tiêu đề, thanh trên) và email (người gửi, đầu thư). */
-export const APP_NAME = 'Study Cafe';
+export const APP_NAME = 'PITSTOP';
 
 /**
  * Chuẩn hóa chữ tiếng Việt để so khớp không phân biệt dấu / hoa thường: "Đà Nẵng" → "da nang".

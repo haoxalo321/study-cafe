@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { PageTitle } from '@/components/common/page-title';
-import { BrandMark, CopyrightNote } from './brand';
+import { BrandLogo, BrandMark, CopyrightNote } from './brand';
 import { LocaleSwitch } from './locale-switch';
 import { StripeBar } from './stripe-bar';
 
@@ -11,7 +11,7 @@ export function AuthShell({ title, children }: { title: string; children: ReactN
   return (
     <div className="grid min-h-screen lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <aside className="bg-sidebar text-sidebar-foreground dot-grid relative hidden flex-col justify-between overflow-hidden p-12 lg:flex">
-        <BrandMark />
+        <BrandLogo className="size-40" />
         <h2 className="font-display text-sidebar-strong max-w-md text-4xl leading-tight text-balance">
           {t('headline')}
         </h2>

@@ -1,5 +1,5 @@
 import { Permission } from '@cafe/shared';
-import { History, LayoutDashboard, type LucideIcon, ShieldCheck, Users } from 'lucide-react';
+import { History, LayoutDashboard, type LucideIcon, Mail, ShieldCheck, Users } from 'lucide-react';
 import type nav from '../../messages/vi/nav.json';
 import { type AppRoute, ROUTES } from './routes';
 
@@ -39,6 +39,7 @@ export const NAVIGATION: NavSection[] = [
       { href: ROUTES.ACCOUNTS, label: 'accounts', icon: Users, permission: Permission.ACCOUNT_VIEW },
       { href: ROUTES.AUDIT_LOG, label: 'auditLog', icon: History, permission: Permission.LOG_VIEW },
       { href: ROUTES.SECURITY_LOG, label: 'securityLog', icon: ShieldCheck, permission: Permission.LOG_VIEW },
+      { href: ROUTES.EMAIL_LOG, label: 'emailLog', icon: Mail, permission: Permission.LOG_VIEW },
     ],
   },
 ];

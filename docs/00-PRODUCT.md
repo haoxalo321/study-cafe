@@ -1,8 +1,8 @@
-# Tài liệu sản phẩm: Study Cafe
+# Tài liệu sản phẩm: PITSTOP
 
 - Trạng thái: DRAFT, chờ chủ dự án duyệt
 - Ngày: 2027-01-01
-- "Study Cafe" là tên tạm.
+- Tên sản phẩm: PITSTOP, chủ dự án chốt ngày 01/01/2027. Tên tạm trước đó là "Study Cafe", repo và Vercel vẫn giữ `study-cafe`.
 
 Mục ghi **(giả định)** chưa được quán xác nhận. Câu trả lời ở mục 10 có thể làm thay đổi các mục đó.
 
