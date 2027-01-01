@@ -12,13 +12,15 @@ export interface Mail {
 function mailsTo(email: string): Mail[] {
   const dir = process.env.UI_MAIL_DIR!;
   if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((name) => name.endsWith(`-${email}.html`))
-    .sort()
-    .map((name) => {
-      const html = readFileSync(join(dir, name), 'utf8');
-      return { html, link: /https?:\/\/[^\s"<]+#[\w-]+/.exec(html)?.[0] };
-    });
+  return (
+    readdirSync(dir)
+      .filter((name) => name.endsWith(`-${email}.html`))
+      .sort()
+      .map((name) => readFileSync(join(dir, name), 'utf8'))
+      // Tệp vừa tạo, API chưa ghi xong thì chưa tính là một thư.
+      .filter((html) => html.includes('</html>'))
+      .map((html) => ({ html, link: /https?:\/\/[^\s"<]+#[\w-]+/.exec(html)?.[0] }))
+  );
 }
 
 /** Chờ đủ `count` thư rồi trả thư mới nhất. */

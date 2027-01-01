@@ -6,6 +6,8 @@ import logo from './logo/pitstop.svg';
 import compactLogo from './logo/pitstop-compact.svg';
 
 export { APP_NAME };
+/** Câu trên logo. Thuộc thương hiệu nên không dịch. */
+const SLOGAN = 'WorkSpace - Connect';
 export const COPYRIGHT = `© 2027 ${APP_NAME}`;
 
 /** Chân trang. `onDark` dùng trên nền menu bên. */
@@ -17,7 +19,7 @@ export function CopyrightNote({ onDark, className }: { onDark?: boolean; classNa
   );
 }
 
-/** Logo + tên ứng dụng. `light` dùng trên nền sáng. */
+/** Logo + tên ứng dụng. `light` dùng trên nền sáng. Trong menu, mô tả phần mềm nằm ở `SidebarFooter`. */
 export function BrandMark({ light }: { light?: boolean }) {
   const t = useTranslations('app');
   return (
@@ -34,9 +36,20 @@ export function BrandMark({ light }: { light?: boolean }) {
           {APP_NAME}
         </span>
         <span className={cn('block text-xs', light ? 'text-muted-foreground' : 'text-sidebar-foreground')}>
-          {t('tagline')}
+          {light ? t('tagline') : SLOGAN}
         </span>
       </span>
+    </div>
+  );
+}
+
+/** Chân menu: tên và mô tả phần mềm. */
+export function SidebarFooter() {
+  const t = useTranslations('app');
+  return (
+    <div className="border-sidebar-border text-sidebar-foreground border-t px-5 py-4 text-xs leading-relaxed">
+      <div className="text-sidebar-strong font-medium">{APP_NAME}</div>
+      {t('tagline')}
     </div>
   );
 }

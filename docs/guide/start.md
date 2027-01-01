@@ -43,7 +43,7 @@ Nhấn tên của bạn ở góc trên bên phải, chọn **Ngôn ngữ**. Màn
 
 ## Thao tác chung
 
-- **Menu:** **Trang chủ** có ở mọi tài khoản. Các mục khác hiển thị theo vai trò của bạn.
+- **Menu:** **Trang chủ** có ở mọi tài khoản. Các mục khác hiển thị theo vai trò của bạn. Nhấn tên nhóm để gập hoặc mở nhóm. Rê chuột vào một mục rồi nhấn biểu tượng ghim để đưa mục đó lên đầu, trong nhóm **Đã ghim**. Lựa chọn này được lưu trên thiết bị đang dùng.
 - **Tìm và lọc:** mỗi danh sách có ô tìm kiếm và các ô lọc. Trên điện thoại, nhấn **Bộ lọc**.
 - **Thao tác trên một dòng:** nhấn biểu tượng ba chấm ở cuối dòng.
 - **Phím tắt:** nhấn tên của bạn, chọn **Phím tắt** để xem danh sách.
