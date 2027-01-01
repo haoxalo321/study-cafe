@@ -1,18 +1,10 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { HelpTip } from '@/components/common/help-tip';
-import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
-/** Đầu hộp thoại có phần giải thích thêm: đặt sau icon "?" cạnh tiêu đề. Điều phải biết ngay thì đặt ở `description`. */
-export function DialogHeading({
-  title,
-  help,
-  description,
-}: {
-  title: string;
-  help?: ReactNode;
-  description?: string;
-}) {
+/** Đầu hộp thoại có phần giải thích thêm: đặt sau icon "?" cạnh tiêu đề. Điều phải biết ngay thì dùng `DialogDescription`. */
+export function DialogHeading({ title, help }: { title: string; help?: ReactNode }) {
   const t = useTranslations('common');
   return (
     <DialogHeader>
@@ -20,7 +12,6 @@ export function DialogHeading({
         <DialogTitle>{title}</DialogTitle>
         {help && <HelpTip label={t('explain', { subject: title })}>{help}</HelpTip>}
       </div>
-      {description && <DialogDescription>{description}</DialogDescription>}
     </DialogHeader>
   );
 }

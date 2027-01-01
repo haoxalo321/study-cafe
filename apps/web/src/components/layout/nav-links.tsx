@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 const LONG_MENU_ITEMS = 8;
 
 const HEADING =
-  'text-sidebar-foreground flex min-h-7 items-center gap-2 rounded-md px-3 text-[11px] font-semibold tracking-wider uppercase';
+  'text-sidebar-heading flex min-h-7 items-center gap-2 rounded-md px-3 text-[11px] font-semibold tracking-wider uppercase';
 const FOCUS = 'focus-visible:ring-sidebar-ring outline-none focus-visible:ring-2';
 
 /** Menu bên trái. Menu dài: nhóm gập được và vẫn hiện mục đang mở; mục đã ghim chuyển lên nhóm đầu. */
@@ -50,11 +50,11 @@ export function NavLinks() {
           href={href}
           aria-current={href === active ? 'page' : undefined}
           className={cn(
-            'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground flex min-w-0 flex-1 items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors',
+            'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground flex min-w-0 flex-1 items-center gap-3 rounded-lg px-3 py-1.5 text-sm transition-colors',
             FOCUS,
             canPin(item) && 'pr-9 pointer-coarse:pr-11',
             href === active &&
-              'bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary font-medium shadow-sm',
+              'bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary font-medium shadow-[inset_3px_0_0_var(--sidebar-heading)]',
           )}
         >
           <Icon className="size-4 shrink-0" aria-hidden />
