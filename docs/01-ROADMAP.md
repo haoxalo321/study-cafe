@@ -2,6 +2,19 @@
 
 Chỉ làm việc thuộc phiên bản đang mở. Ý mới ghi vào "Để sau".
 
+## 0.3.0: Giữ chỗ, sơ đồ quán, bảng giá (chờ phát hành)
+
+| Việc | Spec | Tình trạng |
+|---|---|---|
+| Bảng giá: combo giờ, đồ bán thêm | [03](features/03-price-list.md) | Xong |
+| Sơ đồ quán: xem, tạm ngưng chỗ, chỉnh sửa | [06](features/06-floor-plan.md) | Xong. Chưa có bảng test case, chưa có người mới dùng thử |
+| Giữ chỗ: từ tin nhắn hoặc thủ công, chống trùng giờ | [07](features/07-booking.md) | Xong. Chưa có bảng test case, chưa có người mới dùng thử |
+| Menu, hình khối, trang đăng nhập mới | [04](features/04-system.md) | Xong |
+
+[Ghi chú phát hành](releases/0.3.0.md).
+
+Sau khi deploy, chủ quán cần nhập bảng giá và nhấn "Dùng sơ đồ mẫu" rồi sửa lại cho đúng quán. Hai phần này ban đầu trống.
+
 ## 0.2.0: Nhật ký email, thương hiệu PITSTOP (đã phát hành 01/01/2027)
 
 | Việc | Spec | Tình trạng |
@@ -28,12 +41,6 @@ Deploy lần đầu dừng giữa chừng, bản chạy thật là [0.1.1](relea
 | 7 | Test giao diện | [ADR-013](decisions/013-ui-tests.md) | Xong |
 | 8 | Hướng dẫn sử dụng, ghi chú phát hành, tài liệu deploy và sự cố | [Hướng dẫn](guide/README.md) | Xong |
 | 9 | Chạy thử trọn luồng trên mạng, phát hành | [Các bước](06-DEPLOY.md) | Xong |
-
-## Đề xuất cho phiên bản sau
-
-Bảng giá, [spec 03](features/03-price-list.md), đã code xong, chưa phát hành. Giao diện theo [theme](design/theme.md), áp dụng từ màn hình đầu tiên của 0.1.0.
-
-Sơ đồ quán ([spec 06](features/06-floor-plan.md)) và giữ chỗ ([spec 07](features/07-booking.md)): đã code xong, chưa phát hành.
 
 ## Để sau
 

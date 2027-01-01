@@ -1,6 +1,6 @@
 # Spec 07: Giữ chỗ
 
-- Phiên bản: đề xuất 0.4.0, cần [spec 06](06-floor-plan.md) trước
+- Phiên bản: 0.3.0, cần [spec 06](06-floor-plan.md) trước
 - Trạng thái: APPROVED, chủ dự án duyệt ngày 2027-01-01 với các giả định ở mục Câu hỏi mở
 - Khảo sát: [floor-plan-and-booking](../research/floor-plan-and-booking.md). Quyết định: [ADR-018](../decisions/018-advance-bookings-only.md)
 
