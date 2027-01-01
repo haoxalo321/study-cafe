@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+# pnpm chỉ chạy build script của package được liệt kê ở đây.
+allowBuilds:
+  argon2: true
+  prisma: true
+  '@prisma/engines': true
+  '@prisma/client': true
+  esbuild: true
