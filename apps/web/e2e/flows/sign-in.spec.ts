@@ -36,7 +36,8 @@ test('phiên hết hạn khi đang dùng thì về trang đăng nhập', async (
   await ready(page);
   await page.context().clearCookies({ name: SESSION_COOKIE });
   await page.getByRole('navigation').getByRole('link', { name: 'Tài khoản', exact: true }).click();
-  await page.waitForURL(`**${ROUTES.LOGIN}**`);
+  // Không dùng `waitForURL`: nhiều API cùng trả 401 thì web chuyển trang nhiều lần, lần bị đè làm lệnh đó báo lỗi.
+  await expect(page).toHaveURL(loginUrl(ROUTES.ACCOUNTS));
 });
 
 test('nhân viên không thấy mục quản trị, mở thẳng địa chỉ thì bị từ chối', async ({ as }) => {
