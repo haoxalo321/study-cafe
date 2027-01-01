@@ -31,7 +31,7 @@ Deploy lần đầu dừng giữa chừng, bản chạy thật là [0.1.1](relea
 
 ## Đề xuất cho phiên bản sau
 
-Menu, [spec 03](features/03-menu.md), đang chờ duyệt. Giao diện theo [theme](design/theme.md), áp dụng từ màn hình đầu tiên của 0.1.0.
+Bảng giá, [spec 03](features/03-price-list.md), đã code xong, chưa phát hành. Giao diện theo [theme](design/theme.md), áp dụng từ màn hình đầu tiên của 0.1.0.
 
 ## Để sau
 
@@ -39,4 +39,4 @@ Menu, [spec 03](features/03-menu.md), đang chờ duyệt. Giao diện theo [the
 - Tự merge PR phát hành khi chủ dự án bình luận LGTM, như Inter-Ship (ADR-014).
 - Sao lưu định kỳ và cảnh báo khi lỗi, cần có trước khi lưu dữ liệu thật.
 
-Nghiệp vụ của quán theo mục 5 của [tài liệu sản phẩm](00-PRODUCT.md): chỗ ngồi, bảng giá, lượt ngồi, tính tiền, doanh thu. Cần chốt câu 2–7 ở mục 10 của tài liệu đó trước khi viết spec.
+Nghiệp vụ của quán theo mục 5 của [tài liệu sản phẩm](00-PRODUCT.md): chỗ ngồi, cách tính phần vượt giờ, lượt ngồi, tính tiền, doanh thu. Cần chốt câu 2–7 ở mục 10 của tài liệu đó trước khi viết spec.

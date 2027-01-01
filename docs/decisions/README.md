@@ -18,3 +18,4 @@ Mỗi quyết định một tệp, tên `<số>-<slug>.md`. Quyết định `PRO
 | [012](012-file-storage.md) | Lưu tệp ở kho tương thích S3 | ACCEPTED |
 | [013](013-ui-tests.md) | Test giao diện bằng Playwright | ACCEPTED |
 | [014](014-staged-deploy.md) | Deploy bằng Vercel CLI từ GitHub Actions, thử ở địa chỉ tạm trước | ACCEPTED |
+| [015](015-price-list-module.md) | Module bảng giá, lịch sử giá đọc từ nhật ký thay đổi | ACCEPTED |

@@ -76,7 +76,7 @@ unexpected(
 );
 
 /** Module đã có (ARCHITECTURE §3.1, các ADR) — thêm module = ADR + thêm tên vào đây. */
-const API_MODULES = ['accounts', 'audit-log', 'auth', 'emails', 'security-log'];
+const API_MODULES = ['accounts', 'audit-log', 'auth', 'emails', 'price-list', 'security-log'];
 unexpected(
   `${API}/modules`,
   API_MODULES,

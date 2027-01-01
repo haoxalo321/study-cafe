@@ -40,7 +40,7 @@ Tên biến theo shadcn/ui (ADR-006).
 | `--destructive` | `#C01F33` | Lỗi, việc nguy hiểm |
 | `--destructive-soft` | `#FDE8EC` | Nền thông báo lỗi |
 | `--success` / `--success-soft` | `#1F6B45` / `#E4F2EA` | Đang bán, thành công |
-| `--warning` / `--warning-soft` | `#855000` / `#FDF0D5` | Hết món, sắp hết giờ |
+| `--warning` / `--warning-soft` | `#855000` / `#FDF0D5` | Sắp hết giờ |
 | `--info` / `--info-soft` | `#1F5C7A` / `#E3EFF5` | Đang chờ, thông tin |
 
 ### Tương phản đã đo (WCAG 2)

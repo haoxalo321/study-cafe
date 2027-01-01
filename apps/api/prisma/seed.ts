@@ -1,9 +1,10 @@
 import { AccountStatus, Role } from '@cafe/shared';
 import { hashPassword } from '../src/core/security/password-hash.js';
 import { connect } from './database.js';
+import { seedPriceList } from './sample-price-list.js';
 
 /**
- * Tài khoản mẫu để chạy ở máy dev. Chỉ chạy với database trên chính máy này: mật khẩu nằm trong repo công khai nên
+ * Tài khoản và bảng giá mẫu để chạy ở máy dev. Chỉ chạy với database trên chính máy này: mật khẩu nằm trong repo công khai nên
  * không được có ở bản chạy thật. Chủ quán thật tạo bằng `pnpm create-owner`.
  */
 const PASSWORD = 'Cafe@12345';
@@ -19,12 +20,14 @@ const ACCOUNTS = [
 const db = connect();
 const { hostname } = new URL(process.env['DIRECT_URL'] ?? '');
 if (!LOCAL_HOSTS.includes(hostname))
-  throw new Error(`Chỉ tạo tài khoản mẫu ở database trên máy này, không phải ${hostname}`);
+  throw new Error(`Chỉ tạo dữ liệu mẫu ở database trên máy này, không phải ${hostname}`);
 
 const passwordHash = await hashPassword(PASSWORD);
 for (const account of ACCOUNTS) {
   const data = { ...account, passwordHash: account.status === AccountStatus.INVITED ? null : passwordHash };
   await db.staffUser.upsert({ where: { email: account.email }, create: data, update: data });
 }
+const priceList = await seedPriceList(db);
 await db.$disconnect();
 console.log(`Đã tạo ${ACCOUNTS.length} tài khoản mẫu. Mật khẩu: xem prisma/seed.ts`);
+console.log(priceList ? 'Đã tạo bảng giá mẫu' : 'Đã có bảng giá, giữ nguyên');

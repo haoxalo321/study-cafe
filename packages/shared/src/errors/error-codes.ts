@@ -41,6 +41,9 @@ export const ErrorCode = {
   // Nhật ký email
   /** Không phải email mới nhất, hoặc loại email không gửi lại được. */
   EMAIL_NOT_RESENDABLE: 'EMAIL_NOT_RESENDABLE',
+
+  // Bảng giá
+  PRICE_NAME_TAKEN: 'PRICE_NAME_TAKEN',
 } as const;
 
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];

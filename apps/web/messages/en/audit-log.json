@@ -45,12 +45,20 @@
   "no": "No",
   "blank": "Empty",
   "entity": {
-    "staff_users": "Account"
+    "staff_users": "Account",
+    "ticket_types": "Hourly combo",
+    "extra_items": "Extra"
   },
   "field": {
     "email": "Email",
     "full_name": "Full name",
     "role": "Role",
-    "status": "Status"
+    "status": "Status",
+    "name": "Name",
+    "description": "Description",
+    "price": "Price",
+    "duration_minutes": "Minutes included",
+    "drink_count": "Drinks included",
+    "stopped_at": "Discontinued since"
   }
 }

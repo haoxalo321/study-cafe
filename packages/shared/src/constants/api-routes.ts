@@ -34,6 +34,15 @@ export const API_ROUTES = {
   EMAIL_LOGS: 'email-logs',
   EMAIL_LOG_RESEND: 'email-logs/:id/resend',
 
+  TICKET_TYPES: 'ticket-types',
+  TICKET_TYPE: 'ticket-types/:id',
+  TICKET_TYPE_STOP: 'ticket-types/:id/stop-selling',
+  TICKET_TYPE_RESUME: 'ticket-types/:id/resume-selling',
+  EXTRA_ITEMS: 'extra-items',
+  EXTRA_ITEM: 'extra-items/:id',
+  EXTRA_ITEM_STOP: 'extra-items/:id/stop-selling',
+  EXTRA_ITEM_RESUME: 'extra-items/:id/resume-selling',
+
   /** Vercel Cron gọi mỗi ngày. */
   JOB_RETENTION: 'jobs/retention',
 } as const;

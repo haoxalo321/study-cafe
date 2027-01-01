@@ -113,7 +113,7 @@ Mẫu để bám theo: danh sách `features/accounts/components/account-list.tsx
 
 1. **Danh sách nào cũng phải có giới hạn số dòng.** Trước khi vẽ, tự hỏi: có 10.000 dòng thì sao?
    - Dữ liệu tăng theo thời gian (lượt ngồi, hóa đơn, nhật ký…): phân trang ở API, `useQuery` nhận `page`.
-   - Danh sách ngắn, API trả đủ một lần (nhóm món, combo giờ…): `usePagedRows` (`lib/hooks/use-paged-rows.ts`). Bảng trong báo cáo dùng `REPORT_PAGE_SIZE`.
+   - Danh sách ngắn, API trả đủ một lần (combo giờ, đồ bán thêm…): `usePagedRows` (`lib/hooks/use-paged-rows.ts`). Bảng trong báo cáo dùng `REPORT_PAGE_SIZE`.
    - Chỉ xem vài dòng mới nhất: lấy đúng số dòng đó và có liên kết "Xem tất cả".
 2. Chân thẻ dùng `<PaginationBar />`, qua `footer` của `SectionCard` hoặc `ListCard`. Chỉ có một trang thì thanh này tự ẩn.
 3. **Không lấy 100 dòng rồi coi là đủ.** Ô chọn và bảng cần đủ dữ liệu dùng `apiRequestAll` (`lib/api/http-client.ts`).

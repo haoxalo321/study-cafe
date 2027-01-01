@@ -1,0 +1,6 @@
+{
+  "error": {
+    "notFound": "Không tìm thấy mục này trong bảng giá",
+    "nameTaken": "Tên này đã có trong danh sách"
+  }
+}

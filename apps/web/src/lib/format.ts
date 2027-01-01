@@ -94,6 +94,7 @@ export function createFormat(locale: string, { justNow }: FormatWords) {
   });
   const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
   const integer = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+  const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'VND' });
   const oneDecimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 });
 
@@ -127,6 +128,8 @@ export function createFormat(locale: string, { justNow }: FormatWords) {
     },
     /** Số nguyên có dấu ngăn hàng nghìn. */
     formatInteger: (value: number): string => integer.format(value),
+    /** Tiền đồng: "25.000 ₫". */
+    formatMoney: (value: number): string => money.format(value),
     /** Tối đa 1 chữ số lẻ. */
     formatDecimal: (value: number): string => oneDecimal.format(value),
     /** Tỷ lệ 0–1 → "67 %". Không có → "—". */

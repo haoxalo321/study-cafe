@@ -1,0 +1,6 @@
+{
+  "error": {
+    "notFound": "This item was not found in the price list",
+    "nameTaken": "This name is already in the list"
+  }
+}
