@@ -1,0 +1,56 @@
+{
+  "title": "Change log",
+  "search": "Item name, person’s name or email",
+  "empty": "No changes yet.",
+  "system": "System",
+  "column": {
+    "at": "Time",
+    "record": "Item",
+    "changes": "Changes",
+    "actor": "Changed by"
+  },
+  "filter": {
+    "entity": "Data type",
+    "action": "Action",
+    "record": "One item"
+  },
+  "action": {
+    "CREATED": "Added",
+    "UPDATED": "Edited",
+    "DELETED": "Deleted"
+  },
+  "actor": {
+    "PERSON": "People",
+    "SYSTEM": "System"
+  },
+  "more": "{fields} and {count, plural, one {# more} other {# more}}",
+  "detail": {
+    "title": {
+      "CREATED": "Added information",
+      "UPDATED": "Changes",
+      "DELETED": "Deleted information"
+    },
+    "before": "Before",
+    "after": "After",
+    "hidden": "Changed",
+    "hiddenHelp": "The log does not keep the values of emails and other private information.",
+    "info": "Details",
+    "requestId": "Request ID",
+    "copied": "Request ID copied",
+    "copy": "Copy request ID {id}",
+    "history": "All changes to this item",
+    "empty": "There is nothing to show."
+  },
+  "yes": "Yes",
+  "no": "No",
+  "blank": "Empty",
+  "entity": {
+    "staff_users": "Account"
+  },
+  "field": {
+    "email": "Email",
+    "full_name": "Full name",
+    "role": "Role",
+    "status": "Status"
+  }
+}

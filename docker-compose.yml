@@ -1,0 +1,20 @@
+# Chỉ dùng cho máy dev. Cổng 5434 để không đụng PostgreSQL khác trên máy.
+name: study-cafe
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cafe
+      POSTGRES_PASSWORD: cafe
+      POSTGRES_DB: cafe
+    ports:
+      - '127.0.0.1:5434:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U cafe -d cafe']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+volumes:
+  pgdata:

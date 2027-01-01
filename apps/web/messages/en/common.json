@@ -1,0 +1,114 @@
+{
+  "time": {
+    "justNow": "just now",
+    "monthShort": "{month, select, 1 {Jan} 2 {Feb} 3 {Mar} 4 {Apr} 5 {May} 6 {Jun} 7 {Jul} 8 {Aug} 9 {Sep} 10 {Oct} 11 {Nov} other {Dec}}"
+  },
+  "explain": "More information: {subject}",
+  "loading": "Loading…",
+  "saving": "Saving…",
+  "retry": "Try again",
+  "back": "Back",
+  "help": "More information",
+  "close": "Close",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "processing": "Processing…",
+  "actions": "Actions",
+  "unavailable": "Figure not available",
+  "breadcrumb": "Breadcrumb",
+  "list": {
+    "all": "All",
+    "search": "Search…",
+    "moreStatuses": "More statuses",
+    "more": "More",
+    "filters": "Filters",
+    "moreFilters": "More filters",
+    "fewerFilters": "Fewer filters",
+    "clear": "Clear filters",
+    "clearSearch": "Clear search",
+    "removeFilter": "Remove filter: {label}",
+    "noMatch": "No matching results",
+    "noMatchHint": "Please try another search or remove some filters."
+  },
+  "sort": {
+    "label": "Sort",
+    "default": "Default",
+    "option": {
+      "asc": "{name}, ascending",
+      "desc": "{name}, descending"
+    },
+    "current": {
+      "asc": "sorted ascending",
+      "desc": "sorted descending"
+    },
+    "next": {
+      "none": "Sort by {by}, ascending",
+      "asc": "Sort by {by}, descending",
+      "desc": "Stop sorting by {by}"
+    }
+  },
+  "page": {
+    "size": "Rows per page",
+    "range": "Showing <b>{from}–{to}</b> of <b>{total}</b>",
+    "position": "Page {page} of {last}",
+    "previous": "Previous page",
+    "next": "Next page"
+  },
+  "pick": {
+    "search": "Type to search…",
+    "searchLabel": "Search the list",
+    "searching": "Searching…",
+    "none": "No results",
+    "suggestions": "Suggestions",
+    "notSuggested": "Not in the suggestions. The name you entered will still be saved.",
+    "chosen": "{count, plural, one {# item selected} other {# items selected}}",
+    "full": "You have selected all {max} items. Remove one to choose another.",
+    "chosenList": "Selected: {label}",
+    "remove": "Remove {name}"
+  },
+  "detail": {
+    "notFound": "Not found",
+    "notFoundHint": "This item does not exist or you do not have access to it.",
+    "failed": "The data could not be loaded"
+  },
+  "unsaved": {
+    "title": "Discard unsaved changes?",
+    "description": "What you have entered will be lost if you close this window.",
+    "keep": "Keep editing",
+    "discard": "Discard changes"
+  },
+  "record": {
+    "label": "Move through the list",
+    "previous": "Previous item ({key} key)",
+    "next": "Next item ({key} key)"
+  },
+  "dateRangeReversed": "The start date must be before the end date.",
+  "error": {
+    "network": "Could not reach the server. Please try again",
+    "sessionExpired": "Your session has expired",
+    "withId": "{message} (Error ID: {id})"
+  },
+  "leaveUnsaved": "Discard unsaved changes? What you have entered will be lost if you leave this page.",
+  "copyFailed": "Could not copy. Please copy it manually.",
+  "bulk": {
+    "idle": "Select {noun} to use these actions",
+    "nothing": "No {noun} on this page need action",
+    "group": "Actions for selected {noun}",
+    "selectPage": "Select all {noun} on this page",
+    "selected": "{count} selected",
+    "clear": "Clear selection"
+  },
+  "related": "Related",
+  "reload": "Reload",
+  "step": "Step",
+  "optional": "Optional",
+  "language": {
+    "label": "Language: {name}",
+    "confirmLoseText": "What you have typed will be cleared when the language changes. Do you want to continue?"
+  },
+  "dateRange": {
+    "from": "From date",
+    "to": "To date",
+    "until": "to"
+  }
+}

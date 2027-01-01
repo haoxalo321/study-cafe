@@ -1,0 +1,20 @@
+#!/bin/sh
+# Chặn push thẳng lên `dev`, `main` từ máy (ADR-005, .claude/rules/workflow.md §Git): mọi thay đổi phải qua PR.
+# Cài 1 lần mỗi máy, cài lại khi sửa file này (chép vào .git/hooks để còn tác dụng khi đang ở nhánh cũ chưa có file):
+#   install -m 755 scripts/git-hooks/pre-push "$(git rev-parse --git-path hooks)/pre-push"
+# Git truyền vào mỗi dòng: <ref ở máy> <sha> <ref trên remote> <sha>.
+
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  case "$remote_ref" in refs/heads/main | refs/heads/dev)
+    cat >&2 <<'MESSAGE'
+✗ Không push thẳng lên dev, main — tạo PR vào dev:
+    git switch -c <feat|fix|chore|docs>/<slug>     (nếu chưa ở nhánh riêng)
+    git push -u origin HEAD
+    gh pr create --base dev
+  Đưa dev lên main là phát hành: docs/decisions/005-branches-and-ci.md.
+  Khẩn cấp, đã được chủ dự án đồng ý: git push --no-verify
+MESSAGE
+    exit 1 ;;
+  esac
+done
+exit 0

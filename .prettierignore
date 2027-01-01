@@ -1,0 +1,8 @@
+node_modules
+dist
+.next
+coverage
+pnpm-lock.yaml
+apps/api/prisma/migrations
+# Prettier canh cột mọi bảng, mỗi lần sửa một dòng là đổi cả bảng
+*.md

@@ -1,0 +1,33 @@
+{
+  "tagline": "Quản lý quán cà phê học bài",
+  "hello": "Chào {name},",
+  "login": "Email đăng nhập",
+  "copyLink": "Nếu không nhấn được nút trên, vui lòng sao chép liên kết sau vào trình duyệt:",
+  "INVITATION": {
+    "badge": "Tài khoản mới",
+    "subject": "Tài khoản của bạn đã sẵn sàng",
+    "preheader": "Đặt mật khẩu để bắt đầu sử dụng. Liên kết có hiệu lực đến {time}.",
+    "intro": "Chủ quán đã tạo tài khoản cho bạn. Vui lòng đặt mật khẩu để bắt đầu sử dụng. Liên kết chỉ dùng được một lần.",
+    "time": "Liên kết có hiệu lực đến",
+    "button": "Đặt mật khẩu",
+    "why": "Bạn nhận được email này vì địa chỉ này vừa được cấp tài khoản. Nếu không phải bạn, vui lòng bỏ qua email này."
+  },
+  "PASSWORD_RESET": {
+    "badge": "Bảo mật tài khoản",
+    "subject": "Đặt lại mật khẩu của bạn",
+    "preheader": "Liên kết chỉ dùng được một lần và có hiệu lực đến {time}.",
+    "intro": "Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn. Vui lòng nhấn nút bên dưới để tạo mật khẩu mới.",
+    "time": "Liên kết có hiệu lực đến",
+    "button": "Tạo mật khẩu mới",
+    "why": "Bạn nhận được email này vì có yêu cầu đặt lại mật khẩu cho tài khoản dùng địa chỉ này. Nếu bạn không yêu cầu, vui lòng bỏ qua email này. Mật khẩu của bạn sẽ không thay đổi."
+  },
+  "PASSWORD_CHANGED": {
+    "badge": "Bảo mật tài khoản",
+    "subject": "Mật khẩu của bạn vừa được thay đổi",
+    "preheader": "Thay đổi lúc {time}.",
+    "intro": "Nếu bạn đã thực hiện thay đổi này, bạn không cần làm gì thêm. Nếu không phải bạn, vui lòng đặt lại mật khẩu ngay để bảo vệ tài khoản.",
+    "time": "Thời điểm",
+    "button": "Đặt lại mật khẩu",
+    "why": "Đây là email bảo mật, được gửi mỗi khi mật khẩu tài khoản thay đổi. Nếu cần hỗ trợ, vui lòng liên hệ chủ quán."
+  }
+}

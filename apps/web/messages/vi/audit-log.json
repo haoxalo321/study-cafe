@@ -1,0 +1,56 @@
+{
+  "title": "Nhật ký thay đổi",
+  "search": "Tên đối tượng, tên hoặc email người thực hiện",
+  "empty": "Chưa có thay đổi nào.",
+  "system": "Hệ thống",
+  "column": {
+    "at": "Thời gian",
+    "record": "Đối tượng",
+    "changes": "Nội dung thay đổi",
+    "actor": "Người thực hiện"
+  },
+  "filter": {
+    "entity": "Loại dữ liệu",
+    "action": "Thao tác",
+    "record": "Một đối tượng"
+  },
+  "action": {
+    "CREATED": "Đã thêm",
+    "UPDATED": "Đã sửa",
+    "DELETED": "Đã xóa"
+  },
+  "actor": {
+    "PERSON": "Người dùng",
+    "SYSTEM": "Hệ thống"
+  },
+  "more": "{fields} và {count} mục khác",
+  "detail": {
+    "title": {
+      "CREATED": "Thông tin đã thêm",
+      "UPDATED": "Nội dung thay đổi",
+      "DELETED": "Thông tin đã xóa"
+    },
+    "before": "Trước",
+    "after": "Sau",
+    "hidden": "Đã thay đổi",
+    "hiddenHelp": "Nhật ký không lưu giá trị của email và các thông tin riêng tư khác.",
+    "info": "Thông tin",
+    "requestId": "Mã yêu cầu",
+    "copied": "Đã sao chép mã yêu cầu",
+    "copy": "Sao chép mã yêu cầu {id}",
+    "history": "Các thay đổi của đối tượng này",
+    "empty": "Không có thông tin để hiển thị."
+  },
+  "yes": "Có",
+  "no": "Không",
+  "blank": "Trống",
+  "entity": {
+    "staff_users": "Tài khoản"
+  },
+  "field": {
+    "email": "Email",
+    "full_name": "Họ tên",
+    "role": "Vai trò",
+    "status": "Trạng thái"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "role": {
+    "OWNER": "Chủ quán",
+    "STAFF": "Nhân viên"
+  },
+  "accountStatus": {
+    "INVITED": "Chờ đặt mật khẩu",
+    "ACTIVE": "Đang hoạt động",
+    "LOCKED": "Đã khóa"
+  },
+  "securityEvent": {
+    "LOGIN_SUCCEEDED": "Đăng nhập",
+    "LOGIN_FAILED": "Đăng nhập không thành công",
+    "PASSWORD_CHANGED": "Đổi mật khẩu",
+    "PASSWORD_CHANGE_FAILED": "Nhập sai mật khẩu hiện tại",
+    "PASSWORD_SET_BY_LINK": "Đặt mật khẩu qua email"
+  },
+  "loginFailure": {
+    "WRONG_PASSWORD": "Sai mật khẩu",
+    "ACCOUNT_LOCKED": "Tài khoản đang bị khóa",
+    "UNKNOWN_EMAIL": "Email không có tài khoản"
+  }
+}
