@@ -1,4 +1,4 @@
-import type { PrismaClient } from '../src/generated/prisma/client.js';
+import type { Prisma } from '../src/generated/prisma/client.js';
 
 const FOUR_HOURS = 240;
 const TICKET_TYPES = [
@@ -18,7 +18,7 @@ const EXTRA_ITEMS: [name: string, price: number][] = [
 ];
 
 /** Bảng giá mẫu chép từ ảnh menu (spec 03 §7). Đã có dữ liệu thì giữ nguyên, trả `false`. */
-export async function seedPriceList(db: PrismaClient): Promise<boolean> {
+export async function seedPriceList(db: Prisma.TransactionClient): Promise<boolean> {
   if ((await db.ticketType.count()) + (await db.extraItem.count()) > 0) return false;
   await db.ticketType.createMany({
     data: TICKET_TYPES.map((combo) => ({ ...combo, durationMinutes: FOUR_HOURS, drinkCount: 1 })),

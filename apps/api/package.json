@@ -19,7 +19,8 @@
     "db:migrate": "prisma migrate dev && prisma generate",
     "db:seed": "prisma db seed",
     "check:services": "node --import tsx prisma/check-services.ts",
-    "create-owner": "node --import tsx prisma/create-owner.ts"
+    "create-owner": "node --import tsx prisma/create-owner.ts",
+    "seed:shop": "node --import tsx prisma/seed-shop.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1200.0",

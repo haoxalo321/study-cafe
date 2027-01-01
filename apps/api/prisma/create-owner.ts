@@ -1,56 +1,27 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { createInterface } from 'node:readline/promises';
-import { Writable } from 'node:stream';
-import { parseEnv } from 'node:util';
 import { AccountStatus, loginSchema, nameSchema, Role } from '@cafe/shared';
 import { z } from 'zod';
 import { hashPassword } from '../src/core/security/password-hash.js';
 import { connect } from './database.js';
+import { chooseDatabase, createPrompt, databaseName } from './terminal.js';
 
 /**
  * Tạo chủ quán đầu tiên (spec 02 §3). Hỏi thông tin khi chạy, mật khẩu không hiện ra màn hình và không vào lịch sử lệnh.
  * `--remote`: tạo ở database thật. Chuỗi kết nối lấy từ tệp của `pnpm setup:production`, không có thì hỏi.
  */
-const REMOTE_FLAG = '--remote';
-const REMOTE_ENV_FILE = '.env.production';
-
-const savedRemoteUrl = () =>
-  existsSync(REMOTE_ENV_FILE)
-    ? parseEnv(readFileSync(REMOTE_ENV_FILE, 'utf8'))['DIRECT_URL']?.trim()
-    : undefined;
 const ownerSchema = z.object({
   fullName: nameSchema,
   email: loginSchema.shape.email,
   password: z.string().min(8).max(128),
 });
 
-let muted = false;
-const output = new Writable({
-  write(chunk: Buffer, _encoding, done) {
-    if (!muted) process.stdout.write(chunk);
-    done();
-  },
-});
-const prompt = createInterface({ input: process.stdin, output, terminal: true });
-
-async function askSecret(question: string): Promise<string> {
-  process.stdout.write(question);
-  muted = true;
-  const answer = await prompt.question('');
-  muted = false;
-  process.stdout.write('\n');
-  return answer;
-}
-
-if (process.argv.includes(REMOTE_FLAG))
-  process.env['DIRECT_URL'] =
-    savedRemoteUrl() || (await askSecret('Chuỗi kết nối direct của database: ')).trim();
+const prompt = createPrompt();
+await chooseDatabase(prompt);
 const input = {
-  fullName: await prompt.question('Họ và tên: '),
-  email: await prompt.question('Email: '),
-  password: await askSecret('Mật khẩu (từ 8 đến 128 ký tự): '),
+  fullName: await prompt.ask('Họ và tên: '),
+  email: await prompt.ask('Email: '),
+  password: await prompt.askSecret('Mật khẩu (từ 8 đến 128 ký tự): '),
 };
-const again = await askSecret('Nhập lại mật khẩu: ');
+const again = await prompt.askSecret('Nhập lại mật khẩu: ');
 prompt.close();
 
 const owner = ownerSchema.safeParse(input);
@@ -63,8 +34,7 @@ if (!owner.success || again !== input.password) {
 }
 
 const db = connect();
-const { host, pathname } = new URL(process.env['DIRECT_URL'] ?? '');
-console.log(`Database: ${host}${pathname}`);
+console.log(`Database: ${databaseName()}`);
 const { password, ...data } = owner.data;
 const { count } = await db.staffUser.createMany({
   data: {
