@@ -1,5 +1,5 @@
 import { Permission } from '@cafe/shared';
-import { History, LayoutDashboard, type LucideIcon, Mail, ShieldCheck, Users } from 'lucide-react';
+import { History, LayoutDashboard, type LucideIcon, Mail, ShieldCheck, Tags, Users } from 'lucide-react';
 import type nav from '../../messages/vi/nav.json';
 import { type AppRoute, ROUTES } from './routes';
 
@@ -32,7 +32,12 @@ export interface NavSection {
 
 /** Menu bên. Thêm mục khi tính năng hoàn thành (docs/01-ROADMAP.md), không thêm trước liên kết đến trang chưa có. */
 export const NAVIGATION: NavSection[] = [
-  { items: [{ href: ROUTES.HOME, label: 'home', icon: LayoutDashboard, exact: true }] },
+  {
+    items: [
+      { href: ROUTES.HOME, label: 'home', icon: LayoutDashboard, exact: true },
+      { href: ROUTES.PRICE_LIST, label: 'priceList', icon: Tags, permission: Permission.PRICE_VIEW },
+    ],
+  },
   {
     title: 'admin',
     items: [

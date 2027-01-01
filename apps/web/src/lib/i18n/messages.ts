@@ -8,6 +8,7 @@ import type auth from '../../../messages/vi/auth.json';
 import type authShell from '../../../messages/vi/auth-shell.json';
 import type home from '../../../messages/vi/home.json';
 import type accounts from '../../../messages/vi/accounts.json';
+import type priceList from '../../../messages/vi/price-list.json';
 import type auditLog from '../../../messages/vi/audit-log.json';
 import type securityLog from '../../../messages/vi/security-log.json';
 import type emailLog from '../../../messages/vi/email-log.json';
@@ -24,6 +25,7 @@ export interface Messages {
   'auth-shell': typeof authShell;
   home: typeof home;
   accounts: typeof accounts;
+  'price-list': typeof priceList;
   'audit-log': typeof auditLog;
   'security-log': typeof securityLog;
   'email-log': typeof emailLog;
@@ -41,6 +43,7 @@ const NAMESPACES: Record<Namespace, true> = {
   'auth-shell': true,
   home: true,
   accounts: true,
+  'price-list': true,
   'audit-log': true,
   'security-log': true,
   'email-log': true,

@@ -41,9 +41,13 @@ Nhấn tên của bạn ở góc trên bên phải, chọn **Đăng xuất**. D�
 
 Nhấn tên của bạn ở góc trên bên phải, chọn **Ngôn ngữ**. Màn hình và email gửi cho bạn sẽ theo ngôn ngữ này, trên mọi thiết bị. Ở trang đăng nhập cũng có nút chọn ngôn ngữ.
 
+## Tra giá
+
+Mở mục **Bảng giá** trên menu để xem giá, thời gian ngồi, số nước kèm theo của từng combo và giá đồ bán thêm. Khi có hơn 20 món, bạn có thể tìm theo tên món, không cần gõ dấu.
+
 ## Thao tác chung
 
-- **Menu:** **Trang chủ** có ở mọi tài khoản. Các mục khác hiển thị theo vai trò của bạn. Nhấn tên nhóm để gập hoặc mở nhóm. Rê chuột vào một mục rồi nhấn biểu tượng ghim để đưa mục đó lên đầu, trong nhóm **Đã ghim**. Lựa chọn này được lưu trên thiết bị đang dùng.
+- **Menu:** **Trang chủ** và **Bảng giá** có ở mọi tài khoản. Các mục khác hiển thị theo vai trò của bạn. Nhấn tên nhóm để gập hoặc mở nhóm. Rê chuột vào một mục rồi nhấn biểu tượng ghim để đưa mục đó lên đầu, trong nhóm **Đã ghim**. Lựa chọn này được lưu trên thiết bị đang dùng.
 - **Tìm và lọc:** mỗi danh sách có ô tìm kiếm và các ô lọc. Trên điện thoại, nhấn **Bộ lọc**.
 - **Thao tác trên một dòng:** nhấn biểu tượng ba chấm ở cuối dòng.
 - **Phím tắt:** nhấn tên của bạn, chọn **Phím tắt** để xem danh sách.

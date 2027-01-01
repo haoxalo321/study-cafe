@@ -95,6 +95,33 @@ Trigger `audit` ghi, code không ghi (ADR-011). Giữ 24 tháng. Trigger `append
 | `changes` | `{"cột": [cũ, mới]}`. `[]` = đã đổi, không giữ giá trị |
 | `createdAt` | Lúc đổi |
 
+## `TicketType` (`ticket_types`): combo giờ
+
+Không xóa, chỉ ngừng bán (spec 03 BR-4). Có ghi nhật ký thay đổi.
+
+| Cột | Nghĩa |
+|---|---|
+| `id` | UUID phiên bản 7 |
+| `name` | Tên. Không trùng, không phân biệt chữ hoa |
+| `description` | Mô tả, ví dụ các loại nước được chọn |
+| `price` | Giá, đồng |
+| `durationMinutes` | Thời gian ngồi, phút |
+| `drinkCount` | Số nước kèm theo |
+| `stoppedAt` | Lúc ngừng bán. Trống = đang bán |
+| `createdAt`, `updatedAt` | Lúc tạo, lúc sửa |
+
+## `ExtraItem` (`extra_items`): đồ bán thêm
+
+Không xóa, chỉ ngừng bán. Có ghi nhật ký thay đổi.
+
+| Cột | Nghĩa |
+|---|---|
+| `id` | UUID phiên bản 7 |
+| `name` | Tên. Không trùng, không phân biệt chữ hoa |
+| `price` | Giá, đồng |
+| `stoppedAt` | Lúc ngừng bán. Trống = đang bán |
+| `createdAt`, `updatedAt` | Lúc tạo, lúc sửa |
+
 ## `SecurityEvent` (`security_events`): nhật ký bảo mật
 
 Giữ 180 ngày.

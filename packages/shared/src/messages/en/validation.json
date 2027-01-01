@@ -25,5 +25,7 @@
   "passwordMax": "The password can have at most {max} characters",
   "passwordCurrent": "Please enter your current password",
   "passwordSame": "The new password must differ from the current one",
-  "passwordMismatch": "The passwords do not match"
+  "passwordMismatch": "The passwords do not match",
+  "wholeNumber": "Enter a whole number",
+  "priceMax": "Maximum price is 10,000,000 VND"
 }

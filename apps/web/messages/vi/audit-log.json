@@ -45,12 +45,20 @@
   "no": "Không",
   "blank": "Trống",
   "entity": {
-    "staff_users": "Tài khoản"
+    "staff_users": "Tài khoản",
+    "ticket_types": "Combo giờ",
+    "extra_items": "Đồ bán thêm"
   },
   "field": {
     "email": "Email",
     "full_name": "Họ tên",
     "role": "Vai trò",
-    "status": "Trạng thái"
+    "status": "Trạng thái",
+    "name": "Tên",
+    "description": "Mô tả",
+    "price": "Giá",
+    "duration_minutes": "Số phút ngồi",
+    "drink_count": "Số nước kèm theo",
+    "stopped_at": "Ngừng bán từ"
   }
 }

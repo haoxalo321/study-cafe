@@ -207,3 +207,38 @@ model IdempotencyKey {
   @@index([createdAt])
   @@map("idempotency_keys")
 }
+
+/// Combo giờ: giá, thời gian ngồi và nước kèm theo (spec 03). Không xóa, chỉ ngừng bán.
+model TicketType {
+  id              String    @id @default(uuid(7)) @db.Uuid
+  /// Không trùng, không phân biệt chữ hoa (UNIQUE trong migration).
+  name            String
+  /// Ví dụ các loại nước được chọn.
+  description     String?
+  /// Đồng.
+  price           Int
+  durationMinutes Int       @map("duration_minutes")
+  /// Số nước kèm theo.
+  drinkCount      Int       @map("drink_count")
+  /// Lúc ngừng bán. Trống = đang bán.
+  stoppedAt       DateTime? @map("stopped_at") @db.Timestamptz(3)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("ticket_types")
+}
+
+/// Đồ bán thêm, tính tiền riêng (spec 03). Không xóa, chỉ ngừng bán.
+model ExtraItem {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  /// Không trùng, không phân biệt chữ hoa (UNIQUE trong migration).
+  name      String
+  /// Đồng.
+  price     Int
+  /// Lúc ngừng bán. Trống = đang bán.
+  stoppedAt DateTime? @map("stopped_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("extra_items")
+}

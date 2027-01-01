@@ -35,6 +35,28 @@ Nhân viên nghỉ việc thì khóa tài khoản, không có nút xóa để l�
 
 Chọn **Mở khóa tài khoản** để cho đăng nhập trở lại. Bạn không thể tự khóa mình, và luôn phải còn ít nhất một chủ quán đang hoạt động.
 
+## Bảng giá
+
+Mở mục **Bảng giá** trên menu. Trang có hai danh sách: **Combo giờ** và **Đồ bán thêm**. Nhân viên xem được các mục đang bán, chỉ chủ quán sửa được.
+
+### Thêm combo giờ hoặc đồ bán thêm
+
+1. Nhấn **Thêm combo** hoặc **Thêm món** ở đầu danh sách.
+2. Nhập tên và giá. Với combo giờ, chọn thêm thời gian ngồi và số nước kèm theo. Ô mô tả dùng để ghi các loại nước khách được chọn.
+3. Nhấn **Lưu**.
+
+### Đổi giá
+
+Nhấn biểu tượng ba chấm ở cuối dòng, chọn **Sửa**, nhập giá mới rồi nhấn **Lưu**. Xem lại giá cũ và người đổi ở mục **Nhật ký thay đổi**.
+
+### Tìm món
+
+Khi **Đồ bán thêm** có hơn 20 món, ô tìm kiếm sẽ hiển thị ở đầu danh sách. Nhập một phần tên món, không cần gõ dấu.
+
+### Ngừng bán và bán lại
+
+Nhấn biểu tượng ba chấm, chọn **Ngừng bán** rồi xác nhận. Nhân viên sẽ không còn thấy mục đó, còn bạn vẫn thấy ở cuối danh sách. Chọn **Bán lại** để đưa trở lại bảng giá. Không có nút xóa.
+
 ## Nhật ký
 
 ### Xem ai đã thay đổi gì

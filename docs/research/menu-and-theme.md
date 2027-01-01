@@ -1,7 +1,8 @@
 # Khảo sát: thực đơn và hệ màu
 
 - Ngày: 2027-01-01
-- Dùng cho: [spec 03](../features/03-menu.md), [theme](../design/theme.md)
+- Dùng cho: [spec 03](../features/03-price-list.md), [theme](../design/theme.md)
+- Quán tự phục vụ nên spec 03 chỉ lấy phần **giá**. Phần nhóm món và báo hết món ở mục 2 giữ lại để tham khảo.
 
 ## 1. Menu mẫu chủ dự án gửi
 

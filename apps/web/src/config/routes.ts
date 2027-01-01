@@ -7,6 +7,7 @@ export const ROUTES = {
   HOME: '/',
   /** Tài khoản của người đang đăng nhập. */
   ACCOUNT: '/account',
+  PRICE_LIST: '/price-list',
   ACCOUNTS: '/accounts',
   AUDIT_LOG: '/audit-log',
   SECURITY_LOG: '/security-log',

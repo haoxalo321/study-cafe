@@ -41,6 +41,8 @@ Khác với phần mềm bán hàng cho quán cafe thông thường, đơn vị 
 | Chủ quán (`OWNER`) | Cài đặt sơ đồ chỗ ngồi, bảng giá, tài khoản nhân viên. Xem doanh thu. Làm được mọi việc của nhân viên |
 | Nhân viên (`STAFF`) | Check-in, đổi chỗ, check-out, thu tiền |
 
+Quán tự phục vụ: khách tự lấy đồ uống kèm combo, nhân viên không pha chế (chủ dự án cho biết ngày 2027-01-01). Hệ thống không quản lý từng món nước.
+
 Khách không có tài khoản ở bản đầu **(giả định)**. Một hệ thống phục vụ một quán, một địa điểm **(giả định)**.
 
 ## 4. Luồng chính
@@ -63,7 +65,7 @@ Phiên bản phát hành đầu tiên (0.1.0) chỉ có phần tài khoản và 
 |---|---|
 | Tài khoản | Đăng nhập, đăng xuất. Chủ quán thêm và khóa tài khoản nhân viên |
 | Chỗ ngồi | Khu vực, chỗ ngồi. Sơ đồ theo khu với trạng thái: trống, đang dùng, sắp hết giờ, quá giờ, tạm ngưng |
-| Bảng giá | Loại vé: tên, thời lượng, giá, số đồ uống kèm. Cách tính phần vượt giờ |
+| Bảng giá | Combo giờ: tên, thời lượng, giá, số đồ uống kèm. Đồ bán thêm: tên, giá. Cách tính phần vượt giờ |
 | Lượt ngồi | Check-in, đổi chỗ, check-out, hủy lượt kèm lý do |
 | Tính tiền | Phiếu tính tiền theo từng khoản, ghi nhận tiền mặt hoặc chuyển khoản |
 | Doanh thu | Tổng thu và số lượt theo ngày, chia theo cách thanh toán |
@@ -71,7 +73,7 @@ Phiên bản phát hành đầu tiên (0.1.0) chỉ có phần tài khoản và 
 ### Để sau, theo thứ tự đề xuất
 
 1. Gói giờ trả trước và hồ sơ khách quen
-2. Gọi thêm đồ uống, thực đơn
+2. Ghi đồ bán thêm vào phiếu tính tiền
 3. Đặt chỗ trước
 4. Ca làm, bàn giao tiền giữa ca
 5. Khách tự check-in bằng mã QR
@@ -116,7 +118,7 @@ Số dưới đây chỉ để minh họa cách tính: vé 3 giờ giá 40.000 �
 |---|---|---|
 | Khu vực | `Zone` | Nhóm chỗ ngồi, ví dụ khu yên tĩnh |
 | Chỗ ngồi | `Seat` | Đơn vị nhỏ nhất nhận khách |
-| Loại vé | `TicketType` | Thời lượng, giá và đồ uống kèm |
+| Loại vé, trên màn hình là "Combo giờ" | `TicketType` | Thời lượng, giá và đồ uống kèm |
 | Lượt ngồi | `SeatSession` | Từ lúc check-in đến lúc check-out |
 | Phiếu tính tiền | `Bill` | Các khoản phải trả của một lượt ngồi |
 | Khoản thu | `Payment` | Số tiền đã nhận, cách thanh toán, người thu |

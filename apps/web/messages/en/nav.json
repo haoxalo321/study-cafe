@@ -13,6 +13,7 @@
   },
   "item": {
     "home": "Home",
+    "priceList": "Price list",
     "accounts": "Accounts",
     "auditLog": "Change log",
     "securityLog": "Security log",
