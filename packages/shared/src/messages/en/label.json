@@ -1,0 +1,23 @@
+{
+  "role": {
+    "OWNER": "Owner",
+    "STAFF": "Staff"
+  },
+  "accountStatus": {
+    "INVITED": "Awaiting password",
+    "ACTIVE": "Active",
+    "LOCKED": "Locked"
+  },
+  "securityEvent": {
+    "LOGIN_SUCCEEDED": "Sign-in",
+    "LOGIN_FAILED": "Failed sign-in",
+    "PASSWORD_CHANGED": "Password change",
+    "PASSWORD_CHANGE_FAILED": "Wrong current password",
+    "PASSWORD_SET_BY_LINK": "Password set by email"
+  },
+  "loginFailure": {
+    "WRONG_PASSWORD": "Wrong password",
+    "ACCOUNT_LOCKED": "Account is locked",
+    "UNKNOWN_EMAIL": "No account with this email"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Tài khoản",
+  "search": "Tìm theo tên, email",
+  "empty": "Chưa có tài khoản nào",
+  "field": {
+    "account": "Tài khoản",
+    "fullName": "Họ tên",
+    "role": "Vai trò",
+    "status": "Trạng thái",
+    "createdAt": "Ngày tạo",
+    "email": "Email"
+  },
+  "add": {
+    "title": "Thêm tài khoản",
+    "help": "Người được thêm sẽ nhận được email để tự đặt mật khẩu.",
+    "submitting": "Đang thêm…"
+  },
+  "edit": {
+    "title": "Sửa tài khoản",
+    "submit": "Lưu"
+  },
+  "action": {
+    "menu": "Thao tác với {name}",
+    "edit": "Sửa",
+    "resend": "Gửi lại lời mời",
+    "lock": "Khóa tài khoản",
+    "unlock": "Mở khóa tài khoản"
+  },
+  "invitationFailed": "Chưa gửi được email mời",
+  "lock": {
+    "title": "Khóa tài khoản {name}?",
+    "description": "Người dùng sẽ bị đăng xuất và không thể đăng nhập cho đến khi được mở khóa."
+  },
+  "unlock": {
+    "title": "Mở khóa tài khoản {name}?"
+  },
+  "done": {
+    "added": "Đã thêm tài khoản và gửi email mời",
+    "addedNoEmail": "Đã thêm tài khoản nhưng chưa gửi được email mời. Vui lòng gửi lại sau.",
+    "updated": "Đã lưu tài khoản",
+    "resent": "Đã gửi lại email mời",
+    "resendFailed": "Chưa gửi được email mời. Vui lòng thử lại sau.",
+    "locked": "Đã khóa tài khoản",
+    "unlocked": "Đã mở khóa tài khoản"
+  }
+}

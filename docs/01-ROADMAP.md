@@ -6,15 +6,24 @@ Chỉ làm việc thuộc phiên bản đang mở. Ý mới ghi vào "Để sau"
 
 Mục tiêu: có một bản chạy thật trên mạng, đăng nhập và quản lý được tài khoản, mọi thay đổi sau đó đều được kiểm và deploy tự động. **Chưa có chức năng nào của quán.**
 
-| Thứ tự | Việc | Spec |
-|---|---|---|
-| 1 | Deploy thử NestJS, Prisma, Argon2 trên Vercel có đọc Neon | [02](features/02-foundation.md) |
-| 2 | Bộ khung, quy tắc và công cụ kiểm tra | [02](features/02-foundation.md) |
-| 3 | CI và deploy tự động | [02](features/02-foundation.md) |
-| 4 | Đăng nhập, phiên, phân quyền | [01](features/01-accounts.md) |
-| 5 | Gửi email, quản lý tài khoản, quên mật khẩu | [01](features/01-accounts.md) |
-| 6 | Chạy thử trọn luồng, phát hành | Cả hai |
+| Thứ tự | Việc | Spec | Tình trạng |
+|---|---|---|---|
+| 1 | Deploy thử NestJS, Prisma, Argon2 trên Vercel có đọc Neon | [02](features/02-foundation.md) | Xong |
+| 2 | Bộ khung API, web, tài liệu, quy tắc, công cụ kiểm tra | [02](features/02-foundation.md) | Chạy được ở máy |
+| 3 | CI và deploy tự động | [02](features/02-foundation.md) | Chưa làm |
+| 4 | Đăng nhập, phiên, phân quyền | [01](features/01-accounts.md) | Chạy được ở máy |
+| 5 | Gửi email, quản lý tài khoản, quên mật khẩu | [01](features/01-accounts.md) | Chạy được ở máy, chưa gửi bằng Gmail thật |
+| 6 | Hai ngôn ngữ, nhật ký, lưu tệp, dọn dữ liệu | [04](features/04-system.md) | Chạy được ở máy, chưa thử kho S3 thật |
+| 7 | Test giao diện | [ADR-013](decisions/013-ui-tests.md) | Xong |
+| 8 | Chạy thử trọn luồng trên mạng, phát hành | Tất cả | Chưa làm |
+
+## Đề xuất cho 0.2.0
+
+Menu, [spec 03](features/03-menu.md), đang chờ duyệt. Giao diện theo [theme](design/theme.md), áp dụng từ màn hình đầu tiên của 0.1.0.
 
 ## Để sau
+
+- Thông báo trong ứng dụng, nhập và xuất Excel, PDF ([spec 04](features/04-system.md) mục 7).
+- Hướng dẫn sử dụng, ghi chú phát hành.
 
 Nghiệp vụ của quán theo mục 5 của [tài liệu sản phẩm](00-PRODUCT.md): chỗ ngồi, bảng giá, lượt ngồi, tính tiền, doanh thu. Cần chốt câu 2–7 ở mục 10 của tài liệu đó trước khi viết spec.

@@ -1,3 +1,5 @@
+// Quy tắc thiết kế bảng: .claude/rules/database.md. Ý nghĩa từng bảng: docs/04-DATA-MODEL.md.
+
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -5,4 +7,203 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+enum Role {
+  OWNER
+  STAFF
+}
+
+enum AccountStatus {
+  INVITED
+  ACTIVE
+  LOCKED
+}
+
+enum PasswordTokenPurpose {
+  INVITATION
+  RESET
+}
+
+enum EmailKind {
+  INVITATION
+  PASSWORD_RESET
+  PASSWORD_CHANGED
+}
+
+enum EmailStatus {
+  SENT
+  FAILED
+}
+
+/// Tài khoản của chủ quán và nhân viên (spec 01). Không xóa, chỉ khóa.
+model StaffUser {
+  id           String        @id @default(uuid(7)) @db.Uuid
+  fullName     String        @map("full_name")
+  /// Luôn là chữ thường (CHECK trong migration).
+  email        String        @unique
+  role         Role
+  status       AccountStatus @default(INVITED)
+  /// Trống = chưa đặt mật khẩu.
+  passwordHash String?       @map("password_hash")
+  /// Ngôn ngữ giao diện và email. Trống = chưa chọn lần nào.
+  locale       String?
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  sessions        Session[]
+  passwordTokens  PasswordToken[]
+  emailLogs       EmailLog[]
+  auditLogs       AuditLog[]
+  securityEvents  SecurityEvent[]
+  idempotencyKeys IdempotencyKey[]
+
+  @@map("staff_users")
+}
+
+/// Phiên đăng nhập. Xóa khi đăng xuất, khi khóa tài khoản và khi hết hạn.
+model Session {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  /// SHA-256 của mã trong cookie.
+  tokenHash String   @unique @map("token_hash")
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user StaffUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+/// Lần đăng nhập chưa thành công, kể cả email không có tài khoản. Giữ 1 ngày.
+model LoginAttempt {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  email     String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([email, createdAt])
+  @@index([createdAt])
+  @@map("login_attempts")
+}
+
+/// Mã trong liên kết đặt mật khẩu. Xóa khi đã dùng và khi hết hạn.
+model PasswordToken {
+  id        String               @id @default(uuid(7)) @db.Uuid
+  userId    String               @map("user_id") @db.Uuid
+  purpose   PasswordTokenPurpose
+  /// SHA-256 của mã trong liên kết.
+  tokenHash String               @unique @map("token_hash")
+  expiresAt DateTime             @map("expires_at") @db.Timestamptz(3)
+  createdAt DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user StaffUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose, createdAt])
+  @@index([expiresAt])
+  @@map("password_tokens")
+}
+
+/// Kết quả gửi từng email, không có nội dung và liên kết (ADR-008). Giữ 90 ngày.
+model EmailLog {
+  id        String      @id @default(uuid(7)) @db.Uuid
+  userId    String      @map("user_id") @db.Uuid
+  kind      EmailKind
+  status    EmailStatus
+  /// Vì sao không gửi được.
+  error     String?
+  createdAt DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user StaffUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, kind, createdAt])
+  @@index([createdAt])
+  @@map("email_logs")
+}
+
+enum AuditAction {
+  CREATED
+  UPDATED
+  DELETED
+}
+
+/// Nhật ký thay đổi: trigger `audit` ghi, không ghi từ code (ADR-011). Giữ 24 tháng.
+model AuditLog {
+  id        String      @id @default(dbgenerated("uuid_v7()")) @db.Uuid
+  action    AuditAction
+  /// Tên bảng.
+  entity    String
+  recordId  String      @map("record_id") @db.Uuid
+  /// Tên bản ghi, chép lúc ghi.
+  label     String?
+  /// Trống = hệ thống tự làm.
+  actorId   String?     @map("actor_id") @db.Uuid
+  /// Vai trò của người làm, chép lúc ghi.
+  actorRole Role?       @map("actor_role")
+  requestId String?     @map("request_id")
+  /// `{"cột": [cũ, mới]}`, `[]` = đã đổi, không giữ giá trị.
+  changes   Json
+  createdAt DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  actor StaffUser? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([recordId, createdAt])
+  @@index([actorId, createdAt])
+  @@map("audit_logs")
+}
+
+enum SecurityEventType {
+  LOGIN_SUCCEEDED
+  LOGIN_FAILED
+  PASSWORD_CHANGED
+  PASSWORD_CHANGE_FAILED
+  PASSWORD_SET_BY_LINK
+}
+
+enum LoginFailureReason {
+  WRONG_PASSWORD
+  ACCOUNT_LOCKED
+  UNKNOWN_EMAIL
+}
+
+/// Nhật ký bảo mật. Giữ 180 ngày.
+model SecurityEvent {
+  id        String              @id @default(uuid(7)) @db.Uuid
+  type      SecurityEventType
+  /// Trống = email không có tài khoản.
+  userId    String?             @map("user_id") @db.Uuid
+  reason    LoginFailureReason?
+  /// Số lần giống nhau đã gộp vào dòng này.
+  count     Int                 @default(1)
+  /// Các lần bị từ chối giống nhau trong 10 phút có cùng khóa.
+  groupKey  String?             @unique @map("group_key")
+  requestId String?             @map("request_id")
+  createdAt DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  /// Lần gần nhất.
+  lastAt    DateTime            @default(now()) @map("last_at") @db.Timestamptz(3)
+
+  user StaffUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([lastAt])
+  @@index([userId, lastAt])
+  @@map("security_events")
+}
+
+/// Khóa chống tạo trùng của một lần gửi. Giữ 24 giờ.
+model IdempotencyKey {
+  userId      String   @map("user_id") @db.Uuid
+  key         String   @db.Uuid
+  route       String
+  requestHash String   @map("request_hash")
+  /// Câu trả lời lần đầu.
+  response    Json?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user StaffUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, key])
+  @@index([createdAt])
+  @@map("idempotency_keys")
 }

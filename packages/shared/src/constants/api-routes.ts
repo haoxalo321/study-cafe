@@ -1,0 +1,50 @@
+/**
+ * Mọi đường dẫn API, dùng chung cho controller và web.
+ * Controller: `@Get(API_ROUTES.ACCOUNT)` + `@Param(ROUTE_PARAM.ID)`. Web: `apiUrl(API_ROUTES.ACCOUNT, { id })`.
+ */
+export const API_PREFIX = 'api/v1';
+
+export const ROUTE_PARAM = {
+  ID: 'id',
+} as const;
+
+export const API_ROUTES = {
+  HEALTH: 'health',
+  HEALTH_READY: 'health/ready',
+
+  AUTH_LOGIN: 'auth/login',
+  AUTH_LOGOUT: 'auth/logout',
+  AUTH_ME: 'auth/me',
+  AUTH_FORGOT_PASSWORD: 'auth/forgot-password',
+  AUTH_SET_PASSWORD: 'auth/set-password',
+  AUTH_SET_PASSWORD_CHECK: 'auth/set-password/check',
+  AUTH_CHANGE_PASSWORD: 'auth/change-password',
+  AUTH_LOCALE: 'auth/locale',
+
+  ACCOUNTS: 'accounts',
+  ACCOUNT_COUNTS: 'accounts/counts',
+  ACCOUNT: 'accounts/:id',
+  ACCOUNT_LOCK: 'accounts/:id/lock',
+  ACCOUNT_UNLOCK: 'accounts/:id/unlock',
+  ACCOUNT_RESEND_INVITATION: 'accounts/:id/resend-invitation',
+
+  AUDIT_LOGS: 'audit-logs',
+  AUDIT_LOG: 'audit-logs/:id',
+  SECURITY_LOGS: 'security-logs',
+
+  /** Vercel Cron gọi mỗi ngày. */
+  JOB_RETENTION: 'jobs/retention',
+} as const;
+
+export type ApiRoute = (typeof API_ROUTES)[keyof typeof API_ROUTES];
+export type RouteParams = Partial<Record<(typeof ROUTE_PARAM)[keyof typeof ROUTE_PARAM], string>>;
+
+/** Đường dẫn đầy đủ `/api/v1/...` với tham số đã thay. Thiếu tham số → ném lỗi (lỗi lập trình). */
+export function apiUrl(route: ApiRoute, params: RouteParams = {}): string {
+  const path = route.replace(/:(\w+)/g, (_, name: string) => {
+    const value = params[name as keyof RouteParams];
+    if (value === undefined) throw new Error(`Thiếu tham số "${name}" cho route ${route}`);
+    return encodeURIComponent(value);
+  });
+  return `/${API_PREFIX}/${path}`;
+}

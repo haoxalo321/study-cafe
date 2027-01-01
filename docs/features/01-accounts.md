@@ -55,6 +55,8 @@ Dùng được trên điện thoại và máy tính bảng. Nhân viên không t
 | POST | `auth/login`, `auth/forgot-password`, `auth/set-password` | Không cần đăng nhập |
 | POST | `auth/logout`, `auth/change-password` | Đã đăng nhập |
 | GET | `auth/me` | Đã đăng nhập |
+| POST | `auth/set-password/check` | Không cần đăng nhập, xem liên kết còn dùng được không |
+| GET | `accounts/counts` | `ACCOUNT_VIEW` |
 | GET, POST | `accounts` | `ACCOUNT_VIEW`, `ACCOUNT_CREATE` |
 | PATCH | `accounts/:id` | `ACCOUNT_UPDATE` |
 | POST | `accounts/:id/lock`, `accounts/:id/unlock` | `ACCOUNT_LOCK` |
@@ -71,6 +73,8 @@ Dùng được trên điện thoại và máy tính bảng. Nhân viên không t
 | `email_logs` | Loại thư, người nhận, trạng thái, lỗi | 90 ngày |
 
 Dữ liệu quá hạn được dọn bằng một việc chạy mỗi ngày của Vercel Cron. Mã quá hạn bị từ chối ngay cả khi chưa được dọn.
+
+Thư quên mật khẩu được gửi **sau khi** đã trả lời, khác ADR-008: nếu chờ gửi xong thì thời gian phản hồi cho biết email nào có tài khoản (BR-6). Trên Vercel dùng `waitUntil` để việc gửi không bị dừng giữa chừng.
 
 ## 7. Nghiệm thu
 

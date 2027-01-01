@@ -1,0 +1,4 @@
+{
+  "greeting": "Hello, {name}",
+  "empty": "Your account does not have any features yet. New features will appear here."
+}

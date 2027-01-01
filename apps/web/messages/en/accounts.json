@@ -1,0 +1,46 @@
+{
+  "title": "Accounts",
+  "search": "Search by name or email",
+  "empty": "No accounts yet",
+  "field": {
+    "account": "Account",
+    "fullName": "Full name",
+    "role": "Role",
+    "status": "Status",
+    "createdAt": "Created on",
+    "email": "Email"
+  },
+  "add": {
+    "title": "Add account",
+    "help": "The new person will receive an email to set their own password.",
+    "submitting": "Adding…"
+  },
+  "edit": {
+    "title": "Edit account",
+    "submit": "Save"
+  },
+  "action": {
+    "menu": "Actions for {name}",
+    "edit": "Edit",
+    "resend": "Resend invitation",
+    "lock": "Lock account",
+    "unlock": "Unlock account"
+  },
+  "invitationFailed": "Invitation email not sent",
+  "lock": {
+    "title": "Lock the account of {name}?",
+    "description": "They will be signed out and cannot sign in until the account is unlocked."
+  },
+  "unlock": {
+    "title": "Unlock the account of {name}?"
+  },
+  "done": {
+    "added": "Account added and invitation sent",
+    "addedNoEmail": "Account added, but the invitation email was not sent. Please resend it later.",
+    "updated": "Account saved",
+    "resent": "Invitation sent again",
+    "resendFailed": "The invitation email was not sent. Please try again later.",
+    "locked": "Account locked",
+    "unlocked": "Account unlocked"
+  }
+}

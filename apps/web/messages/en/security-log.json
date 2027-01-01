@@ -1,0 +1,11 @@
+{
+  "title": "Security log",
+  "search": "Search by name or email",
+  "empty": "No events yet.",
+  "help": "Identical events within 10 minutes are grouped into one row. The log is kept for 180 days.",
+  "time": "Time",
+  "event": "Event",
+  "account": "Account",
+  "unknownAccount": "No account",
+  "times": "{count, plural, one {# time} other {# times}}"
+}

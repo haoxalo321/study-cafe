@@ -1,0 +1,10 @@
+{
+  "error": {
+    "notFound": "Không tìm thấy tài khoản",
+    "emailTaken": "Email này đã có tài khoản",
+    "selfLock": "Bạn không thể khóa tài khoản của chính mình",
+    "selfRole": "Bạn không thể đổi vai trò của chính mình",
+    "lastOwner": "Quán phải còn ít nhất một chủ quán đang hoạt động",
+    "notInvited": "Tài khoản này không còn chờ đặt mật khẩu"
+  }
+}

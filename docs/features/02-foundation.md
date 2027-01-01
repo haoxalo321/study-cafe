@@ -14,6 +14,22 @@ Deploy một API NestJS tối giản lên Vercel, đọc một dòng từ Neon v
 
 Không chạy được thì dừng, báo chủ dự án và quay lại ADR-002.
 
+### Kết quả ngày 2027-01-01: chạy được
+
+NestJS 12, Prisma 7, Argon2id trên Vercel Hobby, vùng Singapore, Node 22.24. Đo từ máy của chủ dự án.
+
+| Trường hợp | Thời gian | Số lần đo |
+|---|---|---|
+| Request đầu tiên sau khi deploy (`/health`) | 0,26 đến 2,05 giây | 4 |
+| `/health` khi đang chạy | 0,21 đến 0,46 giây | 5 |
+| Đọc database, băm và kiểm một mật khẩu, khi đang chạy | 0,57 đến 0,83 giây | 5 |
+| Như trên, sau 6,5 phút không ai dùng | 1,55 giây, riêng database 0,67 giây | 1 |
+
+- Băm và kiểm mật khẩu mất khoảng 0,18 đến 0,24 giây mỗi việc.
+- **Phải ghi `"node": "22.x"`.** Ghi `>=22` thì Vercel chạy Node 26, dù project đặt 22.x.
+- **Lỗi treo đã gặp:** bản đầu có `await bootstrap()` ở cấp module thì mọi request bị treo. Bỏ `await`, vẫn Node 26, thì request đầu tiên còn treo quá 15 giây. Sau khi chuyển sang Node 22 thì 4 lần deploy liên tiếp không lặp lại. Chưa tìm được nguyên nhân gốc, nên smoke test sau mỗi lần deploy phải gọi `/health` có giới hạn thời gian.
+- **Chưa đo:** API và database cùng ngủ. Sau 6,5 phút chỉ database ngủ, API vẫn còn chạy.
+
 ## 3. Bộ khung
 
 - Cấu trúc thư mục theo ADR-006. Phiên bản thư viện lấy theo Inter-Ship: NestJS 12, Next.js 16, Prisma 7, zod 4, Node 22, pnpm.
