@@ -1,6 +1,6 @@
 # PITSTOP
 
-Phần mềm quản lý quán cafe học bài: chỗ ngồi, tính giờ, bảng giá, tính tiền.
+Phần mềm quản lý không gian làm việc và học tập tính tiền theo giờ: chỗ ngồi, tính giờ, bảng giá, tính tiền.
 
 Repo và hai project Vercel giữ tên `study-cafe`. Bản đang chạy là phần nền, chưa có chức năng của quán.
 

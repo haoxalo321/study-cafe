@@ -214,10 +214,6 @@
 }
 
 /* ---------- Trang trí: lưới chấm ---------- */
-.dot-grid {
-  background-image: radial-gradient(rgb(255 255 255 / 0.1) 1.2px, transparent 1.2px);
-  background-size: 16px 16px;
-}
 .dot-grid-light {
   background-image: radial-gradient(rgb(46 21 16 / 0.05) 1.2px, transparent 1.2px);
   background-size: 16px 16px;

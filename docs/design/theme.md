@@ -92,6 +92,7 @@ Kích thước, bố cục và hình khối lấy theo Inter-Ship (ADR-009), ch�
 | Tiêu đề trang | Gạch dưới 48 × 4px, ba màu: đất nung, vàng, nâu đậm |
 | Ô biểu tượng | Lục giác, cùng dáng với logo |
 | Sọc chéo đất nung và kem | Trang đăng nhập, trang lỗi, và một vạch 4px ở mép trên màn hình làm việc như Inter-Ship. Không dùng ở bảng, biểu mẫu |
+| Trang đăng nhập | Cột trái là tranh không gian quán (`components/layout/scene/workspace.svg`), câu thương hiệu đặt trên mảng tường trống. Màn hẹp còn một dải tranh phía trên. Tranh chỉ để trang trí, chuyển động chậm và tắt khi người dùng bật giảm chuyển động |
 | Vùng chạm | Xem `.claude/rules/frontend.md` |
 
 ## 5. Chưa làm

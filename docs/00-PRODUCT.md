@@ -3,12 +3,13 @@
 - Trạng thái: DRAFT, chờ chủ dự án duyệt
 - Ngày: 2027-01-01
 - Tên sản phẩm: PITSTOP, chủ dự án chốt ngày 01/01/2027. Tên tạm trước đó là "Study Cafe", repo và Vercel vẫn giữ `study-cafe`.
+- Câu giới thiệu hiển thị cho người dùng: "Quản lý không gian làm việc". Không dùng "quán cà phê học bài".
 
 Mục ghi **(giả định)** chưa được quán xác nhận. Câu trả lời ở mục 10 có thể làm thay đổi các mục đó.
 
 ## 1. Sản phẩm là gì
 
-Ứng dụng web giúp quán cafe học bài biết chỗ nào đang trống, khách đã ngồi bao lâu và phải trả bao nhiêu.
+Ứng dụng web giúp không gian làm việc và học tập tính tiền theo giờ biết chỗ nào đang trống, khách đã ngồi bao lâu và phải trả bao nhiêu.
 
 Đây là **dự án luyện tập**, không phục vụ quán đang kinh doanh và không thu tiền thật (chủ dự án chốt ngày 2027-01-01). Dữ liệu trong hệ thống là dữ liệu mẫu.
 
