@@ -21,6 +21,8 @@ Repo này **công khai** và tách riêng khỏi Inter-Ship. Bộ khung chép t�
 | Viết test | `.claude/rules/testing.md` |
 | Đặt câu chữ | `.claude/rules/ui-wording.md` |
 | Commit, PR, quy trình | `.claude/rules/workflow.md` |
+| Đổi phần người dùng thấy, phát hành | `docs/releases/README.md`, `docs/guide/README.md` |
+| Deploy, biến môi trường, hệ thống đang lỗi | `docs/06-DEPLOY.md`, `docs/07-INCIDENTS.md` |
 | Mọi code | `.claude/rules/no-magic-strings.md`, `.claude/rules/reuse.md` |
 | Quyết định kiến trúc, thư viện | `docs/decisions/README.md` |
 
@@ -68,6 +70,8 @@ pnpm test:spec 03   # mọi test của một spec, ra báo cáo
 pnpm build
 pnpm db:migrate     # sau khi sửa schema.prisma
 pnpm db:seed        # dữ liệu mẫu, chỉ ở máy
+pnpm check:services # thử Gmail, kho tệp bằng giá trị trong .env
+pnpm release --preview   # các thay đổi chờ phát hành
 ```
 
 - Swagger khi chạy ở máy: http://localhost:4100/api/v1/docs

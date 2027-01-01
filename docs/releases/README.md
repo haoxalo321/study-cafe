@@ -1,0 +1,57 @@
+# Ghi chú phát hành
+
+Mỗi phiên bản có một tệp `<phiên bản>.md`: có gì mới, dành cho ai, xem hướng dẫn ở đâu. Bản đã phát hành thì không sửa.
+
+## Cách đánh số
+
+Phiên bản có dạng `<lớn>.<tính năng>.<sửa>`. `pnpm release` tự tính từ các mẩu ghi chú:
+
+| Tăng số | Khi nào |
+|---|---|
+| Lớn (`1.0.0`) | Cách dùng đổi hẳn, hoặc bản đầu tiên dùng được tại quán. Chọn bằng `--major` |
+| Tính năng (`0.2.0`) | Có ít nhất một mẩu loại `Mới` |
+| Sửa (`0.1.1`) | Chỉ có `Cải tiến`, `Sửa lỗi`, `Nội bộ` |
+
+## Mỗi PR thêm một mẩu ghi chú
+
+PR vào `dev` đổi phần người dùng thấy thì thêm **một tệp mới** `docs/releases/next/<slug>.md`:
+
+```
+# Quản lý tài khoản nhân viên
+
+- Loại: Mới
+- Vai trò: Chủ quán
+- Spec: 01
+- Hướng dẫn: docs/guide/owner.md#thêm-tài-khoản
+
+Thêm nhân viên bằng email, đổi vai trò, khóa và mở khóa tài khoản.
+```
+
+- **Loại:** `Mới`, `Cải tiến`, `Sửa lỗi`, `Nội bộ`.
+- **Vai trò:** Tất cả, Chủ quán, Nhân viên. Loại `Nội bộ` không cần.
+- **Spec:** số spec trong `docs/features/`, nhiều spec thì cách nhau bằng dấu phẩy. Không theo spec nào thì ghi `Không có`.
+- **Hướng dẫn:** bắt buộc với loại `Mới`, trỏ đúng mục trong `docs/guide/`.
+- Mô tả viết cho người dùng: họ làm được gì, không kể cách làm bên trong.
+
+`scripts/check-docs.mjs` kiểm các điều trên.
+
+## Khi phát hành
+
+1. Trên `dev` mới nhất: `pnpm release --preview` để xem số phiên bản và các thay đổi đang chờ.
+2. Nhánh `chore/release-<phiên bản>`: chạy `pnpm release "<tên phiên bản>"`, commit, PR vào `dev`. Từ lúc này không gộp thêm PR vào `dev` cho đến khi phát hành xong.
+3. `pnpm release --pr` tạo PR `dev` → `main`, có danh sách thay đổi, migration và biến môi trường mới. Đặt các biến đó ở Vercel trước khi merge.
+4. Chủ dự án nhắn **LGTM**. Merge bằng **merge commit**, giữ nhánh `dev`. GitHub Actions deploy (`docs/06-DEPLOY.md`).
+5. Deploy xanh: `pnpm release --tag` tạo tag và GitHub Release. Lệnh dừng khi bản đang chạy chưa có phiên bản này.
+
+CI báo đỏ ở PR vào `main` khi nhánh nguồn sai, còn mẩu chưa gộp, chưa có phiên bản mới, hoặc `main` có bản sửa gấp mà `dev` chưa có (`scripts/ci-release-pr.sh`).
+
+### Sửa gấp
+
+1. Nhánh `hotfix/<slug>` tách từ `origin/main`: sửa, thêm mẩu ghi chú, chạy `pnpm release "<tên>"`.
+2. PR vào `main`, LGTM, squash, chờ deploy, `pnpm release --tag`.
+3. Gộp ngược ngay: `gh pr create --base dev --head main`, merge bằng **merge commit**, không xóa `main`.
+
+## Các phiên bản
+
+| Phiên bản | Ngày | Bản sửa cho | Nội dung chính |
+|---|---|---|---|

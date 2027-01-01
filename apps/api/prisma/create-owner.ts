@@ -5,7 +5,11 @@ import { z } from 'zod';
 import { hashPassword } from '../src/core/security/password-hash.js';
 import { connect } from './database.js';
 
-/** Tạo chủ quán đầu tiên (spec 02 §3). Hỏi thông tin khi chạy, mật khẩu không hiện ra màn hình và không vào lịch sử lệnh. */
+/**
+ * Tạo chủ quán đầu tiên (spec 02 §3). Hỏi thông tin khi chạy, mật khẩu không hiện ra màn hình và không vào lịch sử lệnh.
+ * `--remote`: hỏi thêm chuỗi kết nối, để tạo ở database thật mà không phải ghi chuỗi đó vào `.env`.
+ */
+const REMOTE_FLAG = '--remote';
 const ownerSchema = z.object({
   fullName: nameSchema,
   email: loginSchema.shape.email,
@@ -30,6 +34,8 @@ async function askSecret(question: string): Promise<string> {
   return answer;
 }
 
+if (process.argv.includes(REMOTE_FLAG))
+  process.env['DIRECT_URL'] = (await askSecret('Chuỗi kết nối direct của database: ')).trim();
 const input = {
   fullName: await prompt.question('Họ và tên: '),
   email: await prompt.question('Email: '),
@@ -48,6 +54,8 @@ if (!owner.success || again !== input.password) {
 }
 
 const db = connect();
+const { host, pathname } = new URL(process.env['DIRECT_URL'] ?? '');
+console.log(`Database: ${host}${pathname}`);
 const { password, ...data } = owner.data;
 const { count } = await db.staffUser.createMany({
   data: {

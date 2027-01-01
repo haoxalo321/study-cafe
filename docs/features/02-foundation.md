@@ -59,6 +59,8 @@ NestJS 12, Prisma 7, Argon2id trên Vercel Hobby, vùng Singapore, Node 22.24. �
 | PR vào `main` | Thêm: nhánh nguồn đúng quy trình, có phiên bản mới |
 | Gộp vào `main` | Các bước trên → migrate Neon → Vercel đưa API và web lên → smoke test |
 
+Cách làm: ADR-014, cài đặt: [docs/06-DEPLOY.md](../06-DEPLOY.md).
+
 Quay lui: dùng Instant Rollback của Vercel cho từng project. Database không quay lui, nên migration phải tương thích với bản cũ.
 
 ## 6. Chủ dự án cần chuẩn bị
@@ -66,11 +68,12 @@ Quay lui: dùng Instant Rollback của Vercel cho từng project. Database khôn
 Mật khẩu và khóa nhập thẳng vào trang của từng dịch vụ, không gửi qua chat.
 
 - [ ] Neon: tạo project ở Singapore. Chuỗi pooled đặt ở Vercel, chuỗi direct đặt ở GitHub.
-- [ ] Vercel: tạo hai project từ repo này, cho `apps/web` và `apps/api`.
+- [ ] Vercel: token và khóa cho smoke test.
+- [x] Vercel: hai project `study-cafe-api`, `study-cafe-manager` (không nối Git, ADR-014).
 - [ ] Gmail: một tài khoản riêng, bật xác minh 2 bước, tạo mật khẩu ứng dụng.
 - [ ] GitHub: tạo environment `production` và các secret.
 
-Hướng dẫn từng bước sẽ viết khi dựng khung.
+Hướng dẫn từng bước: [docs/06-DEPLOY.md](../06-DEPLOY.md) mục 3.
 
 ## 7. Nghiệm thu
 
