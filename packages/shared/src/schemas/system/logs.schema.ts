@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { AUDIT_ENTITIES, AuditAction, AuditActorKind, type AuditEntity } from '../../enums/audit.enum.js';
-import { EMAIL_KINDS, EMAIL_STATUSES, type EmailKind, type EmailStatus } from '../../enums/email.enum.js';
+import { EMAIL_KINDS, type EmailKind, type EmailStatus, EmailStatusFilter } from '../../enums/email.enum.js';
 import type { Role } from '../../enums/role.enum.js';
 import {
   type LoginFailureReason,
@@ -71,7 +71,7 @@ export interface SecurityLogItem {
 /** Nhật ký email (spec 05). `search`: tên hoặc email người nhận. */
 export const listEmailLogsQuerySchema = logQuerySchema.extend({
   kind: z.enum(EMAIL_KINDS).optional(),
-  status: z.enum(EMAIL_STATUSES).optional(),
+  status: z.enum(EmailStatusFilter).optional(),
 });
 export type ListEmailLogsQuery = z.infer<typeof listEmailLogsQuerySchema>;
 

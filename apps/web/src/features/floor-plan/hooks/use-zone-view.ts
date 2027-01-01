@@ -2,12 +2,9 @@ import type { FloorPlanData } from '@cafe/shared';
 import { useMemo, useState } from 'react';
 import { type Box, boxAround, WHOLE_FLOOR } from '../geometry';
 
-/** Màn hình hẹp mở sẵn theo khu: thu cả quán vào thì không đọc được số chỗ (spec 06 §5). */
-const isNarrow = () => window.matchMedia('(max-width: 767px)').matches;
-
 /**
- * Khu đang phóng to. Chỉ dùng sau khi đã có dữ liệu sơ đồ, tức là luôn chạy trong trình duyệt. `selectedIds`: chỗ được
- * chọn ở nơi khác mà không nằm trong khu đang xem thì chuyển sang khu của chỗ đó.
+ * Khu đang phóng to, mở sẵn cả quán. `selectedIds`: chỗ được chọn ở nơi khác mà không nằm trong khu đang xem thì chuyển
+ * sang khu của chỗ đó.
  */
 export function useZoneView(
   { zones, seats }: Pick<FloorPlanData, 'zones' | 'seats'>,
@@ -17,7 +14,7 @@ export function useZoneView(
   view: Box;
   select: (zoneId: string | undefined) => void;
 } {
-  const [chosen, select] = useState(() => (isNarrow() ? zones[0]?.id : undefined));
+  const [chosen, select] = useState<string>();
   // Khu có thể không còn chỗ nào sau khi chỉnh sửa.
   const id = zones.some((zone) => zone.id === chosen) ? chosen : undefined;
 

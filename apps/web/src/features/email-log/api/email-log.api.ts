@@ -4,14 +4,14 @@ import {
   type EmailKind,
   type EmailLogItem,
   type EmailResendResult,
-  type EmailStatus,
+  type EmailStatusFilter,
 } from '@cafe/shared';
 import { apiRequest, apiRequestPage, withQuery } from '@/lib/api/http-client';
 import type { ListQueryParams } from '@/lib/hooks/use-list-params';
 
 export interface EmailLogFilters {
   kind?: EmailKind;
-  status?: EmailStatus;
+  status?: EmailStatusFilter;
   from?: string;
   to?: string;
 }

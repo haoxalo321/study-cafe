@@ -1,22 +1,18 @@
-import type { Page } from '@playwright/test';
+import type { Page, Request } from '@playwright/test';
 import {
   addDays,
   API_ROUTES,
   apiUrl,
   BOOKING_DAYS_AHEAD,
   BookingClosing,
-  type BookingDay,
-  type BookingItem,
   businessDateOf,
   clockOf,
-  type FloorPlanData,
-  instantAt,
-  minuteOfClock,
   minuteOfDay,
   OPENING_MINUTE,
 } from '@cafe/shared';
-import { ROUTES } from '@/config/routes';
+import { bookingsUrl, QUERY_PARAM } from '@/config/routes';
 import { ACCOUNT } from '../support/accounts';
+import { fakeBookings } from '../support/fake-booking';
 import { confirm, expect, ready, test } from '../support/test';
 
 const today = businessDateOf(Date.now());
@@ -65,7 +61,7 @@ const bookingOf = (page: Page, name: string) =>
 const picked = (page: Page) => page.getByRole('region', { name: 'Chỗ giữ' });
 
 async function open(page: Page, date: string) {
-  await page.goto(`${ROUTES.HOME}?date=${date}`);
+  await page.goto(bookingsUrl({ [QUERY_PARAM.DATE]: date }));
   await ready(page);
   await expect(page.getByRole('heading', { level: 2 }).first()).toContainText(shortDateText(date));
 }
@@ -336,43 +332,12 @@ test('khách đến trong ngày: đánh dấu đã đến, hoàn tác được',
 
 test('nhóm đã xong gập sẵn: nhấn để mở, chọn trên sơ đồ hoặc tìm thì vẫn thấy', async ({ as }) => {
   const page = await as(ACCOUNT.STAFF);
-  const plan = (
-    (await (await page.request.get(apiUrl(API_ROUTES.FLOOR_PLAN))).json()) as { data: FloorPlanData }
-  ).data;
-  const at = (clock: string) => instantAt(DAY.FOLDED, minuteOfClock(clock)).toISOString();
-  const item = (
-    index: number,
-    guestName: string,
-    seat: number,
-    more: Partial<BookingItem> = {},
-  ): BookingItem => ({
-    id: `00000000-0000-7000-8000-00000000000${index}`,
-    guestName,
-    guestCount: 1,
-    seatRequest: null,
-    note: 'gần ổ cắm',
-    startsAt: at('14:00'),
-    endsAt: at('18:00'),
-    ticketTypeId: null,
-    ticketName: null,
-    total: 25_000,
-    deposit: 0,
-    arrivedAt: null,
-    closing: null,
-    cancelReason: null,
-    closedAt: null,
-    createdAt: at('08:00'),
-    version: at('08:00'),
-    seats: [{ id: plan.seats.find(({ number }) => number === seat)!.id, number: seat }],
-    ...more,
-  });
-  const items = [
-    item(1, 'Minh An', 12),
-    item(2, 'Hà My', 13, { arrivedAt: at('14:00') }),
-    item(3, 'Quốc Bảo', 14, { closing: BookingClosing.CANCELLED }),
-  ];
-  const day: BookingDay = { serverTime: new Date().toISOString(), items };
-  await page.route(`**${apiUrl(API_ROUTES.BOOKINGS)}?*`, (route) => route.fulfill({ json: { data: day } }));
+  const note = 'gần ổ cắm';
+  await fakeBookings(page, { date: DAY.FOLDED, clock: '10:00' }, [
+    { name: 'Minh An', seat: 12, more: { note } },
+    { name: 'Hà My', seat: 13, more: { note, arrivedAt: new Date().toISOString() } },
+    { name: 'Quốc Bảo', seat: 14, more: { note, closing: BookingClosing.CANCELLED } },
+  ]);
   await open(page, DAY.FOLDED);
 
   // Chưa đến giờ hẹn: mọi nội dung có sẵn trên dòng, việc "Đánh dấu đã đến" nằm trong menu.
@@ -482,20 +447,28 @@ test('cập nhật mỗi phút khi có người dùng, để trang đó thì ng�
   const page = await as(ACCOUNT.STAFF);
   await page.clock.install();
   let asked = 0;
-  page.on('request', (request) => {
-    if (request.url().includes(apiUrl(API_ROUTES.BOOKINGS))) asked++;
-  });
+  let answered = 0;
+  const isBookings = (request: Request) => request.url().includes(apiUrl(API_ROUTES.BOOKINGS));
+  page.on('request', (request) => void (isBookings(request) && asked++));
+  page.on('requestfinished', (request) => void (isBookings(request) && answered++));
+  /** Tua đồng hồ rồi chờ câu trả lời: lượt trước còn đang chờ thì trang dùng chung lượt đó, không hỏi thêm. */
+  const pass = async (time: string) => {
+    await page.clock.runFor(time);
+    await expect.poll(() => asked - answered).toBe(0);
+  };
+  // Dùng phím, không cuộn chuột: Playwright không chờ trang nhận xong cú cuộn.
+  const use = () => page.keyboard.press('Shift');
   await open(page, today);
-  await page.mouse.move(600, 400);
-  await page.mouse.wheel(0, 10);
+  await expect(seatOf(page, 1)).toBeVisible();
+  await use();
   const first = asked;
-  await page.clock.runFor('01:30');
-  await expect.poll(() => asked).toBeGreaterThan(first);
-  await page.clock.runFor('05:00');
+  await pass('01:30');
+  expect(asked).toBeGreaterThan(first);
+  await pass('05:00');
   const idle = asked;
-  await page.clock.runFor('10:00');
+  await pass('10:00');
   expect(asked).toBe(idle);
-  await page.mouse.wheel(0, -10);
+  await use();
   await expect.poll(() => asked).toBe(idle + 1);
 });
 
@@ -520,15 +493,23 @@ test.describe('máy tính bảng', () => {
 test.describe('điện thoại', () => {
   test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
 
-  test('danh sách và sơ đồ ở hai thẻ, sơ đồ mở đúng khu của lượt được chọn', async ({ as }) => {
+  test('danh sách và sơ đồ ở hai thẻ, sơ đồ có tất cả khu và cuộn đến chỗ cần xem', async ({ as }) => {
     const page = await as(ACCOUNT.STAFF);
     await open(page, DAY.PHONE);
     await paste(page, messageOf({ date: DAY.PHONE }));
     await save(page);
+    // Mở thẳng thẻ sơ đồ: có tất cả khu, nhấn chú thích thì cuộn đến lượt ở khu phía ngoài màn hình.
+    await open(page, DAY.PHONE);
+    await page.getByRole('tab', { name: 'Sơ đồ' }).click();
+    await expect(page.getByRole('main').getByText('Tất cả khu')).toBeVisible();
+    await expect(seatOf(page, 10)).not.toBeInViewport();
+    await page.getByRole('button', { name: /^Đã giữ/ }).click();
+    await expect(seatOf(page, 10)).toBeInViewport();
+    await page.getByRole('tab', { name: 'Danh sách' }).click();
     // Nhấn số chỗ thì sang thẻ sơ đồ.
     await bookingOf(page, 'Minh An').getByRole('button', { name: 'Chỗ 10, 11' }).click();
     await expect(page.getByRole('tab', { name: 'Sơ đồ' })).toHaveAttribute('aria-selected', 'true');
-    await expect(seatOf(page, 10)).toBeVisible();
+    await expect(seatOf(page, 10)).toBeInViewport();
     await expect(bookingOf(page, 'Minh An')).toContainText('Chỗ 10, 11');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);

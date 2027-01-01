@@ -1,5 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { type EmailLogItem, type ListEmailLogsQuery, SortDirection } from '@cafe/shared';
+import {
+  type EmailLogItem,
+  EmailStatus,
+  EmailStatusFilter,
+  type ListEmailLogsQuery,
+  SortDirection,
+} from '@cafe/shared';
 import { businessDayRange } from '../../../../common/dates/business-day.js';
 import { Paginated, toSkipTake } from '../../../../common/pagination/paginated.js';
 import { matchingIds } from '../../../../core/database/fold-sql.js';
@@ -17,7 +23,7 @@ export class EmailLogReadRepository implements EmailLogReadPort {
     const columns = [Prisma.sql`full_name`, Prisma.sql`email`];
     const where: Prisma.EmailLogWhereInput = {
       kind,
-      status,
+      ...(status === EmailStatusFilter.NEEDS_RESEND ? { id: { in: await this.idsToResend() } } : { status }),
       createdAt: businessDayRange(query),
       userId: search && { in: await matchingIds(this.prisma, Prisma.sql`staff_users`, columns, search) },
     };
@@ -51,6 +57,18 @@ export class EmailLogReadRepository implements EmailLogReadPort {
       })),
       { page, pageSize, total },
     );
+  }
+
+  /** Email lỗi chưa có email nào cùng loại gửi sau nó, và tài khoản còn nhận được loại đó (spec 10 BR-9). */
+  private async idsToResend(): Promise<string[]> {
+    const failed = await this.prisma.emailLog.findMany({
+      where: { status: EmailStatus.FAILED },
+      select: { id: true, kind: true, userId: true, user: { select: { status: true } } },
+    });
+    const latest = await this.latestIds([...new Set(failed.map(({ userId }) => userId))]);
+    return failed
+      .filter(({ id, kind, user }) => latest.has(id) && canResend(kind, user.status))
+      .map(({ id }) => id);
   }
 
   /** Email mới nhất của từng loại, tính trên toàn bộ nhật ký chứ không chỉ trang đang xem. */

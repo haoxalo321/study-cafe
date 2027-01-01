@@ -7,6 +7,7 @@
   "kind": "Email type",
   "status": "Result",
   "time": "Time",
+  "needsResend": "Needs resending",
   "resend": "Resend",
   "resending": "Sending…",
   "resendTo": "Resend email to {name}",

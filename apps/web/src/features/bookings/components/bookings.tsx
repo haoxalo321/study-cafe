@@ -1,21 +1,18 @@
 'use client';
 
 import { Permission } from '@cafe/shared';
-import { Armchair, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
-import { EmptyPanel } from '@/components/common/empty-panel';
 import { LoadError } from '@/components/common/load-error';
-import { Notice } from '@/components/common/notice';
 import { PageHeader } from '@/components/common/page-header';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ROUTES } from '@/config/routes';
+import { QUERY_PARAM } from '@/config/routes';
 import { useFloorPlan } from '@/features/floor-plan';
 import { useTicketTypes } from '@/features/price-list';
 import { usePermission } from '@/lib/auth/current-user-context';
-import { timeOfDay } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { useBookingDay } from '../hooks/use-booking-day';
 import { useEditorPage } from '../hooks/use-editor-page';
@@ -23,6 +20,8 @@ import { useShownDate } from '../hooks/use-shown-date';
 import { BookingEditor } from './booking-editor';
 import { DayBoard } from './day-board';
 import { DaySwitcher } from './day-switcher';
+import { NoFloorPlan } from './no-floor-plan';
+import { OutdatedNotice } from './outdated-notice';
 import { WORKSPACE_CLASS } from './workspace';
 
 /** Trang Giữ chỗ (spec 07): ai giữ chỗ trong ngày, mấy giờ, chỗ nào. */
@@ -33,7 +32,9 @@ export function Bookings() {
   const day = useBookingDay(date);
   const plan = useFloorPlan();
   const tickets = useTicketTypes();
-  const [selectedId, setSelectedId] = useState<string>();
+  /** Trang khác đưa đến đây để xem một lượt trên sơ đồ. */
+  const onMap = useSearchParams().get(QUERY_PARAM.ON_MAP) ?? undefined;
+  const [selectedId, setSelectedId] = useState(onMap);
   const hasSeats = !!plan.data && plan.data.seats.length > 0;
   const failed = plan.data ? day : plan;
   const editor = useEditorPage({ items: day.data?.items, now: day.now, enabled: canUpdate && hasSeats });
@@ -56,16 +57,7 @@ export function Bookings() {
         }
       />
       {plan.data && !hasSeats ? (
-        <EmptyPanel
-          icon={Armchair}
-          title={t('noPlan.title')}
-          description={t('noPlan.description')}
-          action={
-            <Button asChild>
-              <Link href={ROUTES.FLOOR_PLAN}>{t('noPlan.open')}</Link>
-            </Button>
-          }
-        />
+        <NoFloorPlan />
       ) : editor.title && plan.data && date && !tickets.isLoading ? (
         <BookingEditor
           key={editor.booking?.id}
@@ -85,15 +77,14 @@ export function Bookings() {
       ) : (
         <>
           {date && <DaySwitcher date={date} today={today} onChange={show} />}
-          {day.data && (day.isError || day.isPaused) && (
-            <Notice className="mb-4">{t('outdated', { time: timeOfDay(day.dataUpdatedAt) })}</Notice>
-          )}
+          <OutdatedNotice day={day} />
           {plan.data && day.data ? (
             <DayBoard
               items={day.data.items}
               now={day.now}
               isPastDay={date < today}
               plan={plan.data}
+              startsOnMap={onMap !== undefined}
               selectedId={selectedId}
               onSelect={setSelectedId}
               onEdit={editor.edit}

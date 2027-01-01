@@ -30,7 +30,7 @@ Nhân viên báo không nhận được email thì chủ quán tự xem được
 
 ## 4. Màn hình
 
-**Nhật ký email**, trong nhóm Quản trị, cùng khuôn với Nhật ký bảo mật: tìm theo tên, email, lọc theo loại, kết quả, khoảng ngày. Mới nhất trên cùng. Dòng gửi lại được có nút **Gửi lại**.
+**Nhật ký email**, trong nhóm Quản trị, cùng khuôn với Nhật ký bảo mật: tìm theo tên, email, lọc theo loại, kết quả, khoảng ngày. Ô kết quả có thêm **Cần gửi lại**: email mới nhất của loại đó bị lỗi và còn gửi lại được (spec 10 BR-9). Mới nhất trên cùng. Dòng gửi lại được có nút **Gửi lại**.
 
 ## 5. API
 

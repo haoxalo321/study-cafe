@@ -6,7 +6,8 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { useCanGoBack } from '@/components/layout/navigation-history';
-import { sectionOf, visibleSections } from '@/config/navigation';
+import { sectionOf } from '@/config/navigation';
+import { ROUTES } from '@/config/routes';
 import { useCurrentUser } from '@/lib/auth/current-user-context';
 import { trackRecentRecord, useRecentRecords } from '@/lib/recent-records';
 import { RecordPager } from './record-pager';
@@ -24,7 +25,6 @@ interface Crumb {
 /**
  * Đường dẫn trang (Trang chủ › mục menu › trang cha › trang hiện tại) + nút "Quay lại", có ở mọi trang.
  * Tự dựng từ menu (`config/navigation.ts`); trang chi tiết truyền `parent` (trang cha) và `current` (tên bản ghi).
- * Trang mở đầu cũng là một mục menu ngang hàng nên "Trang chủ" là cấp riêng, không lấy tên mục đó.
  * Trang chi tiết (có `parent` + `current`) tự vào danh sách "xem gần đây" của ô tìm nhanh, và hiện nút bản ghi trước/sau
  * khi mở từ một danh sách (`RecordPager`).
  */
@@ -35,7 +35,6 @@ export function Breadcrumbs({ parent, current }: { parent?: Crumb & { href: stri
   const router = useRouter();
   const canGoBack = useCanGoBack();
   const user = useCurrentUser();
-  const home = visibleSections(user.permissions)[0]?.items[0];
   const section = sectionOf(pathname);
   const sectionLabel = section && tNav(`item.${section.label}`);
   const recent = useRecentRecords(user.id);
@@ -47,7 +46,7 @@ export function Breadcrumbs({ parent, current }: { parent?: Crumb & { href: stri
       trackRecentRecord(user.id, { href: pathname, name: current, sub: recentSub }, recent);
   }, [parent, current, pathname, recentSub, recent, user.id]);
 
-  const trail: Crumb[] = [];
+  const trail: Crumb[] = [{ label: tNav('item.home'), href: ROUTES.HOME }];
   const push = (c: Crumb) => {
     const same = trail.find((x) => x.href && c.href && pathOf(x.href) === pathOf(c.href));
     // Cùng một trang: giữ địa chỉ sau, có thể kèm bộ lọc hoặc ngày đang xem.
@@ -55,16 +54,14 @@ export function Breadcrumbs({ parent, current }: { parent?: Crumb & { href: stri
     else trail.push(c);
   };
   const onSectionPage = section?.href === pathname && !parent;
-  if (section && sectionLabel) push({ label: sectionLabel, href: onSectionPage ? undefined : section.href });
+  if (section && sectionLabel) push({ label: sectionLabel, href: section.href });
   if (parent) push(parent);
   // Trang hiện tại: tên bản ghi. Trang chính là mục menu → dùng nhãn menu (tiêu đề dài hơn không thêm 1 cấp giả).
   const last = trail.at(-1);
   if (!onSectionPage && current && current !== last?.label) trail.push({ label: current });
   else if (last?.href === pathname) delete last.href;
 
-  if (trail.length === 0) return null;
-  const crumbs = home ? [{ label: t('homePage'), href: home.href }, ...trail] : trail;
-  const fallback = parent?.href ?? crumbs.findLast((c) => c.href && c.href !== pathname)?.href;
+  const fallback = parent?.href ?? trail.findLast((c) => c.href && c.href !== pathname)?.href;
 
   return (
     <div className="mb-3 flex min-w-0 items-center gap-3 print:hidden">
@@ -82,8 +79,8 @@ export function Breadcrumbs({ parent, current }: { parent?: Crumb & { href: stri
       )}
       <nav aria-label={t('breadcrumb')} className="min-w-0">
         <ol className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-sm">
-          {crumbs.map((c, i) => {
-            const isLast = i === crumbs.length - 1;
+          {trail.map((c, i) => {
+            const isLast = i === trail.length - 1;
             return (
               // Mũi tên nằm trong mục → ẩn cùng mục trên màn hẹp (màn hẹp chỉ hiện trang hiện tại).
               <li

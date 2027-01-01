@@ -1,3 +1,5 @@
+'use client';
+
 import type { BookingItem } from '@cafe/shared';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';

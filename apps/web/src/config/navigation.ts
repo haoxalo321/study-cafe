@@ -3,6 +3,7 @@ import {
   Armchair,
   CalendarClock,
   History,
+  House,
   type LucideIcon,
   Mail,
   ShieldCheck,
@@ -43,12 +44,12 @@ export interface NavSection {
 export const NAVIGATION: NavSection[] = [
   {
     items: [
+      { href: ROUTES.HOME, label: 'home', icon: House, exact: true },
       {
-        href: ROUTES.HOME,
+        href: ROUTES.BOOKINGS,
         label: 'bookings',
         icon: CalendarClock,
         permission: Permission.BOOKING_VIEW,
-        exact: true,
       },
       { href: ROUTES.FLOOR_PLAN, label: 'floorPlan', icon: Armchair, permission: Permission.SEAT_VIEW },
       { href: ROUTES.PRICE_LIST, label: 'priceList', icon: Tags, permission: Permission.PRICE_VIEW },

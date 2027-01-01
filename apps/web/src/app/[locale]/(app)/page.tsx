@@ -1,10 +1,10 @@
-import { Bookings } from '@/features/bookings';
+import { Home } from '@/features/home';
 import { MessagesProvider } from '@/lib/i18n/messages-provider';
 
-export default function BookingsPage() {
+export default function HomePage() {
   return (
-    <MessagesProvider namespaces={['bookings', 'floor-plan']} labels={['bookingStatus']}>
-      <Bookings />
+    <MessagesProvider namespaces={['bookings', 'home']} labels={['bookingStatus', 'role']}>
+      <Home />
     </MessagesProvider>
   );
 }

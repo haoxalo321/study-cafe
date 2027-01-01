@@ -1,7 +1,8 @@
 import { BookingAction, type BookingItem, canDo } from '@cafe/shared';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { NEW_RECORD, SUB_PAGE, useSubPage } from '@/lib/hooks/use-sub-page';
+import { NEW_RECORD, SUB_PAGE } from '@/config/routes';
+import { useSubPage } from '@/lib/hooks/use-sub-page';
 import { useBookingText } from './use-booking-text';
 
 /** Biểu mẫu thêm, sửa, đổi chỗ đang mở theo địa chỉ trang. `title` trống = đang xem danh sách. */

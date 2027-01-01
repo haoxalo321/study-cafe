@@ -7,6 +7,7 @@
   "kind": "Loại email",
   "status": "Kết quả",
   "time": "Thời gian",
+  "needsResend": "Cần gửi lại",
   "resend": "Gửi lại",
   "resending": "Đang gửi…",
   "resendTo": "Gửi lại email cho {name}",

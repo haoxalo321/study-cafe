@@ -140,6 +140,30 @@ describe('Giữ chỗ (e2e, spec 07)', () => {
     expect((await list(addDays(day, 1))).items).toEqual([]);
   });
 
+  it('spec 10 BR-8: số lượt và số khách theo ngày, đủ mọi ngày được hỏi, không tính lượt đã hủy', async () => {
+    const totals = (query: object, as?: string) =>
+      call('get', API_ROUTES.BOOKING_DAILY_TOTALS, '', as).query(query);
+    await created([10, 11], '07:30', '11:30');
+    await created([10], '20:00', '24:00');
+    const cancelled = await created([20, 21, 22]);
+    await call('post', API_ROUTES.BOOKING_CANCEL, cancelled).send({ reason: '' }).expect(204);
+    const later = addDays(day, 2);
+    const period = { startsAt: at('08:00', later), endsAt: at('12:00', later) };
+    await create({ ...input([10]), ...period }).expect(201);
+
+    const { body } = await totals({ from: day, days: 3 }, await loginAs(app, STAFF)).expect(200);
+    expect(body).toEqual({
+      data: [
+        { date: day, bookings: 2, guests: 3 },
+        { date: addDays(day, 1), bookings: 0, guests: 0 },
+        { date: later, bookings: 1, guests: 1 },
+      ],
+    });
+    await totals({ from: day, days: 32 }).expect(400);
+    await totals({ from: day, days: 0 }).expect(400);
+    await totals({ from: day, days: 3 }, '').expect(401);
+  });
+
   it('chưa đăng nhập thì không xem được', async () => {
     await request(httpOf(app)).get(apiUrl(API_ROUTES.BOOKINGS)).query({ date: day }).expect(401);
   });

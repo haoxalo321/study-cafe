@@ -95,7 +95,7 @@ Chỗ gợi ý đổi theo nội dung đang nhập cho đến khi nhân viên t�
 
 ## 6. Màn hình
 
-**Giữ chỗ** là mục đầu tiên trên menu bên và là trang mở ra sau khi đăng nhập. Mở sẵn ngày hôm nay, chuyển ngày được.
+**Giữ chỗ** ở địa chỉ `/bookings`, là mục thứ hai trên menu bên, sau Trang chủ (spec 10). Mở sẵn ngày hôm nay, chuyển ngày được.
 
 | Phần | Nội dung |
 |---|---|
