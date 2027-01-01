@@ -43,7 +43,8 @@ async function deploy(name, { staged }) {
   const output = JSON.parse(
     vercel('deploy', '--prod', '--skip-domain', '--yes', '--json', '--project', target.project),
   );
-  const url = output.deployment?.url;
+  // CLI chỉ bọc kết quả trong `deployment` khi nhận ra AI agent đang chạy nó, trên CI thì không.
+  const { url } = output.deployment ?? output;
   if (!url) throw new SmokeError('Vercel không trả về địa chỉ của bản mới');
   console.log(`✓ Bản mới ở địa chỉ tạm: ${url}`);
 
