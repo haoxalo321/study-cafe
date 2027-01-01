@@ -1,6 +1,6 @@
 # Spec 03: Bảng giá
 
-- Phiên bản: đề xuất 0.3.0
+- Phiên bản: 0.3.0
 - Trạng thái: APPROVED, chủ dự án duyệt bản rút gọn và ô tìm kiếm ngày 2027-01-01
 - Khảo sát: [menu-and-theme](../research/menu-and-theme.md). Giao diện: [theme](../design/theme.md). Quyết định: [ADR-015](../decisions/015-price-list-module.md)
 

@@ -17,7 +17,11 @@ async function open(page: Page) {
   await ready(page);
   await expect(seatOf(page, 1)).toBeVisible();
 }
-const startEditing = (page: Page) => page.getByRole('button', { name: 'Chỉnh sửa sơ đồ' }).click();
+async function startEditing(page: Page) {
+  await page.getByRole('button', { name: 'Chỉnh sửa sơ đồ' }).click();
+  // Sơ đồ được vẽ lại ở màn hình chỉnh sửa: chờ xong rồi mới đo vị trí để kéo.
+  await expect(page.getByRole('heading', { level: 1, name: 'Chỉnh sửa sơ đồ' })).toBeVisible();
+}
 const save = (page: Page) => page.getByRole('button', { name: 'Lưu' }).click();
 
 async function drag(page: Page, number: number, dx: number, dy: number) {

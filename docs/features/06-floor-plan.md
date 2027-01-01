@@ -1,6 +1,6 @@
 # Spec 06: Sơ đồ quán
 
-- Phiên bản: đề xuất 0.4.0, cùng [spec 07](07-booking.md)
+- Phiên bản: 0.3.0, cùng [spec 07](07-booking.md)
 - Trạng thái: APPROVED, chủ dự án duyệt ngày 2027-01-01 với các giả định ở mục Câu hỏi mở
 - Khảo sát: [floor-plan-and-booking](../research/floor-plan-and-booking.md). Quyết định: [ADR-017](../decisions/017-drawn-floor-plan.md)
 - Bản vẽ thử: [sơ đồ](../design/floor-plan.svg), [màn hình](../design/floor-plan-screen.png). Màn hình vẽ theo bản cũ, còn các trạng thái đang dùng và quá giờ nay đã bỏ
