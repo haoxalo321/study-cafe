@@ -31,7 +31,9 @@
 - Tạo PR bằng `gh pr create --base dev`. 1 PR = 1 task, tiêu đề theo Conventional Commits.
 - Push thêm commit sau LGTM → xin LGTM lại.
 - **AI agent không bao giờ comment `LGTM` trên GitHub**: agent dùng tài khoản của chủ dự án nên trông như chủ dự án duyệt.
-- CI và deploy tự động chưa dựng (bước 3 của `docs/01-ROADMAP.md`). Đến lúc đó, "kiểm tra xanh" = `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build` chạy đạt trên máy, ghi kết quả vào PR.
+- **"Kiểm tra xanh"** = check `Release gate` của PR (`.github/workflows/ci.yml`).
+- Mô tả PR theo `.github/PULL_REQUEST_TEMPLATE.md`. `gh pr create --body` không tự nạp mẫu → điền rồi truyền bằng `--body-file`.
+- Phát hành và sửa gấp theo `docs/releases/README.md`, chỉ khi chủ dự án yêu cầu. Cấu hình deploy: `docs/06-DEPLOY.md`.
 
 ## Cập nhật tài liệu (cùng thay đổi với code)
 
@@ -42,5 +44,6 @@
 | Xong task | `docs/01-ROADMAP.md` |
 | Mỗi PR | file mới trong `docs/progress/` |
 | Thuật ngữ mới | `docs/05-GLOSSARY.md` |
-| Biến môi trường | `apps/api/.env.example` (máy kiểm `doc-env`) |
+| Biến môi trường | `apps/api/.env.example` (máy kiểm `doc-env`). Production cần đặt thì thêm vào `docs/06-DEPLOY.md` |
+| Người dùng thấy khác đi | mẩu ghi chú trong `docs/releases/next/`, và `docs/guide/` khi có tính năng mới, đổi tên nút, menu (máy kiểm `release-missing`, `guide-text`) |
 | README | Không chép danh sách hay đổi, chỉ trỏ nguồn sự thật (máy kiểm `readme-drift`) |

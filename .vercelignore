@@ -1,0 +1,17 @@
+# Vercel CLI không theo .gitignore của repo: thiếu tệp này thì .env ở máy bị tải lên cùng mã nguồn.
+.git
+.env
+.env.*
+node_modules
+dist
+.next
+.mail
+.storage
+test-results
+coverage
+generated
+*.tsbuildinfo
+*.log
+.DS_Store
+.claude
+docs

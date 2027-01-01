@@ -17,3 +17,4 @@ Mỗi quyết định một tệp, tên `<số>-<slug>.md`. Quyết định `PRO
 | [011](011-audit-by-trigger.md) | Ghi nhật ký thay đổi bằng trigger của database | ACCEPTED |
 | [012](012-file-storage.md) | Lưu tệp ở kho tương thích S3 | ACCEPTED |
 | [013](013-ui-tests.md) | Test giao diện bằng Playwright | ACCEPTED |
+| [014](014-staged-deploy.md) | Deploy bằng Vercel CLI từ GitHub Actions, thử ở địa chỉ tạm trước | ACCEPTED |

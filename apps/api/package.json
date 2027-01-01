@@ -18,6 +18,7 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "db:migrate": "prisma migrate dev && prisma generate",
     "db:seed": "prisma db seed",
+    "check:services": "node --import tsx prisma/check-services.ts",
     "create-owner": "node --import tsx prisma/create-owner.ts"
   },
   "dependencies": {

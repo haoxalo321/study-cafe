@@ -1,0 +1,211 @@
+# Kiểm và deploy (ADR-005, ADR-014, docs/06-DEPLOY.md).
+#   check, build, e2e, ui : chạy ở mọi PR và trên `main`, cùng lúc với nhau
+#   release-pr            : PR vào `main` phải đúng quy trình phát hành
+#   Release gate          : xanh khi mọi job trên xanh. Đây là "kiểm tra xanh" trong .claude/rules/workflow.md
+#   deploy                : chỉ trên `main`, sau khi cổng xanh: migrate → API → web. Mỗi phần lên địa chỉ tạm, smoke test
+#                           đạt rồi mới chuyển sang tên miền chính
+# Action ghim theo commit SHA (check-structure kiểm), Dependabot đề xuất cập nhật.
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+# PR có commit mới thì bỏ lần chạy cũ. Trên `main` thì không bao giờ hủy: migrate dở dang rất nguy hiểm.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # PostgreSQL của job e2e, ui. Chỉ sống trong lúc chạy.
+  DATABASE_URL: postgresql://cafe:cafe@localhost:5432/cafe
+  DIRECT_URL: postgresql://cafe:cafe@localhost:5432/cafe
+  WEB_ORIGIN: http://localhost:3100
+
+jobs:
+  check:
+    name: Lint, kiến trúc, typecheck, unit test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Ở PR, HEAD là commit gộp thử: HEAD^1 là nhánh đích, công cụ kiểm tra cần để biết tệp nào đổi.
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+  e2e:
+    name: E2E API và migration
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services: &postgres
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: cafe
+          POSTGRES_PASSWORD: cafe
+          POSTGRES_DB: cafe
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U cafe" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Tự tạo database `cafe_test` và áp toàn bộ migration từ đầu.
+      - run: pnpm test:e2e
+      # Sửa schema.prisma mà quên tạo migration → database dựng từ migration khác schema → đỏ.
+      - name: schema.prisma khớp migration
+        working-directory: apps/api
+        env:
+          DIRECT_URL: postgresql://cafe:cafe@localhost:5432/cafe_test
+        run: pnpm exec prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code
+
+  ui:
+    name: Test giao diện
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services: *postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Dùng Chrome có sẵn trên máy của GitHub.
+      - run: pnpm test:ui
+      # Mở `report/index.html` để xem ảnh và từng bước của bài đỏ.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: ui-report
+          path: |
+            apps/web/test-results/ui/report
+            apps/web/test-results/ui/*.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  release-pr:
+    name: Quy trình phát hành
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - if: github.event_name == 'pull_request'
+        env:
+          BASE_BRANCH: ${{ github.base_ref }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: scripts/ci-release-pr.sh
+
+  release-gate:
+    name: Release gate
+    needs: [check, build, e2e, ui, release-pr]
+    # Luôn chạy để luôn có kết quả, kể cả khi job trước đỏ hoặc bị hủy.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mọi job đều xanh
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$NEEDS"
+          jq -e 'all(.[]; .result == "success")' <<< "$NEEDS" > /dev/null || { echo '::error::Có job không xanh'; exit 1; }
+
+  deploy:
+    name: Migrate, deploy, smoke test
+    needs: release-gate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Secret nằm trong environment này, chỉ nhánh `main` đọc được (docs/06-DEPLOY.md mục 3).
+    environment: production
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - name: Đủ secret
+        env:
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_BYPASS_API: ${{ secrets.VERCEL_BYPASS_API }}
+          VERCEL_BYPASS_WEB: ${{ secrets.VERCEL_BYPASS_WEB }}
+        run: |
+          missing=()
+          for name in DIRECT_URL VERCEL_TOKEN VERCEL_BYPASS_API VERCEL_BYPASS_WEB; do [ -n "${!name}" ] || missing+=("$name"); done
+          [ ${#missing[@]} -eq 0 ] || { echo "::error::Thiếu secret trong environment production: ${missing[*]} (docs/06-DEPLOY.md mục 3)"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Smoke test lấy đường dẫn, tên cookie từ gói dùng chung.
+      - run: pnpm --filter @cafe/shared build
+      - name: Migrate Neon
+        working-directory: apps/api
+        env:
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+        run: pnpm exec prisma migrate deploy
+      - name: Deploy API
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS_API }}
+          SMOKE_EMAIL: ${{ secrets.SMOKE_EMAIL }}
+          SMOKE_PASSWORD: ${{ secrets.SMOKE_PASSWORD }}
+        run: node scripts/deploy.mjs api
+      - name: Deploy web
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS_WEB }}
+          SMOKE_EMAIL: ${{ secrets.SMOKE_EMAIL }}
+          SMOKE_PASSWORD: ${{ secrets.SMOKE_PASSWORD }}
+        run: node scripts/deploy.mjs web

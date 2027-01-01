@@ -9,6 +9,8 @@ Dự án đang dựng nền cho bản 0.1.0, chưa có chức năng của quán.
 | Sản phẩm làm gì, cho ai, theo luật nào | [docs/00-PRODUCT.md](docs/00-PRODUCT.md) |
 | Đang làm gì, làm gì tiếp | [docs/01-ROADMAP.md](docs/01-ROADMAP.md) |
 | Code tổ chức thế nào | [docs/02-ARCHITECTURE.md](docs/02-ARCHITECTURE.md) |
+| Dùng phần mềm thế nào | [docs/guide/README.md](docs/guide/README.md) |
+| Đưa lên mạng, phát hành | [docs/06-DEPLOY.md](docs/06-DEPLOY.md), [docs/releases/README.md](docs/releases/README.md) |
 | Vì sao chọn cách làm này | [docs/decisions/README.md](docs/decisions/README.md) |
 | Quy tắc khi sửa code | [CLAUDE.md](CLAUDE.md) |
 
@@ -34,4 +36,4 @@ Chặn đẩy thẳng lên `dev`, `main`, cài một lần mỗi máy:
 install -m 755 scripts/git-hooks/pre-push "$(git rev-parse --git-path hooks)/pre-push"
 ```
 
-Database thật không dùng dữ liệu mẫu. Chủ quán đầu tiên tạo bằng `pnpm create-owner`.
+Database thật không dùng dữ liệu mẫu. Chủ quán đầu tiên tạo bằng `pnpm create-owner --remote`.

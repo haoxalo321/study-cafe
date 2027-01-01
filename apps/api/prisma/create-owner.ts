@@ -1,11 +1,23 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 import { Writable } from 'node:stream';
+import { parseEnv } from 'node:util';
 import { AccountStatus, loginSchema, nameSchema, Role } from '@cafe/shared';
 import { z } from 'zod';
 import { hashPassword } from '../src/core/security/password-hash.js';
 import { connect } from './database.js';
 
-/** Tạo chủ quán đầu tiên (spec 02 §3). Hỏi thông tin khi chạy, mật khẩu không hiện ra màn hình và không vào lịch sử lệnh. */
+/**
+ * Tạo chủ quán đầu tiên (spec 02 §3). Hỏi thông tin khi chạy, mật khẩu không hiện ra màn hình và không vào lịch sử lệnh.
+ * `--remote`: tạo ở database thật. Chuỗi kết nối lấy từ tệp của `pnpm setup:production`, không có thì hỏi.
+ */
+const REMOTE_FLAG = '--remote';
+const REMOTE_ENV_FILE = '.env.production';
+
+const savedRemoteUrl = () =>
+  existsSync(REMOTE_ENV_FILE)
+    ? parseEnv(readFileSync(REMOTE_ENV_FILE, 'utf8'))['DIRECT_URL']?.trim()
+    : undefined;
 const ownerSchema = z.object({
   fullName: nameSchema,
   email: loginSchema.shape.email,
@@ -30,6 +42,9 @@ async function askSecret(question: string): Promise<string> {
   return answer;
 }
 
+if (process.argv.includes(REMOTE_FLAG))
+  process.env['DIRECT_URL'] =
+    savedRemoteUrl() || (await askSecret('Chuỗi kết nối direct của database: ')).trim();
 const input = {
   fullName: await prompt.question('Họ và tên: '),
   email: await prompt.question('Email: '),
@@ -48,6 +63,8 @@ if (!owner.success || again !== input.password) {
 }
 
 const db = connect();
+const { host, pathname } = new URL(process.env['DIRECT_URL'] ?? '');
+console.log(`Database: ${host}${pathname}`);
 const { password, ...data } = owner.data;
 const { count } = await db.staffUser.createMany({
   data: {

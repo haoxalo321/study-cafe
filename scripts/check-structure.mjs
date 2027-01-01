@@ -52,7 +52,7 @@ unexpected(
     'scripts',
     '.claude',
     '.github',
-    /^\.(editorconfig|gitignore|nvmrc|prettierignore|prettierrc)$/,
+    /^\.(editorconfig|gitignore|nvmrc|prettierignore|prettierrc|vercelignore)$/,
     /^(AGENTS|CLAUDE|README)\.md$/,
     'docker-compose.yml',
     'package.json',
