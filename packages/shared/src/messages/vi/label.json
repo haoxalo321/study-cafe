@@ -28,5 +28,18 @@
   "emailStatus": {
     "SENT": "Đã gửi",
     "FAILED": "Không gửi được"
+  },
+  "seatShape": {
+    "CHAIR": "Ghế có tựa",
+    "STOOL": "Ghế quầy",
+    "FLOOR_TABLE": "Bàn bệt"
+  },
+  "bookingStatus": {
+    "BOOKED": "Đã giữ",
+    "SOON": "Sắp đến",
+    "LATE": "Trễ hẹn",
+    "ARRIVED": "Đã đến",
+    "NO_SHOW": "Vắng mặt",
+    "CANCELLED": "Đã hủy"
   }
 }

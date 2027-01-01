@@ -45,7 +45,7 @@ test('nhân viên không thấy mục quản trị, mở thẳng địa chỉ th
   await page.goto(ROUTES.HOME);
   await ready(page);
   const menu = page.getByRole('navigation', { name: 'Menu chính' });
-  await expect(menu.getByRole('link', { name: 'Trang chủ' })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Giữ chỗ' })).toBeVisible();
   await expect(menu.getByRole('link', { name: 'Tài khoản' })).toHaveCount(0);
   for (const path of [ROUTES.ACCOUNTS, ROUTES.AUDIT_LOG, ROUTES.SECURITY_LOG]) {
     await page.goto(path);

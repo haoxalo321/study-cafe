@@ -28,5 +28,18 @@
   "emailStatus": {
     "SENT": "Sent",
     "FAILED": "Not sent"
+  },
+  "seatShape": {
+    "CHAIR": "Chair",
+    "STOOL": "Counter stool",
+    "FLOOR_TABLE": "Floor table"
+  },
+  "bookingStatus": {
+    "BOOKED": "Booked",
+    "SOON": "Arriving soon",
+    "LATE": "Late",
+    "ARRIVED": "Arrived",
+    "NO_SHOW": "No-show",
+    "CANCELLED": "Cancelled"
   }
 }

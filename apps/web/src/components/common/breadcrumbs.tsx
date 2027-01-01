@@ -14,6 +14,8 @@ import { RecordPager } from './record-pager';
 const BACK_CLASS =
   'bg-card text-muted-foreground hover:text-foreground hover:border-primary/40 inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors';
 
+const pathOf = (href: string) => href.split('?')[0];
+
 interface Crumb {
   label: string;
   href?: string;
@@ -22,7 +24,7 @@ interface Crumb {
 /**
  * Đường dẫn trang (trang chủ › mục menu › trang cha › trang hiện tại) + nút "Quay lại".
  * Tự dựng từ menu (`config/navigation.ts`); trang chi tiết truyền `parent` (trang cha) và `current` (tên bản ghi).
- * Ẩn ở trang chủ. Trang chi tiết (có `parent` + `current`) tự vào danh sách "xem gần đây" của ô tìm nhanh,
+ * Ẩn ở trang chủ, trừ khi đang mở màn hình con của nó. Trang chi tiết (có `parent` + `current`) tự vào danh sách "xem gần đây" của ô tìm nhanh,
  * và hiện nút bản ghi trước/sau khi mở từ một danh sách (`RecordPager`).
  */
 export function Breadcrumbs({ parent, current }: { parent?: Crumb & { href: string }; current?: string }) {
@@ -39,16 +41,20 @@ export function Breadcrumbs({ parent, current }: { parent?: Crumb & { href: stri
   const recentSub = [...new Set([sectionLabel, parent?.label].filter(Boolean))].join(' · ');
 
   useEffect(() => {
-    if (parent && current)
+    // Màn hình con của chính trang này (thêm, sửa) không phải bản ghi để xem lại.
+    if (parent && current && pathOf(parent.href) !== pathname)
       trackRecentRecord(user.id, { href: pathname, name: current, sub: recentSub }, recent);
   }, [parent, current, pathname, recentSub, recent, user.id]);
 
   const crumbs: Crumb[] = [];
   const push = (c: Crumb) => {
-    if (!crumbs.some((x) => x.href && x.href === c.href)) crumbs.push(c);
+    const same = crumbs.find((x) => x.href && c.href && pathOf(x.href) === pathOf(c.href));
+    // Cùng một trang: giữ địa chỉ sau, có thể kèm bộ lọc hoặc ngày đang xem.
+    if (same) same.href = c.href;
+    else crumbs.push(c);
   };
   // Trang chủ: không có đường dẫn / nút quay lại (tiêu đề "Xin chào…" không phải tên trang con).
-  if (home?.href === pathname) return null;
+  if (home?.href === pathname && !parent) return null;
   if (home) push({ label: tNav(`item.${home.label}`), href: home.href });
   const onSectionPage = section?.href === pathname && !parent;
   if (section && sectionLabel) push({ label: sectionLabel, href: onSectionPage ? undefined : section.href });
@@ -59,7 +65,7 @@ export function Breadcrumbs({ parent, current }: { parent?: Crumb & { href: stri
   else if (last?.href === pathname) delete last.href;
 
   if (crumbs.length < 2) return null;
-  const fallback = [...crumbs].reverse().find((c) => c.href && c.href !== pathname)?.href;
+  const fallback = parent?.href ?? crumbs.findLast((c) => c.href && c.href !== pathname)?.href;
 
   return (
     <div className="mb-3 flex min-w-0 items-center gap-3 print:hidden">

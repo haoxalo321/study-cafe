@@ -225,6 +225,8 @@ model TicketType {
   createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
 
+  bookings Booking[]
+
   @@map("ticket_types")
 }
 
@@ -241,4 +243,139 @@ model ExtraItem {
   updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   @@map("extra_items")
+}
+
+/// Hình vẽ của một loại chỗ trên sơ đồ.
+enum SeatShape {
+  CHAIR
+  STOOL
+  FLOOR_TABLE
+}
+
+/// Khu của quán (spec 06). Không xóa.
+model Zone {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  /// Không trùng, không phân biệt chữ hoa (UNIQUE trong migration).
+  name      String
+  /// Vị trí tên khu, theo khung vẽ 1600 × 960.
+  labelX    Int      @map("label_x")
+  labelY    Int      @map("label_y")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  seats Seat[]
+
+  @@map("zones")
+}
+
+/// Loại chỗ ngồi và sức chứa (spec 06 BR-3). Không xóa.
+model SeatType {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  /// Không trùng, không phân biệt chữ hoa (UNIQUE trong migration).
+  name      String
+  /// Số người.
+  capacity  Int
+  shape     SeatShape
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  seats Seat[]
+
+  @@map("seat_types")
+}
+
+/// Chỗ ngồi: đơn vị nhỏ nhất giữ được cho khách (spec 06 BR-1). Không xóa, chỉ ngưng dùng.
+model Seat {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  /// 1–999, không trùng kể cả với chỗ đã ngưng dùng.
+  number      Int       @unique
+  zoneId      String    @map("zone_id") @db.Uuid
+  seatTypeId  String    @map("seat_type_id") @db.Uuid
+  /// Chỗ liền kề bên phải, cùng khu (BR-9).
+  rightSeatId String?   @unique @map("right_seat_id") @db.Uuid
+  /// Vị trí theo khung vẽ 1600 × 960.
+  x           Int
+  y           Int
+  /// Độ, 0–359.
+  rotation    Int
+  /// Lúc tạm ngưng. Trống = dùng được. Cùng có hoặc cùng trống với lý do.
+  pausedAt    DateTime? @map("paused_at") @db.Timestamptz(3)
+  pauseReason String?   @map("pause_reason")
+  /// Lúc ngưng dùng. Trống = đang dùng.
+  retiredAt   DateTime? @map("retired_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  zone      Zone          @relation(fields: [zoneId], references: [id], onDelete: Restrict)
+  seatType  SeatType      @relation(fields: [seatTypeId], references: [id], onDelete: Restrict)
+  rightSeat Seat?         @relation("SeatOnTheRight", fields: [rightSeatId], references: [id], onDelete: Restrict)
+  leftSeat  Seat?         @relation("SeatOnTheRight")
+  bookings  BookingSeat[]
+
+  @@index([zoneId])
+  @@index([seatTypeId])
+  @@map("seats")
+}
+
+/// Cách đóng một lượt giữ chỗ.
+enum BookingClosing {
+  NO_SHOW
+  CANCELLED
+}
+
+/// Lượt giữ chỗ trước (spec 07). Chỉ lưu các mốc đã xảy ra, trạng thái tính khi đọc.
+model Booking {
+  id           String          @id @default(uuid(7)) @db.Uuid
+  /// Trống = đã xóa sau 90 ngày.
+  guestName    String?         @map("guest_name")
+  guestCount   Int             @map("guest_count")
+  /// Loại bàn, nguyên chữ khách yêu cầu.
+  seatRequest  String?         @map("seat_request")
+  note         String?
+  startsAt     DateTime        @map("starts_at") @db.Timestamptz(3)
+  endsAt       DateTime        @map("ends_at") @db.Timestamptz(3)
+  ticketTypeId String?         @map("ticket_type_id") @db.Uuid
+  /// Tên combo chép lúc lưu.
+  ticketName   String?         @map("ticket_name")
+  /// Đồng.
+  total        Int
+  /// Đồng, không lớn hơn tổng tiền.
+  deposit      Int
+  /// Lúc nhân viên đánh dấu khách đã đến.
+  arrivedAt    DateTime?       @map("arrived_at") @db.Timestamptz(3)
+  /// Lúc ghi nhận vắng mặt hoặc hủy. Từ lúc này chỗ giữ được cho khách khác.
+  closedAt     DateTime?       @map("closed_at") @db.Timestamptz(3)
+  closing      BookingClosing?
+  cancelReason String?         @map("cancel_reason")
+  /// Còn giữ chỗ hay không. Database giữ khớp với `closed_at`, `booking_seats` chép theo.
+  holding      Boolean         @default(true)
+  createdAt    DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime        @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  ticketType TicketType?   @relation(fields: [ticketTypeId], references: [id], onDelete: Restrict)
+  seats      BookingSeat[]
+
+  @@unique([id, startsAt, endsAt, holding])
+  @@index([startsAt])
+  @@index([ticketTypeId])
+  @@map("bookings")
+}
+
+/// Chỗ của một lượt giữ. Giờ và `holding` chép từ lượt, khóa ngoại nhiều cột giữ khớp. Hai dòng còn giữ của một chỗ không
+/// chồng giờ nhau (EXCLUDE trong migration).
+model BookingSeat {
+  bookingId String   @map("booking_id") @db.Uuid
+  seatId    String   @map("seat_id") @db.Uuid
+  startsAt  DateTime @map("starts_at") @db.Timestamptz(3)
+  endsAt    DateTime @map("ends_at") @db.Timestamptz(3)
+  holding   Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  booking Booking @relation(fields: [bookingId, startsAt, endsAt, holding], references: [id, startsAt, endsAt, holding], onDelete: Cascade)
+  seat    Seat    @relation(fields: [seatId], references: [id], onDelete: Restrict)
+
+  @@id([bookingId, seatId])
+  @@index([seatId, endsAt])
+  @@map("booking_seats")
 }

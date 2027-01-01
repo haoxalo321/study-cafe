@@ -4,8 +4,12 @@ import { ROUTES } from '@/config/routes';
 import { type Account, PASSWORD, sessionFile } from './accounts';
 import { MESSAGES } from './messages';
 
-/** Lỗi trình duyệt ghi khi API trả 4xx đúng ý (vd 401 lúc chưa đăng nhập) — không phải lỗi của trang. */
-const EXPECTED_CONSOLE = /Failed to load resource: the server responded with a status of 4\d\d/;
+/**
+ * Lỗi trình duyệt ghi khi API trả 4xx đúng ý (vd 401 lúc chưa đăng nhập) hoặc bài test cố ý ngắt mạng (`route.abort`) —
+ * không phải lỗi của trang.
+ */
+const EXPECTED_CONSOLE =
+  /Failed to load resource: (the server responded with a status of 4\d\d|net::ERR_FAILED)/;
 
 function watch(page: Page, problems: string[]) {
   const report = (problem: string) => problems.push(`${new URL(page.url()).pathname}: ${problem}`);

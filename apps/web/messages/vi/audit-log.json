@@ -47,7 +47,11 @@
   "entity": {
     "staff_users": "Tài khoản",
     "ticket_types": "Combo giờ",
-    "extra_items": "Đồ bán thêm"
+    "extra_items": "Đồ bán thêm",
+    "zones": "Khu",
+    "seat_types": "Loại chỗ",
+    "seats": "Chỗ ngồi",
+    "bookings": "Lượt giữ chỗ"
   },
   "field": {
     "email": "Email",
@@ -59,6 +63,35 @@
     "price": "Giá",
     "duration_minutes": "Số phút ngồi",
     "drink_count": "Số nước kèm theo",
-    "stopped_at": "Ngừng bán từ"
+    "stopped_at": "Ngừng bán từ",
+    "label_x": "Vị trí ngang của tên khu",
+    "label_y": "Vị trí dọc của tên khu",
+    "capacity": "Sức chứa",
+    "shape": "Hình vẽ",
+    "number": "Số chỗ",
+    "zone_id": "Khu",
+    "seat_type_id": "Loại chỗ",
+    "right_seat_id": "Chỗ liền kề bên phải",
+    "x": "Vị trí ngang",
+    "y": "Vị trí dọc",
+    "rotation": "Góc quay",
+    "paused_at": "Tạm ngưng từ",
+    "pause_reason": "Lý do tạm ngưng",
+    "retired_at": "Ngưng dùng từ",
+    "guest_name": "Tên khách",
+    "guest_count": "Số khách",
+    "seat_request": "Loại bàn",
+    "note": "Ghi chú",
+    "starts_at": "Từ",
+    "ends_at": "Đến",
+    "ticket_type_id": "Combo",
+    "ticket_name": "Tên combo",
+    "total": "Tổng tiền",
+    "deposit": "Tiền cọc",
+    "arrived_at": "Khách đến lúc",
+    "closed_at": "Kết thúc lúc",
+    "closing": "Cách kết thúc",
+    "cancel_reason": "Lý do hủy",
+    "holding": "Còn giữ chỗ"
   }
 }

@@ -1,0 +1,98 @@
+{
+  "title": "Sơ đồ quán",
+  "wholeFloor": "Xem cả quán",
+  "allZones": "Tất cả khu",
+  "legend": "Chú thích",
+  "people": "{count} người",
+  "typeWithCapacity": "{name} ({count} người)",
+  "tab": {
+    "map": "Sơ đồ",
+    "list": "Danh sách"
+  },
+  "place": {
+    "entrance": "Cửa vào",
+    "counter": "Quầy",
+    "street": "Mặt đường"
+  },
+  "seat": {
+    "name": "Chỗ {number}",
+    "label": "Chỗ {number}, {type}, {zone}",
+    "pausedBecause": "Tạm ngưng: {reason}"
+  },
+  "status": {
+    "open": "Đang mở",
+    "paused": "Tạm ngưng"
+  },
+  "field": {
+    "seat": "Số chỗ",
+    "zone": "Khu",
+    "seatType": "Loại chỗ",
+    "capacity": "Sức chứa",
+    "status": "Trạng thái"
+  },
+  "action": {
+    "menu": "Thao tác với chỗ {number}",
+    "pause": "Tạm ngưng",
+    "resume": "Mở lại",
+    "edit": "Sửa",
+    "editNamed": "Sửa {name}"
+  },
+  "pause": {
+    "title": "Tạm ngưng chỗ {number}",
+    "reason": "Lý do tạm ngưng",
+    "reasonExample": "Ví dụ: Hỏng đèn"
+  },
+  "empty": {
+    "title": "Chưa có chỗ ngồi nào.",
+    "owner": "Vui lòng dùng sơ đồ mẫu hoặc thêm chỗ ngồi.",
+    "staff": "Vui lòng liên hệ chủ quán để thiết lập sơ đồ.",
+    "sample": "Dùng sơ đồ mẫu"
+  },
+  "zone": {
+    "title": "Khu",
+    "add": "Thêm khu",
+    "edit": "Đổi tên khu",
+    "name": "Tên khu"
+  },
+  "seatType": {
+    "title": "Loại chỗ",
+    "add": "Thêm loại chỗ",
+    "edit": "Sửa loại chỗ",
+    "name": "Tên loại chỗ",
+    "shape": "Hình vẽ trên sơ đồ"
+  },
+  "edit": {
+    "open": "Chỉnh sửa sơ đồ",
+    "add": "Thêm chỗ",
+    "hint": "Kéo để di chuyển, hoặc chọn một chỗ rồi dùng phím mũi tên.",
+    "zoneLabel": "Tên khu {name}",
+    "right": "Chỗ liền kề bên phải",
+    "noRight": "Không có",
+    "turnLeft": "Xoay trái",
+    "turnRight": "Xoay phải",
+    "retire": "Ngưng dùng",
+    "drop": "Bỏ chỗ này",
+    "reuse": "Chỗ đã ngưng dùng",
+    "reusePick": "Chọn chỗ để dùng lại",
+    "number": {
+      "invalid": "Vui lòng nhập số từ 1 đến 999.",
+      "taken": "Số này đã được dùng. Vui lòng chọn số khác."
+    },
+    "fixNumber": "Chưa lưu được sơ đồ. Vui lòng kiểm tra số chỗ.",
+    "needZoneAndType": "Vui lòng thêm khu và loại chỗ trước.",
+    "full": "Đã dùng hết số chỗ từ 1 đến 999.",
+    "discard": "Bỏ thay đổi",
+    "discardTitle": "Bỏ thay đổi chưa lưu?",
+    "discardDescription": "Sơ đồ sẽ trở về bản đã lưu gần nhất."
+  },
+  "done": {
+    "sample": "Đã tạo sơ đồ mẫu",
+    "saved": "Đã lưu sơ đồ",
+    "paused": "Đã tạm ngưng chỗ {number}",
+    "resumed": "Đã mở lại chỗ {number}",
+    "zoneAdded": "Đã thêm khu",
+    "zoneSaved": "Đã đổi tên khu",
+    "seatTypeAdded": "Đã thêm loại chỗ",
+    "seatTypeSaved": "Đã lưu loại chỗ"
+  }
+}

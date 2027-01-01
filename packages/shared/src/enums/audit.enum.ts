@@ -15,6 +15,10 @@ export const AuditEntity = {
   ACCOUNT: 'staff_users',
   TICKET_TYPE: 'ticket_types',
   EXTRA_ITEM: 'extra_items',
+  ZONE: 'zones',
+  SEAT_TYPE: 'seat_types',
+  SEAT: 'seats',
+  BOOKING: 'bookings',
 } as const;
 export type AuditEntity = (typeof AuditEntity)[keyof typeof AuditEntity];
 export const AUDIT_ENTITIES = Object.values(AuditEntity);

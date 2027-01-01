@@ -9,6 +9,14 @@ export const Permission = {
   PRICE_VIEW: 'PRICE_VIEW',
   /** Thêm, sửa, ngừng bán combo giờ và đồ bán thêm. */
   PRICE_UPDATE: 'PRICE_UPDATE',
+  SEAT_VIEW: 'SEAT_VIEW',
+  /** Tạm ngưng, mở lại một chỗ ngồi. */
+  SEAT_PAUSE: 'SEAT_PAUSE',
+  /** Thêm, sửa, di chuyển, ngưng dùng chỗ ngồi, khu, loại chỗ. */
+  SEAT_UPDATE: 'SEAT_UPDATE',
+  BOOKING_VIEW: 'BOOKING_VIEW',
+  /** Thêm, sửa, hủy lượt giữ chỗ, đánh dấu đã đến, vắng mặt. */
+  BOOKING_UPDATE: 'BOOKING_UPDATE',
 } as const;
 
 export type Permission = (typeof Permission)[keyof typeof Permission];

@@ -3,7 +3,9 @@ import {
   AccountStatus,
   API_ROUTES,
   apiUrl,
+  DAY_MS,
   ErrorCode,
+  MINUTE_MS,
   PERMISSIONS,
   Role,
   SESSION_COOKIE,
@@ -23,8 +25,6 @@ import {
 const OWNER = 'owner@test.local';
 const STAFF = 'staff@test.local';
 const ME = apiUrl(API_ROUTES.AUTH_ME);
-const MINUTE_MS = 60_000;
-const DAY_MS = 24 * 60 * MINUTE_MS;
 
 describe('Đăng nhập (e2e)', () => {
   let app: INestApplication;

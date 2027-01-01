@@ -1,7 +1,8 @@
 'use client';
 
-import { usePathname, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { PAGE_SIZE_DEFAULT } from '@cafe/shared';
+import { type QueryValue, queryUrl } from '@/lib/query-url';
 import { useCallback, useMemo, useState } from 'react';
 
 /** Tên query param cố định của danh sách; mọi key khác trên URL là bộ lọc (tên param = key filter). */
@@ -30,8 +31,6 @@ export interface SortingState {
   onSortChange: (sort: string | undefined) => void;
 }
 
-type QueryValue = string | number | boolean | null | undefined;
-
 function parsePage(raw: string | null): number {
   const page = Number(raw);
   return Number.isInteger(page) && page > FIRST_PAGE ? page : FIRST_PAGE;
@@ -42,16 +41,10 @@ function parsePageSize(raw: string | null): number {
   return PAGE_SIZE_OPTIONS.includes(size) ? size : PAGE_SIZE_DEFAULT;
 }
 
-/** Giá trị rỗng / mặc định (trang 1, cỡ trang mặc định) không ghi lên URL. */
-function isEmpty(key: string, value: QueryValue): boolean {
-  return (
-    value === undefined ||
-    value === null ||
-    value === '' ||
-    (key === LIST_PARAM.PAGE && value === FIRST_PAGE) ||
-    (key === LIST_PARAM.PAGE_SIZE && value === PAGE_SIZE_DEFAULT)
-  );
-}
+/** Giá trị mặc định (trang 1, cỡ trang mặc định) không ghi lên URL. */
+const isDefault = (key: string, value: QueryValue) =>
+  (key === LIST_PARAM.PAGE && value === FIRST_PAGE) ||
+  (key === LIST_PARAM.PAGE_SIZE && value === PAGE_SIZE_DEFAULT);
 
 /**
  * Tham số danh sách: trang + từ khóa + bộ lọc, **đồng bộ với query string**:
@@ -67,7 +60,6 @@ export function useListParams<F extends object>(
   accepts?: (key: string, value: string) => boolean,
 ) {
   const searchParams = useSearchParams();
-  const pathname = usePathname();
   const [defaults] = useState(initialFilters);
 
   const page = parsePage(searchParams.get(LIST_PARAM.PAGE));
@@ -83,19 +75,13 @@ export function useListParams<F extends object>(
     return { ...defaults, ...fromUrl } as F;
   }, [searchParams, defaults, accepts]);
 
-  const update = useCallback(
-    (changes: Record<string, QueryValue>) => {
-      // Đọc URL hiện tại trong handler (không phụ thuộc render) để nhiều thay đổi liên tiếp không ghi đè nhau.
-      const next = new URLSearchParams(window.location.search);
-      for (const [key, value] of Object.entries(changes)) {
-        if (isEmpty(key, value)) next.delete(key);
-        else next.set(key, String(value));
-      }
-      const query = next.toString();
-      window.history.replaceState(null, '', query ? `${pathname}?${query}` : pathname);
-    },
-    [pathname],
-  );
+  const update = useCallback((changes: Record<string, QueryValue>) => {
+    const written = Object.entries(changes).map(([key, value]) => [
+      key,
+      isDefault(key, value) ? undefined : value,
+    ]);
+    window.history.replaceState(null, '', queryUrl(Object.fromEntries(written)));
+  }, []);
 
   const setPage = useCallback((value: number) => update({ [LIST_PARAM.PAGE]: value }), [update]);
 

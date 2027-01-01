@@ -2,8 +2,8 @@
 
 | Bạn là | Đọc |
 |---|---|
-| Mọi người | [Bắt đầu](start.md): đăng nhập, mật khẩu, ngôn ngữ, tra giá, thao tác chung |
-| Chủ quán | Thêm [Dành cho chủ quán](owner.md): tài khoản nhân viên, bảng giá, nhật ký |
+| Mọi người | [Bắt đầu](start.md): đăng nhập, mật khẩu, ngôn ngữ, giữ chỗ, tra giá, thao tác chung |
+| Chủ quán | Thêm [Dành cho chủ quán](owner.md): tài khoản nhân viên, bảng giá, sơ đồ quán, nhật ký |
 
 ## Khi sửa tài liệu này
 

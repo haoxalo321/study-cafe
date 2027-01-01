@@ -5,6 +5,7 @@
   },
   "explain": "Giải thích: {subject}",
   "loading": "Đang tải…",
+  "save": "Lưu",
   "saving": "Đang lưu…",
   "retry": "Thử lại",
   "back": "Quay lại",
@@ -73,7 +74,7 @@
   },
   "unsaved": {
     "title": "Bỏ thay đổi chưa lưu?",
-    "description": "Nội dung vừa nhập sẽ không được lưu nếu bạn đóng cửa sổ này.",
+    "description": "Nội dung vừa nhập sẽ không được lưu.",
     "keep": "Tiếp tục nhập",
     "discard": "Bỏ thay đổi"
   },
@@ -88,7 +89,6 @@
     "sessionExpired": "Phiên đăng nhập đã hết hạn",
     "withId": "{message} (Mã lỗi: {id})"
   },
-  "leaveUnsaved": "Bỏ thay đổi chưa lưu? Nội dung vừa nhập sẽ không được lưu nếu bạn rời khỏi trang.",
   "copyFailed": "Không sao chép được. Vui lòng sao chép thủ công.",
   "bulk": {
     "idle": "Chọn {noun} để thao tác",
@@ -104,7 +104,7 @@
   "optional": "Không bắt buộc",
   "language": {
     "label": "Ngôn ngữ: {name}",
-    "confirmLoseText": "Nội dung đang nhập sẽ bị xóa khi đổi ngôn ngữ. Bạn có muốn tiếp tục không?"
+    "losesText": "Nội dung đang nhập sẽ bị xóa khi đổi ngôn ngữ."
   },
   "dateRange": {
     "from": "Từ ngày",

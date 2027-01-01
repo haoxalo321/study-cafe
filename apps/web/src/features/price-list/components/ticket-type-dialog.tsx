@@ -9,9 +9,9 @@ import {
 } from '@cafe/shared';
 import { useTranslations } from 'next-intl';
 import { SelectField, TextField } from '@/components/common/form-field';
+import { MoneyField, toAmount } from '@/components/common/money-field';
 import { ticketTypesApi } from '../api/price-list.api';
 import { useDurationText } from '../hooks/use-duration-text';
-import { PriceField, toPrice } from './price-field';
 import { type PriceDialogProps, PriceFormDialog } from './price-form-dialog';
 
 const STEP = 30;
@@ -51,7 +51,7 @@ const toForm = (item: TicketTypeItem): FormValues => ({
 const toInput = ({ name, description, price, durationMinutes, drinkCount }: FormValues) => ({
   name,
   description: description.trim() || null,
-  price: toPrice(price),
+  price: toAmount(price),
   durationMinutes: Number(durationMinutes),
   drinkCount: Number(drinkCount),
 });
@@ -76,7 +76,7 @@ export function TicketTypeDialog(props: PriceDialogProps<TicketTypeItem>) {
       {(form) => (
         <>
           <TextField form={form} name="name" label={t('field.ticketType')} autoComplete="off" />
-          <PriceField form={form} name="price" label={t('field.price')} />
+          <MoneyField form={form} name="price" label={t('field.price')} />
           <div className="grid items-start gap-4 sm:grid-cols-2">
             <SelectField
               form={form}

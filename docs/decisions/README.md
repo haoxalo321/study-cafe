@@ -19,3 +19,7 @@ Mỗi quyết định một tệp, tên `<số>-<slug>.md`. Quyết định `PRO
 | [013](013-ui-tests.md) | Test giao diện bằng Playwright | ACCEPTED |
 | [014](014-staged-deploy.md) | Deploy bằng Vercel CLI từ GitHub Actions, thử ở địa chỉ tạm trước | ACCEPTED |
 | [015](015-price-list-module.md) | Module bảng giá, lịch sử giá đọc từ nhật ký thay đổi | ACCEPTED |
+| [016](016-one-booking-record.md) | Một bản ghi cho cả giữ chỗ và ngồi, trạng thái tính theo giờ | SUPERSEDED by ADR-018 |
+| [017](017-drawn-floor-plan.md) | Tự vẽ sơ đồ bằng SVG, chỗ ngồi lấy từ database | ACCEPTED |
+| [018](018-advance-bookings-only.md) | Chỉ quản lý khách giữ chỗ trước, thay ADR-016 | ACCEPTED |
+| [019](019-daily-tasks.md) | Việc định kỳ tính khi đọc, chỉ lưu lần hoàn thành | PROPOSED |

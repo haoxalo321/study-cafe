@@ -1,0 +1,12 @@
+{
+  "error": {
+    "seatNotFound": "This seat was not found",
+    "zoneNotFound": "This area was not found",
+    "seatTypeNotFound": "This seat type was not found",
+    "numberTaken": "Seat number {number} is already in use. Choose another number.",
+    "zoneNameTaken": "This area name already exists",
+    "seatTypeNameTaken": "This seat type name already exists",
+    "notEmpty": "The sample floor plan can't be used because you already have seats, areas or seat types",
+    "seatHasBookings": "Seat {number} still has {count, plural, one {# upcoming booking} other {# upcoming bookings}}. Move them to other seats first."
+  }
+}

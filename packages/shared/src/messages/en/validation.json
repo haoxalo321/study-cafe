@@ -27,5 +27,8 @@
   "passwordSame": "The new password must differ from the current one",
   "passwordMismatch": "The passwords do not match",
   "wholeNumber": "Enter a whole number",
-  "priceMax": "Maximum price is 10,000,000 VND"
+  "priceMax": "Maximum price is 10,000,000 VND",
+  "moneyMin": "The minimum amount is 1,000 dong",
+  "depositMax": "The deposit cannot be more than the total",
+  "seatRequired": "Please choose a seat"
 }

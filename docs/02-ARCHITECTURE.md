@@ -39,7 +39,7 @@ docs/             sản phẩm, kiến trúc, spec, quyết định, nhật ký
 scripts/          công cụ kiểm tra
 ```
 
-`shared` không import `apps/*`, không chứa logic nghiệp vụ, không phụ thuộc NestJS hay React.
+`shared` không import `apps/*`, không phụ thuộc NestJS hay React, không chứa logic nghiệp vụ. Ngoại lệ là các hàm thuần mà web và API phải tính giống hệt nhau, nằm ở `src/booking/`: trạng thái lượt giữ chỗ theo giờ, đọc và viết tin xác nhận, gợi ý chỗ. Các hàm này có unit test ngay trong `shared`.
 
 ## 3. API (`apps/api`)
 
@@ -130,7 +130,7 @@ apps/web/
     ├── proxy.ts       không có cookie phiên → /login
     ├── instrumentation-client.ts   nghe nút lùi của trình duyệt, để hỏi khi chưa lưu
     ├── app/[locale]/  chỉ routing: (auth) không cần đăng nhập, (app) cần đăng nhập
-    ├── features/      accounts, audit-log, auth, email-log, home, price-list, security-log: {api, hooks, components}/ và index.ts
+    ├── features/      accounts, audit-log, auth, bookings, email-log, floor-plan, price-list, security-log: {api, hooks, components}/ và index.ts
     ├── components/    ui/ (shadcn), common/ (khối dùng chung), layout/ (khung ứng dụng)
     ├── lib/           gọi API, phiên, form, hook, câu chữ, định dạng
     └── config/        env, đường dẫn trang, menu

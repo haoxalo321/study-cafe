@@ -33,6 +33,14 @@ export class PriceListReadRepository implements PriceListReadPort {
     return rows.map(toRow).sort((a, b) => sellingFirst(a, b) || a.price - b.price || byName(a.name, b.name));
   }
 
+  async ticketNameOnSale(id: string): Promise<string | null> {
+    const row = await this.prisma.ticketType.findFirst({
+      where: { id, stoppedAt: null },
+      select: { name: true },
+    });
+    return row && row.name;
+  }
+
   async extraItems(filter: PriceListFilter): Promise<ExtraItemRow[]> {
     const rows = await this.prisma.extraItem.findMany({
       where: whereOf(filter),
