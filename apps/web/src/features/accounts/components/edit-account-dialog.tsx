@@ -4,12 +4,17 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { type AccountListItem, type UpdateAccountInput, updateAccountSchema } from '@cafe/shared';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
-import { DialogHeading } from '@/components/common/dialog-heading';
 import { SelectField, TextField } from '@/components/common/form-field';
 import { GuardedDialog } from '@/components/common/guarded-dialog';
 import { StaleFormNotice } from '@/components/common/stale-version-notice';
 import { Button } from '@/components/ui/button';
-import { DialogContent, DialogFooter } from '@/components/ui/dialog';
+import {
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { FieldGroup } from '@/components/ui/field';
 import { applyApiError } from '@/lib/api/use-form-error';
 import { useToastMutation } from '@/lib/hooks/use-toast-mutation';
@@ -62,7 +67,10 @@ export function EditAccountDialog({
   return (
     <GuardedDialog dirty={isDirty} open={open} onOpenChange={change}>
       <DialogContent>
-        <DialogHeading title={t('edit.title')} description={account.email} />
+        <DialogHeader>
+          <DialogTitle>{t('edit.title')}</DialogTitle>
+          <DialogDescription>{account.email}</DialogDescription>
+        </DialogHeader>
         <form onSubmit={form.handleSubmit(submit)} noValidate>
           <FieldGroup>
             <TextField form={form} name="fullName" label={t('field.fullName')} />
