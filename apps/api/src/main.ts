@@ -3,7 +3,7 @@ import { type INestApplication, Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { API_PREFIX, SESSION_COOKIE } from '@cafe/shared';
+import { API_PREFIX, APP_NAME, SESSION_COOKIE } from '@cafe/shared';
 import { AppModule } from './app.module.js';
 import { configureApp } from './app.setup.js';
 import { ENV, type Env, isProduction, loadEnvFiles } from './config/env.js';
@@ -13,7 +13,7 @@ const SWAGGER_PATH = `${API_PREFIX}/docs`;
 
 function setupSwagger(app: INestApplication): void {
   const config = new DocumentBuilder()
-    .setTitle('Study Cafe API')
+    .setTitle(`${APP_NAME} API`)
     .setVersion('v1')
     .addCookieAuth(SESSION_COOKIE)
     .build();

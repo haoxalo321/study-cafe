@@ -1,6 +1,6 @@
 ---
 name: next-page
-description: Tạo màn hình / feature trong apps/web (Next.js) theo kiến trúc Study Cafe. Dùng khi làm giao diện cho một spec đã APPROVED và API tương ứng đã có.
+description: Tạo màn hình / feature trong apps/web (Next.js) theo kiến trúc PITSTOP. Dùng khi làm giao diện cho một spec đã APPROVED và API tương ứng đã có.
 ---
 
 # Tạo màn hình Next.js
