@@ -1,6 +1,6 @@
 ---
 name: feature-spec
-description: Viết spec cho một việc của Study Cafe trước khi code. Dùng khi bắt đầu task mới chưa có file trong docs/features/, hoặc khi được yêu cầu "viết spec", "phân tích tính năng".
+description: Viết spec cho một việc của PITSTOP trước khi code. Dùng khi bắt đầu task mới chưa có file trong docs/features/, hoặc khi được yêu cầu "viết spec", "phân tích tính năng".
 ---
 
 # Viết spec

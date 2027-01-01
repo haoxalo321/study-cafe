@@ -1,6 +1,6 @@
 ---
 name: done-checklist
-description: Checklist bắt buộc trước khi báo một task Study Cafe là hoàn thành. Dùng sau khi code xong bất kỳ task nào.
+description: Checklist bắt buộc trước khi báo một task PITSTOP là hoàn thành. Dùng sau khi code xong bất kỳ task nào.
 ---
 
 # Done checklist

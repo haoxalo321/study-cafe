@@ -1,10 +1,12 @@
-# Study Cafe: luật gốc cho AI agent
+# PITSTOP: luật gốc cho AI agent
 
 Giữ file này NGẮN. Chi tiết nằm trong `docs/` và `.claude/rules/`.
 
 ## 1. Dự án là gì
 
 Phần mềm quản lý **một** quán cafe học bài: chỗ ngồi, tính giờ, menu, tính tiền. Người dùng: chủ quán và nhân viên, dùng máy tính bảng ở quầy và điện thoại. Giao diện tiếng Việt và tiếng Anh. Dự án luyện tập, chỉ dùng gói miễn phí.
+
+Tên sản phẩm là **PITSTOP**. Repo, database và hai project Vercel giữ tên kỹ thuật `study-cafe*`, không đổi theo.
 
 Repo này **công khai** và tách riêng khỏi Inter-Ship. Bộ khung chép từ Inter-Ship (ADR-009): được đọc repo đó để tham khảo, **không sửa gì ở đó**.
 

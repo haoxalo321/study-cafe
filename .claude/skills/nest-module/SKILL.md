@@ -1,6 +1,6 @@
 ---
 name: nest-module
-description: Tạo hoặc mở rộng module/API NestJS trong apps/api theo Clean Architecture của Study Cafe (shared → domain → port → command/query → adapter → controller → wiring → test). Dùng khi làm API cho một spec đã APPROVED.
+description: Tạo hoặc mở rộng module/API NestJS trong apps/api theo Clean Architecture của PITSTOP (shared → domain → port → command/query → adapter → controller → wiring → test). Dùng khi làm API cho một spec đã APPROVED.
 ---
 
 # Tạo / mở rộng module NestJS

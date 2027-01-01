@@ -23,7 +23,7 @@ describe('SmtpEmailSender', () => {
       port,
       user: 'quan@test.local',
       password: 'bi-mat',
-      fromName: 'Study Cafe',
+      fromName: 'PITSTOP',
       timeoutMs: 200,
     });
   };

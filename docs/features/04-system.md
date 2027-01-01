@@ -59,7 +59,7 @@ Việc dọn hằng ngày áp dụng cả cho các bảng ở [spec 01](01-accou
 
 ## 7. Khảo sát Inter-Ship
 
-| Tính năng | Study Cafe | Lý do |
+| Tính năng | PITSTOP | Lý do |
 |---|---|---|
 | Nhật ký thay đổi, nhật ký bảo mật | Đã làm | |
 | Lưu tệp S3 hoặc ổ đĩa | Đã làm phần khung | Chưa có màn hình nào tải tệp |
