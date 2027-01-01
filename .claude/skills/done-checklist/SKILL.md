@@ -13,6 +13,11 @@ Kiểm từng mục, báo kết quả thật (mục nào không đạt thì nói
 - [ ] Đúng spec đã APPROVED, không thêm tính năng ngoài spec
 - [ ] Không có thư viện, entity, role, quyền, trạng thái, module mới ngoài docs (hoặc đã có ADR ACCEPTED)
 
+## 8 tiêu chí
+
+- [ ] Đã đọc lại toàn bộ phần vừa viết ở web và API theo `.claude/rules/quality-gate.md`, sửa hết chỗ chưa đạt hoặc ghi lý do
+- [ ] Báo cáo nêu: soát ra gì, đã sửa gì, còn gì chưa đạt
+
 ## Code
 
 - [ ] Dependency Rule: `domain/` thuần; `application/` chỉ phụ thuộc port; chỉ `<m>.module.ts` nối port với adapter
