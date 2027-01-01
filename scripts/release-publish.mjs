@@ -12,6 +12,11 @@ import { RELEASES, VERSION_FILE } from './release-notes.mjs';
 const ROOT = new URL('..', import.meta.url).pathname;
 const MAIN = 'origin/main';
 const DEV = 'origin/dev';
+const TEMPLATE = '.github/PULL_REQUEST_TEMPLATE.md';
+/** Máy không biết được, người tạo PR điền rồi mới xin LGTM. */
+const TO_FILL = '(điền trước khi xin LGTM)';
+const DEPLOY_FILES = ['apps/api/vercel.json', 'apps/web/vercel.json'];
+const ENV_EXAMPLES = ['apps/api/.env.example', 'apps/web/.env.example'];
 
 export class Stop extends Error {}
 
@@ -45,6 +50,49 @@ function contains(live, commit) {
   } catch {
     return false;
   }
+}
+
+/** Tên các biến môi trường có trong tệp mẫu. Đổi giá trị mẫu của biến cũ thì không phải đặt lại gì. */
+function variablesOf(ref) {
+  return ENV_EXAMPLES.filter((path) => git('ls-tree', '--name-only', ref, path)).flatMap((path) =>
+    lines(show(ref, path)).flatMap((line) => /^#?\s*([A-Z][A-Z0-9_]+)=/.exec(line)?.[1] ?? []),
+  );
+}
+
+/**
+ * Điền mẫu PR: mục, dòng bảng và checklist lấy từ tệp mẫu để không lệch nhau.
+ * `sections`: nội dung theo tên mục, `impacts`: [có ảnh hưởng, chi tiết] theo tên dòng, `done`: đầu dòng checklist đã đạt.
+ */
+function fillTemplate(template, { sections, impacts, done }) {
+  const valueOf = (values, key) => {
+    if (!(key in values)) throw new Stop(`${TEMPLATE} có "${key}" mà release-publish.mjs chưa điền.`);
+    return values[key];
+  };
+  const [, ...parts] = template.replace(/<!--[\s\S]*?-->/g, '').split(/^## /m);
+  return parts
+    .map((part) => {
+      const [heading, ...rest] = part.trim().split('\n');
+      const content = rest.join('\n').trim();
+      if (content.startsWith('|')) {
+        const [head, rule, ...rows] = content.split('\n');
+        const filled = rows.map((row) => {
+          const name = row.split('|')[1].trim();
+          const [changed, detail] = valueOf(impacts, name);
+          return `| ${name} | ${changed ? 'Có' : 'Không'} | ${detail ?? ''} |`;
+        });
+        return `## ${heading}\n\n${[head, rule, ...filled].join('\n')}`;
+      }
+      if (content.startsWith('- [ ]')) {
+        const items = content
+          .split('\n')
+          .map((item) =>
+            done.some((start) => item.startsWith(`- [ ] ${start}`)) ? item.replace('[ ]', '[x]') : item,
+          );
+        return `## ${heading}\n\n${items.join('\n')}`;
+      }
+      return `## ${heading}\n\n${valueOf(sections, heading)}`;
+    })
+    .join('\n\n');
 }
 
 /** `gh` đọc nội dung dài từ tệp. */
@@ -95,51 +143,39 @@ export async function createReleasePr({ preview }) {
       ).map((path) => path.split('/')[4]),
     ),
   ];
-  const variables = lines(
-    git('diff', '-U0', range, '--', 'apps/api/.env.example', 'apps/web/.env.example'),
-  ).flatMap((line) => /^\+#?\s*([A-Z][A-Z0-9_]+)=/.exec(line)?.[1] ?? []);
+  const known = new Set(variablesOf(MAIN));
+  const variables = [...new Set(variablesOf(DEV))].filter((variable) => !known.has(variable));
   const changed = (...paths) => git('diff', '--name-only', range, '--', ...paths) !== '';
-  const row = (part, items) =>
-    `| ${part} | ${items.length ? 'Có' : 'Không'} | ${items.map((item) => `\`${item}\``).join(', ')} |`;
-  const yes = (part, value) => `| ${part} | ${value ? 'Có' : 'Không'} | |`;
+  const code = (items) => items.map((item) => `\`${item}\``).join(', ');
   const title = `release: ${version}${name && ` – ${name}`}`;
-  const text = `## Mục đích
+  const text = fillTemplate(show(DEV, TEMPLATE), {
+    sections: {
+      'Mục đích': `Phát hành phiên bản ${version}. Ghi chú đầy đủ: \`${RELEASES}/${version}.md\`.
 
-Phát hành phiên bản ${version}. Ghi chú đầy đủ: \`${RELEASES}/${version}.md\`.
-
-- Spec: theo cột Spec bên dưới
-
-## Thay đổi
-
-${tracking}
-
-## Ảnh hưởng
-
-| Phần | Có / Không | Chi tiết |
-|---|---|---|
-${yes('API (contract, phân quyền)', changed('apps/api/src', 'packages/shared'))}
-${row('Database (migration, seed)', migrations)}
-${yes('Giao diện web', changed('apps/web', 'packages/shared'))}
-${row('Biến môi trường / secret / cài đặt bên ngoài', [...new Set(variables)])}
-
-## Kiểm chứng
-
-- Kết quả kiểm: check \`Release gate\` của PR này
-
-## Rủi ro và cách quay lui
-
-- Quay lui: Vercel → Instant Rollback cho từng project (\`docs/07-INCIDENTS.md\` mục 1). Migration chỉ thêm nên bản cũ vẫn chạy được
-
-## Cách merge
-
-- Nhắn **LGTM**. Merge tay thì chọn **Create a merge commit**, không chọn Squash, và không xóa nhánh \`dev\`
-`;
+- Spec: theo cột Spec bên dưới`,
+      'Thay đổi': tracking,
+      'Kiểm chứng': `- Lint, typecheck, unit test, build, test API, test giao diện: kết quả ở check \`Release gate\` của PR này
+- Chưa kiểm được: ${TO_FILL}`,
+      'Rủi ro và cách quay lui': `- Quay lui: Vercel → Instant Rollback cho từng project (\`docs/07-INCIDENTS.md\` mục 1). ${migrations.length ? 'Migration chỉ thêm nên bản cũ vẫn chạy được' : 'Không có migration'}
+- Cách merge: nhắn **LGTM**. Merge tay thì chọn **Create a merge commit**, không chọn Squash, và không xóa nhánh \`dev\``,
+    },
+    impacts: {
+      'API (contract, phân quyền)': [changed('apps/api/src', 'packages/shared')],
+      'Database (migration)': [migrations.length > 0, code(migrations)],
+      'Giao diện web': [changed('apps/web/src', 'apps/web/messages', 'packages/shared')],
+      'Biến môi trường, secret, cài đặt bên ngoài': [variables.length > 0, code(variables)],
+      'CI, deploy, quy trình': [changed('.github', 'scripts', ...DEPLOY_FILES)],
+    },
+    // Phần máy đã kiểm (check-migrations, check-docs). Mục đúng spec đã duyệt để người tạo PR tự đánh dấu.
+    done: ['Migration', 'Tài liệu liên quan', 'Đổi phần người dùng thấy'],
+  });
   if (preview) return console.log(`${title}\n\n${text}`);
   console.log(
     withBody(text, (file) =>
       exec('gh', ['pr', 'create', '--base', 'main', '--head', 'dev', '--title', title, '--body-file', file]),
     ),
   );
+  console.log(`Sửa mô tả PR: điền "${TO_FILL}", thêm chi tiết cho các dòng "Có", đánh dấu checklist.`);
 }
 
 export async function tagRelease({ preview }) {

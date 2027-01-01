@@ -2,7 +2,7 @@
 
 Chỉ làm việc thuộc phiên bản đang mở. Ý mới ghi vào "Để sau".
 
-## 0.2.0: Nhật ký email, thương hiệu PITSTOP (chờ phát hành)
+## 0.2.0: Nhật ký email, thương hiệu PITSTOP (đã phát hành 01/01/2027)
 
 | Việc | Spec | Tình trạng |
 |---|---|---|
