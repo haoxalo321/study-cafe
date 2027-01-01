@@ -27,7 +27,7 @@ export function HomeView() {
             <li key={href}>
               <Link
                 href={href}
-                className="bg-card hover-lift focus-visible:ring-ring/50 flex items-center gap-4 rounded-xl border p-5 outline-none focus-visible:ring-3"
+                className="bg-card hover-lift focus-visible:ring-ring/50 flex h-full items-center gap-4 rounded-xl border p-5 outline-none focus-visible:ring-3"
               >
                 <IconTile className="bg-accent text-primary size-11 rounded-lg">
                   <Icon className="size-5" aria-hidden />

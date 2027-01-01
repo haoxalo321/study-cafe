@@ -79,7 +79,11 @@
   --border: #e6dacb;
   --input: #948070;
   --ring: #8b3b22;
-  --radius: 0.625rem;
+  /* Như Inter-Ship: rounded-xl ≈ 20px (thẻ), rounded-lg = 14px */
+  --radius: 0.875rem;
+  --border-hover: #d3bda6;
+  --lift-shadow: 0 10px 24px rgb(46 21 16 / 0.08);
+  --hexagon: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
   /* Sắc thái trạng thái: chữ và chấm dùng màu đậm, nền dùng màu nhạt */
   --success: #1f6b45;
   --success-soft: #e4f2ea;
@@ -96,7 +100,7 @@
   --sidebar-heading: #f6c98a;
   --sidebar-primary: rgb(255 255 255 / 0.12);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #6f2e1a;
+  --sidebar-accent: rgb(255 255 255 / 0.06);
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #a25a42;
   --sidebar-ring: #f3e6d6;
@@ -117,15 +121,54 @@
 .page-title {
   font-size: clamp(1.5rem, 2.2vw, 1.875rem);
   line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+/* Gạch dưới tiêu đề: ba màu của thương hiệu. */
+.page-title::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.625rem;
+  background: linear-gradient(
+    90deg,
+    var(--primary) 0 33.33%,
+    var(--sidebar-heading) 33.33% 66.66%,
+    var(--foreground) 66.66% 100%
+  );
 }
 
-/* ---------- Sọc chéo đất nung và kem: chỉ ở trang đăng nhập ---------- */
+/* ---------- Sọc chéo đất nung và kem: trang đăng nhập, mép trên màn hình làm việc ---------- */
 .stripe-bar {
   height: 8px;
   background: repeating-linear-gradient(-45deg, var(--primary) 0 10px, var(--sidebar-foreground) 10px 20px);
 }
+.stripe-bar-thin {
+  height: 4px;
+}
 
-/* ---------- Hình khối ---------- */
+/* ---------- Ô biểu tượng lục giác (`IconTile`), cùng dáng với logo ---------- */
+[data-slot='icon-tile'] {
+  clip-path: var(--hexagon);
+  border-radius: 0;
+  height: auto;
+  aspect-ratio: 10 / 9;
+  box-shadow: none;
+}
+[data-slot='icon-tile'] > svg {
+  transition: transform 0.4s ease;
+}
+.hover-lift:hover [data-slot='icon-tile'] > svg {
+  transform: scale(1.08) rotate(-6deg);
+}
+
+/* ---------- Hình khối: nút bo tròn hai đầu, ô nhập bo 12px ---------- */
+[data-slot='button'] {
+  border-radius: 9999px;
+}
+:is([data-slot='input'], [data-slot='select-trigger'], [data-slot='textarea']) {
+  border-radius: 0.75rem;
+}
 [data-slot='button'][data-variant='default']:hover {
   background: var(--primary-hover);
 }
@@ -140,11 +183,23 @@
   color: var(--muted-foreground);
   font-weight: 600;
 }
+/* Thẻ nhấn được: nhấc 2px, có bóng, viền đậm hơn. */
 .hover-lift {
-  transition: border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 .hover-lift:hover {
-  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--lift-shadow);
+  border-color: var(--border-hover);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift:hover,
+  .hover-lift:hover [data-slot='icon-tile'] > svg {
+    transform: none;
+  }
 }
 .notice-row:hover .notice-row-title {
   color: var(--primary);
@@ -159,10 +214,6 @@
 }
 
 /* ---------- Trang trí: lưới chấm ---------- */
-.dot-grid {
-  background-image: radial-gradient(rgb(255 255 255 / 0.1) 1.2px, transparent 1.2px);
-  background-size: 16px 16px;
-}
 .dot-grid-light {
   background-image: radial-gradient(rgb(46 21 16 / 0.05) 1.2px, transparent 1.2px);
   background-size: 16px 16px;

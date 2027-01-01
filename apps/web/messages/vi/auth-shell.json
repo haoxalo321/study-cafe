@@ -1,3 +1,7 @@
 {
-  "headline": "Quản lý bàn, thực đơn và nhân viên của quán"
+  "headline": {
+    "pause": "Dừng một nhịp.",
+    "go": "Đi tiếp thật xa."
+  },
+  "intro": "Không gian để tập trung, nạp năng lượng và kết nối."
 }

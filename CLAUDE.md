@@ -4,7 +4,7 @@ Giữ file này NGẮN. Chi tiết nằm trong `docs/` và `.claude/rules/`.
 
 ## 1. Dự án là gì
 
-Phần mềm quản lý **một** quán cafe học bài: chỗ ngồi, tính giờ, menu, tính tiền. Người dùng: chủ quán và nhân viên, dùng máy tính bảng ở quầy và điện thoại. Giao diện tiếng Việt và tiếng Anh. Dự án luyện tập, chỉ dùng gói miễn phí.
+Phần mềm quản lý **một** không gian làm việc và học tập tính tiền theo giờ, có phục vụ đồ uống: chỗ ngồi, tính giờ, menu, tính tiền. Người dùng: chủ quán và nhân viên, dùng máy tính bảng ở quầy và điện thoại. Giao diện tiếng Việt và tiếng Anh. Dự án luyện tập, chỉ dùng gói miễn phí.
 
 Tên sản phẩm là **PITSTOP**. Repo, database và hai project Vercel giữ tên kỹ thuật `study-cafe*`, không đổi theo.
 

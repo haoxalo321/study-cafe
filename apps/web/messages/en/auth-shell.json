@@ -1,3 +1,7 @@
 {
-  "headline": "Manage the tables, menu and staff of your café"
+  "headline": {
+    "pause": "Pause for a moment.",
+    "go": "Then go further."
+  },
+  "intro": "A space to focus, recharge and connect."
 }
