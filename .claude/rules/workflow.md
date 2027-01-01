@@ -17,7 +17,7 @@
 
 - Nhánh: `feat/<slug>`, `fix/<slug>`, `chore/<slug>`, `docs/<slug>` tách từ `origin/dev`; `hotfix/<slug>` tách từ `origin/main`.
 - Conventional Commits: `feat(accounts): thêm khóa tài khoản`. Scope = tên module (`auth`, `accounts`, `web`, `shared`, `docs`...).
-- **Repo công khai.** Không commit `.env`, secret, email cá nhân, tên và logo của quán thật, dữ liệu khách. Commit dùng email ẩn của GitHub.
+- **Repo công khai.** Không commit `.env`, secret, email cá nhân, tên và logo của quán khác, dữ liệu khách. Tên và logo PITSTOP được phép. Commit dùng email ẩn của GitHub.
 - Chỉ commit, push, tạo PR khi chủ dự án yêu cầu.
 
 | | PR vào `dev` | PR vào `main` |
@@ -30,6 +30,7 @@
 - **Không push thẳng `dev`, `main`**, kể cả tài liệu. Máy chặn bằng hook `scripts/git-hooks/pre-push`, cài theo lệnh ở đầu file đó. `--no-verify` chỉ khi khẩn cấp **và** chủ dự án đồng ý cho lần đó.
 - Tạo PR bằng `gh pr create --base dev`. 1 PR = 1 task, tiêu đề theo Conventional Commits.
 - Push thêm commit sau LGTM → xin LGTM lại.
+- **Mỗi thời điểm chỉ có một phiên bản chờ phát hành**, với một PR `dev` → `main`. Không gộp ghi chú cho phiên bản tiếp theo khi phiên bản trước chưa chạy thật (`docs/releases/README.md` §Một phiên bản tại một thời điểm).
 - **AI agent không bao giờ comment `LGTM` trên GitHub**: agent dùng tài khoản của chủ dự án nên trông như chủ dự án duyệt.
 - **"Kiểm tra xanh"** = check `Release gate` của PR (`.github/workflows/ci.yml`).
 - Mô tả PR theo `.github/PULL_REQUEST_TEMPLATE.md`. `gh pr create --body` không tự nạp mẫu → điền rồi truyền bằng `--body-file`.
