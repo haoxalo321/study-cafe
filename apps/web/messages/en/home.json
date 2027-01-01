@@ -1,0 +1,31 @@
+{
+  "greeting": "Hello, {name}",
+  "today": "Today",
+  "expected": {
+    "title": "Guests to welcome",
+    "all": "See all {count} bookings",
+    "next": "No guests are late or due soon. The next booking is at {time}, {name}.",
+    "none": "No more guests are due today."
+  },
+  "count": {
+    "waiting": "Not arrived",
+    "arrived": "Arrived",
+    "ended": "No-show, cancelled",
+    "all": "All today"
+  },
+  "hours": {
+    "title": "Booked seats by hour",
+    "peak": "Busiest at {time}: {seats} of {total} seats.",
+    "none": "No seats are booked for today."
+  },
+  "days": {
+    "title": "Next 7 days",
+    "none": "No bookings"
+  },
+  "review": {
+    "title": "Needs review",
+    "audience": "Only owners see this section.",
+    "emails": "Emails not delivered",
+    "accounts": "Accounts without a password"
+  }
+}

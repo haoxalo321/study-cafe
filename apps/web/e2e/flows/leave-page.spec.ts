@@ -9,7 +9,7 @@ const question = (page: Page) => page.getByRole('alertdialog', { name: 'Bỏ tha
 const back = (page: Page) => page.getByRole('main').getByText('Quay lại', { exact: true });
 
 async function typeBooking(page: Page) {
-  await page.goto(ROUTES.HOME);
+  await page.goto(ROUTES.BOOKINGS);
   await ready(page);
   await page.getByRole('button', { name: 'Giữ chỗ', exact: true }).click();
   await message(page).fill('đang nhập dở');
@@ -55,7 +55,7 @@ test('đồng ý bỏ thay đổi khi nhấn nút lùi: về danh sách', async 
   await page.goBack();
   await confirm(page, 'Bỏ thay đổi');
   await expect(title(page, 'Giữ chỗ')).toBeVisible();
-  await expect(page).toHaveURL(ROUTES.HOME);
+  await expect(page).toHaveURL(ROUTES.BOOKINGS);
 });
 
 test('điện thoại: đồng ý bỏ thay đổi khi chọn mục trong menu thì chuyển trang', async ({ as }) => {
@@ -98,9 +98,12 @@ test('màn hình con: có đường dẫn trang, tải lại vẫn đúng, Quay 
 
   await page.goto(ROUTES.HOME);
   await ready(page);
-  // Trang mở đầu: vẫn có đường dẫn, chưa có trang trước nên nút mờ đi.
-  await expect(trail.getByRole('listitem')).toHaveText(['Trang chủ', 'Giữ chỗ']);
+  // Trang chủ: vẫn có đường dẫn, không có trang cha nên nút mờ đi.
+  await expect(trail.getByRole('listitem')).toHaveText(['Trang chủ']);
   await expect(page.getByRole('button', { name: 'Quay lại' })).toBeDisabled();
+  await page.goto(ROUTES.BOOKINGS);
+  await ready(page);
+  await expect(trail.getByRole('listitem')).toHaveText(['Trang chủ', 'Giữ chỗ']);
   await page.getByRole('button', { name: 'Giữ chỗ', exact: true }).click();
   await expect(trail.getByRole('listitem')).toHaveText(['Trang chủ', 'Giữ chỗ', 'Giữ chỗ mới']);
   await page.goBack();

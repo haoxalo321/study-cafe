@@ -1,5 +1,9 @@
 # Dành cho chủ quán
 
+## Việc cần kiểm tra
+
+Khi có email chưa gửi được hoặc tài khoản chưa đặt mật khẩu, cuối **Trang chủ** có khối **Cần kiểm tra**. Nhấn vào một dòng để mở đúng danh sách cần xử lý. Nhân viên không thấy khối này.
+
 ## Tài khoản nhân viên
 
 Mở mục **Tài khoản** trên menu. Bạn có thể tìm theo tên, email, lọc theo vai trò và trạng thái.

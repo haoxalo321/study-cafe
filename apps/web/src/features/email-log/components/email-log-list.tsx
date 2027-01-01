@@ -1,6 +1,6 @@
 'use client';
 
-import { EMAIL_KINDS, EMAIL_STATUSES, EmailStatus } from '@cafe/shared';
+import { EMAIL_KINDS, EMAIL_STATUSES, EmailStatus, EmailStatusFilter } from '@cafe/shared';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { dateRangeFilter } from '@/components/common/date-range-filter';
@@ -65,7 +65,10 @@ export function EmailLogList() {
                 label: t('status'),
                 value: filters.status,
                 onChange: (value) => setFilter('status', value),
-                options: EMAIL_STATUSES.map((value) => ({ value, label: label(`emailStatus.${value}`) })),
+                options: [
+                  ...EMAIL_STATUSES.map((value) => ({ value, label: label(`emailStatus.${value}`) })),
+                  { value: EmailStatusFilter.NEEDS_RESEND, label: t('needsResend') },
+                ],
               }),
               dateRangeFilter(filters, setFilter),
             ]}

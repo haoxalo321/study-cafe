@@ -42,7 +42,7 @@ Xem thông tin của mình, đổi mật khẩu của mình và đăng xuất: a
 ## 4. Màn hình
 
 - **Đăng nhập**, **Quên mật khẩu**, **Đặt mật khẩu**.
-- **Trang chủ:** lời chào và vai trò. Chưa có nội dung nghiệp vụ.
+- **Trang chủ:** trang mở ra sau khi đăng nhập, xem spec 10.
 - **Tài khoản** (chủ quán): danh sách có tìm theo tên, email, lọc theo vai trò, trạng thái. Thêm, sửa, khóa, mở khóa, gửi lại lời mời.
 - **Tài khoản của tôi:** xem thông tin, đổi mật khẩu, đăng xuất.
 

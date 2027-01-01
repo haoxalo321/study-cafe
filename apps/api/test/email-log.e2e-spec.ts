@@ -6,6 +6,7 @@ import {
   EmailKind,
   type EmailLogItem,
   EmailStatus,
+  EmailStatusFilter,
   ErrorCode,
   Role,
 } from '@cafe/shared';
@@ -143,6 +144,30 @@ describe('Nhật ký email (e2e, spec 05)', () => {
     const failed = await list({ status: EmailStatus.FAILED });
     expect(failed).toHaveLength(1);
     expect(failed[0]!.canResend).toBe(false);
+  });
+
+  it('spec 10 BR-9: lọc "cần gửi lại" chỉ gồm email lỗi mới nhất của tài khoản còn nhận được loại đó', async () => {
+    const needed = async () =>
+      (await list({ status: EmailStatusFilter.NEEDS_RESEND })).map(({ kind, canResend }) => [
+        kind,
+        canResend,
+      ]);
+    mailbox.broken = true;
+    await invite();
+    await resend((await list())[0]!.id).expect(200);
+    await forgot(STAFF);
+    expect(await needed()).toEqual([
+      [EmailKind.PASSWORD_RESET, true],
+      [EmailKind.INVITATION, true],
+    ]);
+    expect(await list({ status: EmailStatusFilter.NEEDS_RESEND, search: 'le thi moi' })).toHaveLength(1);
+
+    await post(API_ROUTES.ACCOUNT_LOCK, staffId).expect(204);
+    expect(await needed()).toEqual([[EmailKind.INVITATION, true]]);
+    mailbox.reset();
+    const [invitation] = await list({ kind: EmailKind.INVITATION });
+    await resend(invitation!.id).expect(200);
+    expect(await needed()).toEqual([]);
   });
 
   it('nhân viên bị từ chối; dòng không tồn tại → 404', async () => {

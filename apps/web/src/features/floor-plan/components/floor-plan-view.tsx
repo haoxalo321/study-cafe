@@ -69,6 +69,7 @@ export function FloorPlanView({
         dimmed={(id) => (shown ? !shown.has(id) : (unavailableIds?.has(id) ?? false))}
         restLabel={restLabel}
         selectedIds={selectedIds}
+        highlightedIds={shown}
         onSelect={onSelect}
         onZoneSelect={zone.select}
       />

@@ -6,6 +6,7 @@ import type common from '../../../messages/vi/common.json';
 import type nav from '../../../messages/vi/nav.json';
 import type auth from '../../../messages/vi/auth.json';
 import type authShell from '../../../messages/vi/auth-shell.json';
+import type home from '../../../messages/vi/home.json';
 import type bookings from '../../../messages/vi/bookings.json';
 import type accounts from '../../../messages/vi/accounts.json';
 import type floorPlan from '../../../messages/vi/floor-plan.json';
@@ -24,6 +25,7 @@ export interface Messages {
   auth: typeof auth;
   /** Chỉ dựng ở server, không gửi xuống trình duyệt. */
   'auth-shell': typeof authShell;
+  home: typeof home;
   bookings: typeof bookings;
   accounts: typeof accounts;
   'floor-plan': typeof floorPlan;
@@ -43,6 +45,7 @@ const NAMESPACES: Record<Namespace, true> = {
   nav: true,
   auth: true,
   'auth-shell': true,
+  home: true,
   bookings: true,
   accounts: true,
   'floor-plan': true,

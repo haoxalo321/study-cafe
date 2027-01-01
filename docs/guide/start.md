@@ -41,11 +41,20 @@ Nhấn tên của bạn ở góc trên bên phải, chọn **Đăng xuất**. D�
 
 Nhấn tên của bạn ở góc trên bên phải, chọn **Ngôn ngữ**. Màn hình và email gửi cho bạn sẽ theo ngôn ngữ này, trên mọi thiết bị. Ở trang đăng nhập cũng có nút chọn ngôn ngữ.
 
+## Xem nhanh ở Trang chủ
+
+**Trang chủ** mở ra sau khi đăng nhập, gồm:
+
+- **Khách cần đón:** khách trễ hẹn và khách sẽ đến trong 30 phút. Nhấn **Đánh dấu đã đến** ngay tại đây, hoặc nhấn vào một lượt để xem chi tiết.
+- **Số lượt hôm nay:** chưa đến, đã đến, vắng mặt và đã hủy. Nhấn số ở ô **Tất cả hôm nay** để mở danh sách.
+- **Chỗ được giữ theo giờ:** giờ nào đông khách giữ trước. Cột có nền màu là giờ hiện tại. Biểu đồ không tính khách đến không giữ chỗ.
+- **7 ngày tới:** nhấn vào một ngày để xem các lượt giữ của ngày đó.
+
 ## Giữ chỗ cho khách
 
-Mở mục **Giữ chỗ** để xem khách giữ trước trong ngày. Đây cũng là trang mở ra sau khi đăng nhập. Khách sắp đến và trễ hẹn nằm trên cùng. Nhấn vào một lượt để xem chi tiết, gồm số tiền còn lại và giờ giữ chỗ đến. Nhấn số chỗ của một lượt để xem trên sơ đồ, hoặc nhấn một chỗ trên sơ đồ để xem lượt giữ. Khách đã đến và lượt đã hủy được gập lại ở cuối danh sách, nhấn tên nhóm để mở. Ô tìm kiếm nhận tên khách hoặc số chỗ.
+Mở mục **Giữ chỗ** để xem khách giữ trước trong ngày. Khách sắp đến và trễ hẹn nằm trên cùng. Nhấn vào một lượt để xem chi tiết, gồm số tiền còn lại và giờ giữ chỗ đến. Nhấn số chỗ của một lượt để xem trên sơ đồ, hoặc nhấn một chỗ trên sơ đồ để xem lượt giữ. Khách đã đến và lượt đã hủy được gập lại ở cuối danh sách, nhấn tên nhóm để mở. Ô tìm kiếm nhận tên khách hoặc số chỗ.
 
-Sơ đồ chỉ hiển thị chỗ được giữ trước, không cho biết chỗ nào đang có người ngồi.
+Sơ đồ chỉ hiển thị chỗ được giữ trước, không cho biết chỗ nào đang có người ngồi. Trên điện thoại, vuốt ngang để xem các khu khác, chọn một khu để phóng to, hoặc nhấn một loại ở chú thích (ví dụ **Trễ hẹn**) để đến đúng chỗ đó.
 
 ### Nhập từ tin nhắn
 
@@ -89,7 +98,7 @@ Mở mục **Bảng giá** trên menu để xem giá, thời gian ngồi, số n
 
 ## Thao tác chung
 
-- **Menu:** **Giữ chỗ**, **Sơ đồ quán** và **Bảng giá** có ở mọi tài khoản. Các mục khác hiển thị theo vai trò của bạn. Nhấn tên nhóm để gập hoặc mở nhóm. Rê chuột vào một mục rồi nhấn biểu tượng ghim để đưa mục đó lên đầu, trong nhóm **Đã ghim**. Lựa chọn này được lưu trên thiết bị đang dùng.
+- **Menu:** **Trang chủ**, **Giữ chỗ**, **Sơ đồ quán** và **Bảng giá** có ở mọi tài khoản. Các mục khác hiển thị theo vai trò của bạn. Nhấn tên nhóm để gập hoặc mở nhóm. Rê chuột vào một mục rồi nhấn biểu tượng ghim để đưa mục đó lên đầu, trong nhóm **Đã ghim**. Lựa chọn này được lưu trên thiết bị đang dùng.
 - **Tìm và lọc:** mỗi danh sách có ô tìm kiếm và các ô lọc. Trên điện thoại, nhấn **Bộ lọc**.
 - **Thao tác trên một dòng:** nhấn biểu tượng ba chấm ở cuối dòng.
 - **Phím tắt:** nhấn tên của bạn, chọn **Phím tắt** để xem danh sách.

@@ -27,10 +27,11 @@ export function bookingStatus(booking: BookingMilestones, now: number): BookingS
   return untilStart <= BOOKING_SOON_MINUTES * MINUTE_MS ? BookingStatus.SOON : BookingStatus.BOOKED;
 }
 
-const ENDED: readonly BookingStatus[] = [BookingStatus.NO_SHOW, BookingStatus.CANCELLED];
+/** Lượt không còn giữ chỗ nữa. */
+export const ENDED_STATUSES: readonly BookingStatus[] = [BookingStatus.NO_SHOW, BookingStatus.CANCELLED];
 /** Lượt còn giữ chỗ trong khung giờ của nó. Lượt vắng mặt và lượt đã hủy thì không. */
 export const keepsSeats = (booking: BookingMilestones, now: number): boolean =>
-  !ENDED.includes(bookingStatus(booking, now));
+  !ENDED_STATUSES.includes(bookingStatus(booking, now));
 
 /** Khoảng giờ nửa mở: lượt 14–18h và lượt 18–22h không chồng nhau (BR-5). */
 export const overlaps = (
@@ -47,14 +48,19 @@ export const BookingAction = {
 } as const;
 export type BookingAction = (typeof BookingAction)[keyof typeof BookingAction];
 
-const WAITING: readonly BookingStatus[] = [BookingStatus.BOOKED, BookingStatus.SOON, BookingStatus.LATE];
+/** Khách chưa đến và chỗ vẫn đang giữ. */
+export const WAITING_STATUSES: readonly BookingStatus[] = [
+  BookingStatus.BOOKED,
+  BookingStatus.SOON,
+  BookingStatus.LATE,
+];
 
 /** Việc làm được với lượt này lúc `now`. Web chỉ hiển thị các việc này, API từ chối các việc khác. */
 export function canDo(action: BookingAction, booking: BookingMilestones, now: number): boolean {
   // Hết giờ đã giữ thì lượt là chuyện đã qua, không sửa lại.
   if (now >= millisOf(booking.endsAt)) return false;
   const status = bookingStatus(booking, now);
-  const waiting = WAITING.includes(status);
+  const waiting = WAITING_STATUSES.includes(status);
   switch (action) {
     case BookingAction.ARRIVE:
       // Khách đến sau hạn chờ vẫn nhận được, nếu chỗ chưa giữ cho người khác.
